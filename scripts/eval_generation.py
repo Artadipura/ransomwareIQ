@@ -21,7 +21,7 @@ from app.embeddings.gemini import GeminiEmbedder  # noqa: E402
 from app.gemini_http import SCRIPT_RETRY  # noqa: E402
 from app.generation.answer import TOP_K, AnswerService, Thresholds  # noqa: E402
 from app.generation.eval_runner import ConfigMismatch, run, summarize  # noqa: E402
-from app.generation.gemini_client import MAX_OUTPUT_TOKENS, TEMPERATURE, GeminiGenerator  # noqa: E402
+from app.generation.gemini_client import MAX_OUTPUT_TOKENS, TEMPERATURE, THINKING_LEVEL, GeminiGenerator  # noqa: E402
 from app.generation.prompts import PROMPT_VERSION  # noqa: E402
 from app.ingestion.chunking import MAX_TOKENS, OVERLAP_TOKENS  # noqa: E402
 from app.retrieval.vector_index import VectorIndex  # noqa: E402
@@ -36,7 +36,13 @@ def main() -> int:
     parser.add_argument("--ids", help="daftar ID pertanyaan dipisah koma. Kosong berarti semua.")
     parser.add_argument("--delay", type=float, default=5.0, help="jeda antar panggilan generation, detik")
     parser.add_argument("--timeout", type=float, default=60.0)
+    parser.add_argument(
+        "--thinking-level",
+        default=THINKING_LEVEL,
+        help="level thinking untuk pembanding. 'bawaan' berarti tanpa thinkingConfig.",
+    )
     args = parser.parse_args()
+    thinking = None if args.thinking_level == "bawaan" else args.thinking_level
 
     s = get_settings()
     chunks = json.loads((INDEX_DIR / "chunks.json").read_text(encoding="utf-8"))
@@ -45,7 +51,7 @@ def main() -> int:
     service = AnswerService(
         index,
         GeminiEmbedder(s.api_key, s.embedding_model, dim=EMBEDDING_DIM, retry=SCRIPT_RETRY),
-        GeminiGenerator(s.api_key, s.generation_model, timeout=args.timeout, retry=SCRIPT_RETRY),
+        GeminiGenerator(s.api_key, s.generation_model, timeout=args.timeout, retry=SCRIPT_RETRY, thinking_level=thinking),
         thresholds,
     )
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
@@ -61,6 +67,7 @@ def main() -> int:
         "prompt_version": PROMPT_VERSION,
         "temperature": TEMPERATURE,
         "max_output_tokens": MAX_OUTPUT_TOKENS,
+        "thinking_level": thinking or "bawaan",
         "top_k": TOP_K,
         "thresholds": {"out_of_scope": thresholds.out_of_scope, "insufficient_evidence": thresholds.insufficient},
         "chunks_sha256": index.meta.get("chunks_sha256"),

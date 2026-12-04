@@ -109,10 +109,13 @@ class AnswerService:
         else:
             meta["generation_called"] = True
             gen_started = time.perf_counter()
-            raw = self.generator.generate_json(
-                SYSTEM_INSTRUCTION, build_user_message(question, [h.chunk for h in hits]), RESPONSE_SCHEMA
+            generated = self.generator.generate(
+                SYSTEM_INSTRUCTION, build_user_message(question, [h.chunk for h in hits], language), RESPONSE_SCHEMA
             )
+            raw = generated.data
             meta["generation_ms"] = round((time.perf_counter() - gen_started) * 1000)
+            meta["usage"] = generated.usage
+            meta["retry_waits_s"] = generated.retry_waits
             meta["raw"] = raw
             body, meta["validation"] = body_from_model(raw, hits, language)
             meta["decided_by"] = "model"

@@ -1,6 +1,7 @@
 import json
 import time
 from collections.abc import Callable
+from dataclasses import dataclass, field
 
 from app.gemini_http import API_BASE, API_RETRY, GeminiAPIError, RetryPolicy, Transport, post_with_retry, urllib_transport
 
@@ -10,6 +11,19 @@ TEMPERATURE = 0.2
 # Model dengan thinking memakai sebagian anggaran output untuk proses berpikir,
 # jadi batasnya dibuat jauh di atas panjang jawaban yang diminta.
 MAX_OUTPUT_TOKENS = 4096
+# Level terendah yang diterima gemini-3.5-flash-lite. thinkingBudget 0 ditolak dengan HTTP 400.
+# None berarti tidak mengirim thinkingConfig sehingga model memakai setelan bawaannya.
+THINKING_LEVEL = "minimal"
+USAGE_KEYS = ("promptTokenCount", "candidatesTokenCount", "thoughtsTokenCount", "totalTokenCount")
+
+
+@dataclass
+class Generation:
+    data: dict
+    usage: dict = field(default_factory=dict)
+    # Jeda percobaan ulang ikut terhitung di waktu tunggu, jadi dicatat terpisah
+    # supaya latensi model bisa dibedakan dari waktu menunggu.
+    retry_waits: list[float] = field(default_factory=list)
 
 
 class GeminiGenerator:
@@ -21,6 +35,7 @@ class GeminiGenerator:
         retry: RetryPolicy = API_RETRY,
         transport: Transport = urllib_transport,
         sleep: Callable[[float], None] = time.sleep,
+        thinking_level: str | None = THINKING_LEVEL,
     ):
         if not api_key:
             raise GenerationError("GEMINI_API_KEY belum diisi.")
@@ -32,8 +47,12 @@ class GeminiGenerator:
         self.retry = retry
         self.transport = transport
         self.sleep = sleep
+        self.thinking_level = thinking_level
 
     def generate_json(self, system: str, user: str, schema: dict) -> dict:
+        return self.generate(system, user, schema).data
+
+    def generate(self, system: str, user: str, schema: dict) -> Generation:
         body = {
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": user}]}],
@@ -44,8 +63,16 @@ class GeminiGenerator:
                 "responseSchema": schema,
             },
         }
+        if self.thinking_level:
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": self.thinking_level}
         url = f"{API_BASE}/models/{self.model}:generateContent"
-        data = post_with_retry(self.transport, url, body, self.api_key, self.timeout, self.retry, self.sleep)
+        waits: list[float] = []
+
+        def sleep(seconds: float) -> None:
+            waits.append(seconds)
+            self.sleep(seconds)
+
+        data = post_with_retry(self.transport, url, body, self.api_key, self.timeout, self.retry, sleep)
         candidates = data.get("candidates") or []
         if not candidates:
             reason = (data.get("promptFeedback") or {}).get("blockReason", "tanpa alasan")
@@ -62,4 +89,6 @@ class GeminiGenerator:
             raise GenerationError("Jawaban Gemini bukan JSON yang valid.") from None
         if not isinstance(result, dict):
             raise GenerationError("Jawaban Gemini bukan objek JSON.")
-        return result
+        meta = data.get("usageMetadata") or {}
+        usage = {k: meta.get(k, 0) for k in USAGE_KEYS}
+        return Generation(result, usage, waits)

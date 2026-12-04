@@ -63,7 +63,7 @@ Aturan pemakaian sumber:
 - Saya tidak mengklaim memiliki dokumen CISA, NIST, atau MITRE.
 - Untuk MITRE ATT&CK, pemberitahuan hak cipta sesuai Terms of Use ATT&CK dicantumkan di README dan footer. Teks persisnya dicek di Tahap 1.
 
-MITRE ATT&CK tidak diambil seluruhnya karena akan menambah noise saat pencarian. Daftar awal teknik yang umum di serangan ransomware:
+MITRE ATT&CK tidak diambil seluruhnya karena akan menambah noise saat pencarian. Daftar teknik yang umum di serangan ransomware, sesuai ATT&CK Enterprise 20.1:
 
 | ID | Teknik |
 | --- | --- |
@@ -74,14 +74,15 @@ MITRE ATT&CK tidak diambil seluruhnya karena akan menambah noise saat pencarian.
 | T1059 | Command and Scripting Interpreter |
 | T1003 | OS Credential Dumping |
 | T1021 | Remote Services |
-| T1562 | Impair Defenses |
+| T1685 | Disable or Modify Tools |
+| T1686 | Disable or Modify System Firewall |
 | T1490 | Inhibit System Recovery |
 | T1489 | Service Stop |
 | T1486 | Data Encrypted for Impact |
 | T1041 | Exfiltration Over C2 Channel |
 | T1567 | Exfiltration Over Web Service |
 
-Mitigasi yang terhubung ke teknik-teknik ini ikut diambil. Daftar final dicatat di `data/sources.json`.
+T1562 Impair Defenses di daftar awal sudah dicabut MITRE pada 14 April 2026 dan digantikan T1685 dan T1686. Mitigasi yang terhubung ke teknik-teknik ini ikut diambil. Daftar final dicatat di `data/sources.json`.
 
 ## 6. Kebutuhan fungsional
 
@@ -380,10 +381,15 @@ Setiap tahap berhenti di akhir untuk saya cek. Tahap berikutnya baru dimulai set
 ## 17. Keputusan yang belum final
 
 - Versi NIST IR 8374 yang dipakai: Rev. 1 final, CSF 2.0 Community Profile.
-- Batas kuota free tier Gemini saat implementasi. Hasil pengecekan Tahap 4:
-  - `gemini-embedding-001`: 30.000 token per menit per project, terbaca dari respons error 429 API.
-  - `gemini-3.8-flash`: 20 request generation per hari per project, terbaca dari respons error 429 API. Karena batas ini, model generation diganti ke `gemini-3.5-flash-lite`.
-  - `gemini-3.5-flash-lite`: batas request per hari belum diverifikasi. Angkanya dicek di halaman rate limit AI Studio.
+- Batas kuota free tier Gemini per project, dicek di halaman rate limit AI Studio pada Tahap 4:
+
+  | Model | Request per menit | Token per menit | Request per hari |
+  | --- | --- | --- | --- |
+  | `gemini-3.5-flash-lite` (generation) | 15 | 250.000 | 500 |
+  | `gemini-embedding-001` | 100 | 30.000 | 1.000 |
+  | `gemini-3.8-flash` (tidak dipakai lagi) | | | 20 |
+
+  `gemini-3.8-flash` diganti karena batas 20 request per hari terlalu kecil untuk evaluasi dan demo. Satu pertanyaan di demo memakai 1 request embedding dan paling banyak 1 request generation. Pertanyaan yang tertahan ambang skor tidak memanggil generation. Kapasitas harian demo dibatasi generation, sekitar 500 pertanyaan per hari, dan lebih dari 15 pertanyaan per menit akan masuk mode cadangan. Pertanyaan contoh diambil dari cache di `data/demo/`, jadi tidak memakai kuota.
 - Ambang skor untuk bukti tidak cukup. Ditentukan dari data di Tahap 4.
 - Ukuran chunk dan nilai k final. Ditentukan dari data di Tahap 3.
 

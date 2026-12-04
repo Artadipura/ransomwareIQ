@@ -1,0 +1,308 @@
+{
+ "examples": [
+  {
+   "question": "Apa yang harus dilakukan pertama kali kalau komputer kantor tiba-tiba terkunci oleh ransomware?",
+   "language": "id",
+   "decided_by": "model",
+   "retrieved": [
+    {
+     "id": "c1",
+     "chunk_id": "cisa_srg_0030",
+     "score": 0.7206
+    },
+    {
+     "id": "c2",
+     "chunk_id": "cisa_srg_0037",
+     "score": 0.7154
+    },
+    {
+     "id": "c3",
+     "chunk_id": "nist_ir8374_0004",
+     "score": 0.7093
+    },
+    {
+     "id": "c4",
+     "chunk_id": "cisa_srg_0031",
+     "score": 0.7091
+    },
+    {
+     "id": "c5",
+     "chunk_id": "nist_ir8374_0003",
+     "score": 0.6961
+    }
+   ],
+   "raw": {
+    "status": "answered",
+    "answer": "Jika sistem terkena ransomware, Anda harus segera mengidentifikasi sistem yang terdampak dan melakukan isolasi secara terkoordinasi menggunakan metode komunikasi out-of-band.",
+    "points": [
+     {
+      "text": "Tentukan sistem yang terdampak dan langsung isolasi, seperti membawa jaringan offline di level switch jika banyak subnet yang terkena.",
+      "citations": [
+       "c1"
+      ]
+     },
+     {
+      "text": "Gunakan metode komunikasi out-of-band seperti panggilan telepon untuk menghindari pelaku mengetahui bahwa tindakan mitigasi sedang dilakukan.",
+      "citations": [
+       "c1"
+      ]
+     },
+     {
+      "text": "Matikan perangkat jika Anda tidak dapat melepaskannya dari jaringan untuk menghindari penyebaran infeksi lebih lanjut.",
+      "citations": [
+       "c1",
+       "c4"
+      ]
+     }
+    ]
+   },
+   "generation_model": "gemini-3.5-flash-lite",
+   "prompt_version": "v2",
+   "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
+   "generated_at": "2026-12-04T16:33:37+00:00"
+  },
+  {
+   "question": "Backup seperti apa yang cukup untuk bertahan dari serangan ransomware?",
+   "language": "id",
+   "decided_by": "model",
+   "retrieved": [
+    {
+     "id": "c1",
+     "chunk_id": "cisa_srg_0005",
+     "score": 0.7358
+    },
+    {
+     "id": "c2",
+     "chunk_id": "nist_ir8374_0006",
+     "score": 0.7358
+    },
+    {
+     "id": "c3",
+     "chunk_id": "mitre_attack_0068",
+     "score": 0.7232
+    },
+    {
+     "id": "c4",
+     "chunk_id": "cisa_srg_0024",
+     "score": 0.7114
+    },
+    {
+     "id": "c5",
+     "chunk_id": "nist_ir8374_0017",
+     "score": 0.7077
+    }
+   ],
+   "raw": {
+    "status": "answered",
+    "answer": "Untuk bertahan dari serangan ransomware, organisasi harus memelihara backup data penting yang terenkripsi dan diisolasi secara offline, serta menguji ketersediaan dan integritasnya secara berkala.",
+    "points": [
+     {
+      "text": "Pertahankan backup data penting yang terenkripsi dan offline, serta uji ketersediaan serta integritasnya secara rutin dalam skenario pemulihan bencana.",
+      "citations": [
+       "c1"
+      ]
+     },
+     {
+      "text": "Simpan salinan data offline atau dengan cara yang mencegah akses oleh penyerang atau kompromi oleh ransomware.",
+      "citations": [
+       "c5"
+      ]
+     },
+     {
+      "text": "Gunakan penyimpanan WORM (write-once-read-many) untuk melindungi backup agar tidak dimodifikasi atau dihapus oleh penyerang.",
+      "citations": [
+       "c3"
+      ]
+     }
+    ]
+   },
+   "generation_model": "gemini-3.5-flash-lite",
+   "prompt_version": "v2",
+   "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
+   "generated_at": "2026-12-04T16:33:44+00:00"
+  },
+  {
+   "question": "Bagaimana melindungi email bisnis dari phishing yang membawa ransomware?",
+   "language": "id",
+   "decided_by": "model",
+   "retrieved": [
+    {
+     "id": "c1",
+     "chunk_id": "cisa_srg_0015",
+     "score": 0.7471
+    },
+    {
+     "id": "c2",
+     "chunk_id": "cisa_srg_0016",
+     "score": 0.7459
+    },
+    {
+     "id": "c3",
+     "chunk_id": "mitre_attack_0064",
+     "score": 0.6992
+    },
+    {
+     "id": "c4",
+     "chunk_id": "nist_ir8374_0004",
+     "score": 0.6947
+    },
+    {
+     "id": "c5",
+     "chunk_id": "mitre_attack_0044",
+     "score": 0.6942
+    }
+   ],
+   "raw": {
+    "status": "answered",
+    "answer": "Organisasi dapat melindungi email bisnis dari serangan phishing yang membawa ransomware dengan menerapkan program pelatihan kesadaran keamanan, pemfilteran email, verifikasi DMARC, dan penonaktifan skrip berbahaya.",
+    "points": [
+     {
+      "text": "Menerapkan program kesadaran dan pelatihan keamanan siber bagi pengguna untuk mengenali dan melaporkan aktivitas mencurigakan seperti phishing.",
+      "citations": [
+       "c1"
+      ]
+     },
+     {
+      "text": "Menggunakan filter pada gateway email untuk menyaring indikator berbahaya, menandai email eksternal, dan mengaktifkan filter lampiran guna membatasi jenis file berbahaya.",
+      "citations": [
+       "c1"
+      ]
+     },
+     {
+      "text": "Menerapkan kebijakan dan verifikasi DMARC untuk mengurangi kemungkinan email dipalsukan dari domain yang valid.",
+      "citations": [
+       "c1"
+      ]
+     },
+     {
+      "text": "Memastikan skrip makro dinonaktifkan untuk file Microsoft Office yang dikirimkan melalui email agar tidak menyampaikan ransomware.",
+      "citations": [
+       "c2"
+      ]
+     }
+    ]
+   },
+   "generation_model": "gemini-3.5-flash-lite",
+   "prompt_version": "v2",
+   "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
+   "generated_at": "2026-12-04T16:33:51+00:00"
+  },
+  {
+   "question": "Apakah perusahaan sebaiknya membayar tebusan ransomware?",
+   "language": "id",
+   "decided_by": "model",
+   "retrieved": [
+    {
+     "id": "c1",
+     "chunk_id": "cisa_srg_0031",
+     "score": 0.6832
+    },
+    {
+     "id": "c2",
+     "chunk_id": "nist_ir8374_0001",
+     "score": 0.6671
+    },
+    {
+     "id": "c3",
+     "chunk_id": "cisa_srg_0000",
+     "score": 0.6576
+    },
+    {
+     "id": "c4",
+     "chunk_id": "nist_ir8374_0004",
+     "score": 0.6492
+    },
+    {
+     "id": "c5",
+     "chunk_id": "nist_ir8374_0003",
+     "score": 0.6451
+    }
+   ],
+   "raw": {
+    "status": "answered",
+    "answer": "Organisasi pengarang tidak merekomendasikan pembayaran tebusan karena tidak ada jaminan data akan dipulihkan atau kebocoran dapat dicegah, serta dapat menimbulkan risiko sanksi.",
+    "points": [
+     {
+      "text": "Membayar tebusan tidak memastikan data Anda akan didekripsi, sistem atau data tidak akan terus dikompromikan, atau data Anda tidak akan disebarkan.",
+      "citations": [
+       "c1"
+      ]
+     },
+     {
+      "text": "Membayar tebusan juga dapat menimbulkan risiko sanksi hukum dari pihak berwenang.",
+      "citations": [
+       "c1"
+      ]
+     }
+    ]
+   },
+   "generation_model": "gemini-3.5-flash-lite",
+   "prompt_version": "v2",
+   "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
+   "generated_at": "2026-12-04T16:33:58+00:00"
+  },
+  {
+   "question": "Why should we enable MFA for remote access and email accounts?",
+   "language": "en",
+   "decided_by": "model",
+   "retrieved": [
+    {
+     "id": "c1",
+     "chunk_id": "mitre_attack_0046",
+     "score": 0.6953
+    },
+    {
+     "id": "c2",
+     "chunk_id": "mitre_attack_0045",
+     "score": 0.6894
+    },
+    {
+     "id": "c3",
+     "chunk_id": "cisa_srg_0013",
+     "score": 0.672
+    },
+    {
+     "id": "c4",
+     "chunk_id": "mitre_attack_0008",
+     "score": 0.6559
+    },
+    {
+     "id": "c5",
+     "chunk_id": "mitre_attack_0033",
+     "score": 0.6301
+    }
+   ],
+   "raw": {
+    "status": "answered",
+    "answer": "Enabling MFA for remote access and email accounts provides critical security against unauthorized access and account takeover.",
+    "points": [
+     {
+      "text": "MFA requires at least two forms of verification to prove identity before access is granted, mitigating risks from compromised credentials.",
+      "citations": [
+       "c2",
+       "c3",
+       "c4"
+      ]
+     },
+     {
+      "text": "Implementing phishing-resistant MFA is specifically recommended for services such as email and VPNs.",
+      "citations": [
+       "c3"
+      ]
+     },
+     {
+      "text": "It helps mitigate ransomware-related techniques like external remote services and valid accounts abuse.",
+      "citations": [
+       "c1",
+       "c4"
+      ]
+     }
+    ]
+   },
+   "generation_model": "gemini-3.5-flash-lite",
+   "prompt_version": "v2",
+   "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
+   "generated_at": "2026-12-04T16:34:14+00:00"
+  }
+ ]
+}

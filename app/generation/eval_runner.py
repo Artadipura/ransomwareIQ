@@ -13,7 +13,16 @@ from pathlib import Path
 from app.gemini_http import GeminiAPIError
 from app.generation.language import detect_language
 
-CONFIG_KEYS = ("generation_model", "embedding_model", "prompt_version", "temperature", "top_k", "thresholds", "chunks_sha256")
+CONFIG_KEYS = (
+    "generation_model",
+    "embedding_model",
+    "prompt_version",
+    "temperature",
+    "thinking_level",
+    "top_k",
+    "thresholds",
+    "chunks_sha256",
+)
 
 
 class ConfigMismatch(Exception):
@@ -123,10 +132,14 @@ def run(
 def _line(record: dict) -> str:
     r, m, c = record["response"], record["meta"], record["checks"]
     lang = c.get("answer_language", "-")
+    u = m.get("usage") or {}
+    tokens = f" thinking {u.get('thoughtsTokenCount', 0)} output {u.get('candidatesTokenCount', 0)}" if u else ""
+    if m.get("retry_waits_s"):
+        tokens += f" (termasuk jeda coba ulang {sum(m['retry_waits_s']):.0f} dtk)"
     return (
         f"{record['id']} {r['status']:<22} harapan {record['expected_status']:<22} "
         f"{'cocok' if c['status_match'] else 'BEDA ':<5} sitasi {len(r['citations'])} "
-        f"bahasa {lang}/{record['language']} {r['latency_ms']} ms"
+        f"bahasa {lang}/{record['language']} {r['latency_ms']} ms{tokens}"
     )
 
 
@@ -141,6 +154,11 @@ def summarize(path: Path) -> dict:
     answered = [r for r in recs if r["response"]["status"] == "answered"]
     generated = [r for r in recs if r["meta"].get("generation_called")]
     lat = sorted(r["meta"]["generation_ms"] + r["meta"]["embed_ms"] for r in generated)
+    # Latensi tanpa jeda percobaan ulang: waktu yang benar-benar dipakai embedding dan model.
+    net = sorted(
+        r["meta"]["generation_ms"] + r["meta"]["embed_ms"] - round(1000 * sum(r["meta"].get("retry_waits_s", []))) for r in generated
+    )
+    usage = [r["meta"].get("usage") or {} for r in generated]
     return {
         "config": lines[0]["config"],
         "records": len(recs),
@@ -151,4 +169,8 @@ def summarize(path: Path) -> dict:
         "language_match_answered": sum(r["checks"].get("language_match", False) for r in answered),
         "generation_calls": len(generated),
         "latency_ms_with_generation": {"min": lat[0], "median": lat[len(lat) // 2], "max": lat[-1]} if lat else None,
+        "latency_ms_without_retry_wait": {"min": net[0], "median": net[len(net) // 2], "max": net[-1]} if net else None,
+        "requests_with_retry": sum(bool(r["meta"].get("retry_waits_s")) for r in generated),
+        "thoughts_tokens_total": sum(u.get("thoughtsTokenCount", 0) for u in usage),
+        "output_tokens_total": sum(u.get("candidatesTokenCount", 0) for u in usage),
     }
