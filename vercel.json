@@ -6,11 +6,5 @@
       "maxDuration": 60,
       "includeFiles": "{app,data/index,data/demo}/**"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index"
-    }
-  ]
+  }
 }

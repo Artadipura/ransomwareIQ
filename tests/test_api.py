@@ -285,3 +285,15 @@ def test_missing_index_is_reported():
     health = client.get("/api/health").json()
     assert health["index_loaded"] is False and health["chunk_count"] == 0 and health["status"] == "error"
     assert ask(client).status_code == 500
+
+
+def test_vercel_entrypoint_serves_api_paths(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    from api.index import app as entry
+
+    c = TestClient(entry)
+    assert c.get("/api/health").json()["chunk_count"] > 0
+    assert c.get("/health").status_code == 200
+    assert len(c.get("/api/examples").json()["examples"]) == 6
+    r = c.post("/api/ask", json={"question": ""})
+    assert r.status_code == 400 and "error" in r.json()
