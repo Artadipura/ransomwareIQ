@@ -1,0 +1,4421 @@
+{
+ "type": "retrieval",
+ "date": "2026-12-04T22:27:48",
+ "golden_version": "draft-3",
+ "question_count": 41,
+ "k": 5,
+ "mrr_note": "MRR dihitung dari peringkat hasil relevan pertama di urutan lengkap semua chunk.",
+ "embedding_dim": 768,
+ "runs": [
+  {
+   "max_tokens": 500,
+   "overlap": 80,
+   "chunk_count": 198,
+   "unresolvable": [],
+   "methods": {
+    "tfidf_glossary": {
+     "summary": {
+      "all": {
+       "n": 41,
+       "recall@5": 0.8293,
+       "mrr": 0.6493
+      },
+      "cat:in_scope": {
+       "n": 24,
+       "recall@5": 0.875,
+       "mrr": 0.7469
+      },
+      "cat:multi_source": {
+       "n": 6,
+       "recall@5": 1.0,
+       "mrr": 0.6167
+      },
+      "cat:paraphrase": {
+       "n": 11,
+       "recall@5": 0.6364,
+       "mrr": 0.4543
+      },
+      "lang:en": {
+       "n": 23,
+       "recall@5": 0.8261,
+       "mrr": 0.6767
+      },
+      "lang:id": {
+       "n": 18,
+       "recall@5": 0.8333,
+       "mrr": 0.6144
+      }
+     },
+     "per_question": [
+      {
+       "id": "q001",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0005",
+        "cisa_srg_0006",
+        "nist_ir8374_0017",
+        "mitre_attack_0068",
+        "cisa_srg_0030"
+       ]
+      },
+      {
+       "id": "q002",
+       "rank": 3,
+       "top": [
+        "mitre_attack_0068",
+        "mitre_attack_0022",
+        "cisa_srg_0005",
+        "mitre_attack_0019",
+        "cisa_srg_0023"
+       ]
+      },
+      {
+       "id": "q003",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0005",
+        "cisa_srg_0006",
+        "mitre_attack_0019",
+        "cisa_srg_0041",
+        "nist_sp80061r3_0014"
+       ]
+      },
+      {
+       "id": "q004",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0006",
+        "nist_sp80061r3_0048",
+        "cisa_srg_0030",
+        "cisa_srg_0005",
+        "nist_sp80061r3_0029"
+       ]
+      },
+      {
+       "id": "q005",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0008",
+        "cisa_srg_0009",
+        "mitre_attack_0004",
+        "mitre_attack_0013",
+        "mitre_attack_0002"
+       ]
+      },
+      {
+       "id": "q006",
+       "rank": 5,
+       "top": [
+        "mitre_attack_0046",
+        "mitre_attack_0033",
+        "cisa_srg_0004",
+        "mitre_attack_0008",
+        "cisa_srg_0013"
+       ]
+      },
+      {
+       "id": "q007",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0015",
+        "cisa_srg_0016",
+        "mitre_attack_0001",
+        "mitre_attack_0062",
+        "cisa_srg_0042"
+       ]
+      },
+      {
+       "id": "q008",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0016",
+        "mitre_attack_0065",
+        "mitre_attack_0062",
+        "mitre_attack_0000",
+        "cisa_srg_0015"
+       ]
+      },
+      {
+       "id": "q009",
+       "rank": 5,
+       "top": [
+        "nist_sp80061r3_0051",
+        "cisa_srg_0026",
+        "nist_sp80061r3_0025",
+        "mitre_attack_0020",
+        "cisa_srg_0020"
+       ]
+      },
+      {
+       "id": "q010",
+       "rank": 8,
+       "top": [
+        "nist_sp80061r3_0013",
+        "cisa_srg_0045",
+        "nist_sp80061r3_0010",
+        "nist_ir8374_0002",
+        "nist_sp80061r3_0002"
+       ]
+      },
+      {
+       "id": "q011",
+       "rank": 8,
+       "top": [
+        "nist_sp80061r3_0047",
+        "cisa_srg_0036",
+        "mitre_attack_0063",
+        "cisa_srg_0044",
+        "nist_sp80061r3_0044"
+       ]
+      },
+      {
+       "id": "q012",
+       "rank": 30,
+       "top": [
+        "mitre_attack_0018",
+        "cisa_srg_0036",
+        "mitre_attack_0014",
+        "mitre_attack_0001",
+        "mitre_attack_0046"
+       ]
+      },
+      {
+       "id": "q013",
+       "rank": 10,
+       "top": [
+        "nist_sp80061r3_0051",
+        "cisa_srg_0036",
+        "cisa_srg_0026",
+        "nist_sp80061r3_0025",
+        "nist_ir8374_0001"
+       ]
+      },
+      {
+       "id": "q014",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0018",
+        "mitre_attack_0019",
+        "cisa_srg_0032",
+        "mitre_attack_0042",
+        "mitre_attack_0037"
+       ]
+      },
+      {
+       "id": "q015",
+       "rank": 3,
+       "top": [
+        "nist_sp80061r3_0040",
+        "nist_sp80061r3_0039",
+        "cisa_srg_0035",
+        "cisa_srg_0030",
+        "mitre_attack_0021"
+       ]
+      },
+      {
+       "id": "q016",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0037",
+        "cisa_srg_0031",
+        "cisa_srg_0036",
+        "cisa_srg_0030",
+        "mitre_attack_0012"
+       ]
+      },
+      {
+       "id": "q017",
+       "rank": 8,
+       "top": [
+        "nist_ir8374_0006",
+        "cisa_srg_0032",
+        "cisa_srg_0031",
+        "nist_ir8374_0010",
+        "nist_ir8374_0013"
+       ]
+      },
+      {
+       "id": "q018",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0008",
+        "cisa_srg_0004",
+        "cisa_srg_0030",
+        "cisa_srg_0005"
+       ]
+      },
+      {
+       "id": "q019",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0012",
+        "cisa_srg_0010",
+        "cisa_srg_0011",
+        "cisa_srg_0023",
+        "mitre_attack_0053"
+       ]
+      },
+      {
+       "id": "q020",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0027",
+        "mitre_attack_0012",
+        "mitre_attack_0011",
+        "mitre_attack_0027",
+        "cisa_srg_0015"
+       ]
+      },
+      {
+       "id": "q021",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0006",
+        "cisa_srg_0047",
+        "cisa_srg_0008",
+        "nist_sp80061r3_0016",
+        "cisa_srg_0044"
+       ]
+      },
+      {
+       "id": "q022",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0068",
+        "nist_ir8374_0022",
+        "mitre_attack_0022",
+        "mitre_attack_0019",
+        "nist_sp80061r3_0048"
+       ]
+      },
+      {
+       "id": "q023",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0005",
+        "nist_ir8374_0003",
+        "cisa_srg_0039",
+        "cisa_srg_0030",
+        "mitre_attack_0006"
+       ]
+      },
+      {
+       "id": "q024",
+       "rank": 20,
+       "top": [
+        "mitre_attack_0024",
+        "mitre_attack_0023",
+        "mitre_attack_0071",
+        "nist_sp80061r3_0003",
+        "mitre_attack_0044"
+       ]
+      },
+      {
+       "id": "q025",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0002",
+        "nist_ir8374_0003",
+        "nist_ir8374_0001",
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0019"
+       ]
+      },
+      {
+       "id": "q026",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0023",
+        "nist_ir8374_0009",
+        "nist_ir8374_0007",
+        "nist_ir8374_0000",
+        "nist_ir8374_0002"
+       ]
+      },
+      {
+       "id": "q027",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0018",
+        "nist_ir8374_0003",
+        "mitre_attack_0031",
+        "cisa_srg_0020",
+        "mitre_attack_0001"
+       ]
+      },
+      {
+       "id": "q028",
+       "rank": 2,
+       "top": [
+        "nist_sp80061r3_0050",
+        "nist_sp80061r3_0051",
+        "nist_sp80061r3_0036",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0024"
+       ]
+      },
+      {
+       "id": "q029",
+       "rank": 2,
+       "top": [
+        "nist_sp80061r3_0001",
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0008"
+       ]
+      },
+      {
+       "id": "q030",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0011",
+        "nist_sp80061r3_0044",
+        "nist_sp80061r3_0046",
+        "nist_sp80061r3_0000",
+        "nist_sp80061r3_0017"
+       ]
+      },
+      {
+       "id": "q031",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0012",
+        "nist_sp80061r3_0013",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0019"
+       ]
+      },
+      {
+       "id": "q032",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0042",
+        "nist_sp80061r3_0043",
+        "nist_sp80061r3_0021",
+        "nist_sp80061r3_0022",
+        "nist_sp80061r3_0001"
+       ]
+      },
+      {
+       "id": "q033",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0046",
+        "nist_sp80061r3_0047",
+        "cisa_srg_0037",
+        "nist_sp80061r3_0042",
+        "nist_sp80061r3_0009"
+       ]
+      },
+      {
+       "id": "q034",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0045",
+        "nist_sp80061r3_0028",
+        "cisa_srg_0006",
+        "nist_ir8374_0005",
+        "nist_sp80061r3_0006"
+       ]
+      },
+      {
+       "id": "q035",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0014",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0001",
+        "cisa_srg_0007"
+       ]
+      },
+      {
+       "id": "q036",
+       "rank": 21,
+       "top": [
+        "mitre_attack_0000",
+        "mitre_attack_0021",
+        "mitre_attack_0009",
+        "nist_ir8374_0023",
+        "nist_sp80061r3_0050"
+       ]
+      },
+      {
+       "id": "q037",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0022",
+        "mitre_attack_0068",
+        "mitre_attack_0056",
+        "mitre_attack_0044",
+        "mitre_attack_0021"
+       ]
+      },
+      {
+       "id": "q038",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0005",
+        "mitre_attack_0008",
+        "mitre_attack_0014",
+        "mitre_attack_0007",
+        "mitre_attack_0046"
+       ]
+      },
+      {
+       "id": "q039",
+       "rank": 4,
+       "top": [
+        "mitre_attack_0020",
+        "mitre_attack_0006",
+        "nist_sp80061r3_0051",
+        "mitre_attack_0024",
+        "mitre_attack_0023"
+       ]
+      },
+      {
+       "id": "q040",
+       "rank": 5,
+       "top": [
+        "nist_ir8374_0013",
+        "nist_ir8374_0015",
+        "nist_ir8374_0011",
+        "nist_ir8374_0014",
+        "mitre_attack_0068"
+       ]
+      },
+      {
+       "id": "q041",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0044",
+        "nist_sp80061r3_0045",
+        "cisa_srg_0035",
+        "cisa_srg_0044",
+        "cisa_srg_0006"
+       ]
+      }
+     ]
+    },
+    "tfidf_plain": {
+     "summary": {
+      "all": {
+       "n": 41,
+       "recall@5": 0.7805,
+       "mrr": 0.6168
+      },
+      "cat:in_scope": {
+       "n": 24,
+       "recall@5": 0.875,
+       "mrr": 0.7243
+      },
+      "cat:multi_source": {
+       "n": 6,
+       "recall@5": 0.5,
+       "mrr": 0.3013
+      },
+      "cat:paraphrase": {
+       "n": 11,
+       "recall@5": 0.7273,
+       "mrr": 0.5544
+      },
+      "lang:en": {
+       "n": 23,
+       "recall@5": 0.8261,
+       "mrr": 0.6767
+      },
+      "lang:id": {
+       "n": 18,
+       "recall@5": 0.7222,
+       "mrr": 0.5403
+      }
+     },
+     "per_question": [
+      {
+       "id": "q001",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0005",
+        "cisa_srg_0006",
+        "nist_ir8374_0017",
+        "mitre_attack_0068",
+        "cisa_srg_0030"
+       ]
+      },
+      {
+       "id": "q002",
+       "rank": 3,
+       "top": [
+        "mitre_attack_0068",
+        "mitre_attack_0022",
+        "cisa_srg_0005",
+        "mitre_attack_0019",
+        "cisa_srg_0023"
+       ]
+      },
+      {
+       "id": "q003",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0005",
+        "cisa_srg_0006",
+        "mitre_attack_0019",
+        "cisa_srg_0041",
+        "nist_sp80061r3_0014"
+       ]
+      },
+      {
+       "id": "q004",
+       "rank": 3,
+       "top": [
+        "cisa_srg_0005",
+        "cisa_srg_0030",
+        "cisa_srg_0006",
+        "cisa_srg_0040",
+        "cisa_srg_0024"
+       ]
+      },
+      {
+       "id": "q005",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0008",
+        "cisa_srg_0009",
+        "mitre_attack_0004",
+        "mitre_attack_0013",
+        "mitre_attack_0002"
+       ]
+      },
+      {
+       "id": "q006",
+       "rank": 5,
+       "top": [
+        "mitre_attack_0046",
+        "mitre_attack_0033",
+        "cisa_srg_0004",
+        "mitre_attack_0008",
+        "cisa_srg_0013"
+       ]
+      },
+      {
+       "id": "q007",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0015",
+        "cisa_srg_0016",
+        "mitre_attack_0001",
+        "mitre_attack_0062",
+        "cisa_srg_0042"
+       ]
+      },
+      {
+       "id": "q008",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0016",
+        "mitre_attack_0065",
+        "mitre_attack_0062",
+        "mitre_attack_0000",
+        "cisa_srg_0015"
+       ]
+      },
+      {
+       "id": "q009",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0020",
+        "mitre_attack_0031",
+        "nist_ir8374_0002",
+        "cisa_srg_0046",
+        "nist_ir8374_0007"
+       ]
+      },
+      {
+       "id": "q010",
+       "rank": 8,
+       "top": [
+        "nist_sp80061r3_0013",
+        "cisa_srg_0045",
+        "nist_sp80061r3_0010",
+        "nist_ir8374_0002",
+        "nist_sp80061r3_0002"
+       ]
+      },
+      {
+       "id": "q011",
+       "rank": 17,
+       "top": [
+        "nist_ir8374_0002",
+        "cisa_srg_0046",
+        "nist_ir8374_0007",
+        "nist_ir8374_0001",
+        "nist_ir8374_0000"
+       ]
+      },
+      {
+       "id": "q012",
+       "rank": 30,
+       "top": [
+        "mitre_attack_0018",
+        "cisa_srg_0036",
+        "mitre_attack_0014",
+        "mitre_attack_0001",
+        "mitre_attack_0046"
+       ]
+      },
+      {
+       "id": "q013",
+       "rank": 17,
+       "top": [
+        "nist_ir8374_0002",
+        "cisa_srg_0046",
+        "nist_ir8374_0007",
+        "nist_ir8374_0001",
+        "nist_ir8374_0000"
+       ]
+      },
+      {
+       "id": "q014",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0018",
+        "mitre_attack_0019",
+        "cisa_srg_0032",
+        "mitre_attack_0042",
+        "mitre_attack_0037"
+       ]
+      },
+      {
+       "id": "q015",
+       "rank": 3,
+       "top": [
+        "nist_sp80061r3_0040",
+        "nist_sp80061r3_0039",
+        "cisa_srg_0035",
+        "cisa_srg_0030",
+        "mitre_attack_0021"
+       ]
+      },
+      {
+       "id": "q016",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0037",
+        "cisa_srg_0036",
+        "mitre_attack_0012",
+        "mitre_attack_0065",
+        "cisa_srg_0035"
+       ]
+      },
+      {
+       "id": "q017",
+       "rank": 8,
+       "top": [
+        "nist_ir8374_0006",
+        "cisa_srg_0032",
+        "cisa_srg_0031",
+        "nist_ir8374_0010",
+        "nist_ir8374_0013"
+       ]
+      },
+      {
+       "id": "q018",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0004",
+        "cisa_srg_0008",
+        "cisa_srg_0030",
+        "cisa_srg_0005"
+       ]
+      },
+      {
+       "id": "q019",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0012",
+        "cisa_srg_0010",
+        "cisa_srg_0011",
+        "cisa_srg_0023",
+        "mitre_attack_0053"
+       ]
+      },
+      {
+       "id": "q020",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0012",
+        "cisa_srg_0027",
+        "mitre_attack_0011",
+        "mitre_attack_0027",
+        "cisa_srg_0015"
+       ]
+      },
+      {
+       "id": "q021",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0006",
+        "cisa_srg_0047",
+        "cisa_srg_0008",
+        "nist_sp80061r3_0016",
+        "cisa_srg_0044"
+       ]
+      },
+      {
+       "id": "q022",
+       "rank": 76,
+       "top": [
+        "mitre_attack_0068",
+        "mitre_attack_0022",
+        "cisa_srg_0005",
+        "mitre_attack_0019",
+        "mitre_attack_0018"
+       ]
+      },
+      {
+       "id": "q023",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0005",
+        "nist_ir8374_0003",
+        "cisa_srg_0039",
+        "cisa_srg_0030",
+        "mitre_attack_0006"
+       ]
+      },
+      {
+       "id": "q024",
+       "rank": 3,
+       "top": [
+        "cisa_srg_0000",
+        "mitre_attack_0068",
+        "nist_ir8374_0002",
+        "nist_ir8374_0001",
+        "mitre_attack_0022"
+       ]
+      },
+      {
+       "id": "q025",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0002",
+        "nist_ir8374_0003",
+        "nist_ir8374_0001",
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0019"
+       ]
+      },
+      {
+       "id": "q026",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0023",
+        "nist_ir8374_0009",
+        "nist_ir8374_0007",
+        "nist_ir8374_0000",
+        "nist_ir8374_0002"
+       ]
+      },
+      {
+       "id": "q027",
+       "rank": 15,
+       "top": [
+        "cisa_srg_0018",
+        "cisa_srg_0000",
+        "cisa_srg_0001",
+        "cisa_srg_0002",
+        "cisa_srg_0003"
+       ]
+      },
+      {
+       "id": "q028",
+       "rank": 2,
+       "top": [
+        "nist_sp80061r3_0050",
+        "nist_sp80061r3_0051",
+        "nist_sp80061r3_0036",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0024"
+       ]
+      },
+      {
+       "id": "q029",
+       "rank": 2,
+       "top": [
+        "nist_sp80061r3_0001",
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0000",
+        "nist_sp80061r3_0007"
+       ]
+      },
+      {
+       "id": "q030",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0011",
+        "nist_sp80061r3_0044",
+        "nist_sp80061r3_0046",
+        "nist_sp80061r3_0000",
+        "nist_sp80061r3_0017"
+       ]
+      },
+      {
+       "id": "q031",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0012",
+        "cisa_srg_0000",
+        "cisa_srg_0001",
+        "cisa_srg_0002"
+       ]
+      },
+      {
+       "id": "q032",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0042",
+        "nist_sp80061r3_0043",
+        "nist_sp80061r3_0021",
+        "nist_sp80061r3_0022",
+        "nist_sp80061r3_0001"
+       ]
+      },
+      {
+       "id": "q033",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0046",
+        "nist_sp80061r3_0047",
+        "cisa_srg_0037",
+        "nist_sp80061r3_0042",
+        "nist_sp80061r3_0009"
+       ]
+      },
+      {
+       "id": "q034",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0045",
+        "nist_sp80061r3_0028",
+        "cisa_srg_0006",
+        "nist_ir8374_0005",
+        "cisa_srg_0000"
+       ]
+      },
+      {
+       "id": "q035",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0014",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0001",
+        "cisa_srg_0007"
+       ]
+      },
+      {
+       "id": "q036",
+       "rank": 21,
+       "top": [
+        "mitre_attack_0000",
+        "mitre_attack_0021",
+        "mitre_attack_0009",
+        "nist_ir8374_0023",
+        "nist_sp80061r3_0050"
+       ]
+      },
+      {
+       "id": "q037",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0022",
+        "mitre_attack_0021",
+        "mitre_attack_0068",
+        "mitre_attack_0056",
+        "mitre_attack_0072"
+       ]
+      },
+      {
+       "id": "q038",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0005",
+        "mitre_attack_0008",
+        "mitre_attack_0014",
+        "mitre_attack_0007",
+        "mitre_attack_0046"
+       ]
+      },
+      {
+       "id": "q039",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0024",
+        "cisa_srg_0008",
+        "mitre_attack_0071",
+        "mitre_attack_0056",
+        "mitre_attack_0022"
+       ]
+      },
+      {
+       "id": "q040",
+       "rank": 5,
+       "top": [
+        "nist_ir8374_0013",
+        "nist_ir8374_0015",
+        "nist_ir8374_0011",
+        "nist_ir8374_0014",
+        "mitre_attack_0068"
+       ]
+      },
+      {
+       "id": "q041",
+       "rank": 36,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0001",
+        "cisa_srg_0002",
+        "cisa_srg_0003",
+        "cisa_srg_0004"
+       ]
+      }
+     ]
+    },
+    "embedding": {
+     "summary": {
+      "all": {
+       "n": 41,
+       "recall@5": 1.0,
+       "mrr": 0.9593
+      },
+      "cat:in_scope": {
+       "n": 24,
+       "recall@5": 1.0,
+       "mrr": 0.9583
+      },
+      "cat:multi_source": {
+       "n": 6,
+       "recall@5": 1.0,
+       "mrr": 1.0
+      },
+      "cat:paraphrase": {
+       "n": 11,
+       "recall@5": 1.0,
+       "mrr": 0.9394
+      },
+      "lang:en": {
+       "n": 23,
+       "recall@5": 1.0,
+       "mrr": 0.971
+      },
+      "lang:id": {
+       "n": 18,
+       "recall@5": 1.0,
+       "mrr": 0.9444
+      }
+     },
+     "per_question": [
+      {
+       "id": "q001",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0005",
+        "nist_ir8374_0006",
+        "cisa_srg_0006",
+        "cisa_srg_0024",
+        "mitre_attack_0068"
+       ]
+      },
+      {
+       "id": "q002",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0024",
+        "cisa_srg_0006",
+        "cisa_srg_0005",
+        "nist_ir8374_0006",
+        "cisa_srg_0003"
+       ]
+      },
+      {
+       "id": "q003",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0005",
+        "nist_sp80061r3_0023",
+        "cisa_srg_0006",
+        "nist_ir8374_0018",
+        "nist_sp80061r3_0027"
+       ]
+      },
+      {
+       "id": "q004",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0006",
+        "cisa_srg_0005",
+        "nist_sp80061r3_0029",
+        "nist_sp80061r3_0014",
+        "nist_ir8374_0006"
+       ]
+      },
+      {
+       "id": "q005",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0009",
+        "cisa_srg_0008",
+        "mitre_attack_0014",
+        "mitre_attack_0013",
+        "mitre_attack_0049"
+       ]
+      },
+      {
+       "id": "q006",
+       "rank": 3,
+       "top": [
+        "mitre_attack_0045",
+        "mitre_attack_0046",
+        "cisa_srg_0013",
+        "mitre_attack_0008",
+        "cisa_srg_0014"
+       ]
+      },
+      {
+       "id": "q007",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0016",
+        "cisa_srg_0015",
+        "mitre_attack_0001",
+        "cisa_srg_0028",
+        "cisa_srg_0019"
+       ]
+      },
+      {
+       "id": "q008",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0016",
+        "cisa_srg_0015",
+        "cisa_srg_0017",
+        "mitre_attack_0001",
+        "mitre_attack_0000"
+       ]
+      },
+      {
+       "id": "q009",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0020",
+        "cisa_srg_0021",
+        "nist_ir8374_0005",
+        "cisa_srg_0017",
+        "nist_ir8374_0004"
+       ]
+      },
+      {
+       "id": "q010",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0021",
+        "nist_ir8374_0004",
+        "cisa_srg_0024",
+        "nist_ir8374_0005",
+        "nist_ir8374_0013"
+       ]
+      },
+      {
+       "id": "q011",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0030",
+        "cisa_srg_0037",
+        "nist_ir8374_0004",
+        "cisa_srg_0031",
+        "nist_ir8374_0003"
+       ]
+      },
+      {
+       "id": "q012",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0030",
+        "cisa_srg_0037",
+        "cisa_srg_0025",
+        "cisa_srg_0038",
+        "cisa_srg_0031"
+       ]
+      },
+      {
+       "id": "q013",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0031",
+        "nist_ir8374_0001",
+        "cisa_srg_0000",
+        "nist_ir8374_0004",
+        "nist_ir8374_0003"
+       ]
+      },
+      {
+       "id": "q014",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0033",
+        "cisa_srg_0032",
+        "mitre_attack_0018",
+        "mitre_attack_0019",
+        "mitre_attack_0042"
+       ]
+      },
+      {
+       "id": "q015",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0035",
+        "cisa_srg_0041",
+        "cisa_srg_0043",
+        "cisa_srg_0042",
+        "cisa_srg_0044"
+       ]
+      },
+      {
+       "id": "q016",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0037",
+        "cisa_srg_0036",
+        "cisa_srg_0029",
+        "mitre_attack_0019",
+        "cisa_srg_0038"
+       ]
+      },
+      {
+       "id": "q017",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0040",
+        "cisa_srg_0039",
+        "cisa_srg_0031",
+        "cisa_srg_0030",
+        "cisa_srg_0005"
+       ]
+      },
+      {
+       "id": "q018",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0032",
+        "nist_ir8374_0001",
+        "cisa_srg_0031",
+        "cisa_srg_0033"
+       ]
+      },
+      {
+       "id": "q019",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0010",
+        "cisa_srg_0012",
+        "cisa_srg_0011",
+        "mitre_attack_0050",
+        "cisa_srg_0027"
+       ]
+      },
+      {
+       "id": "q020",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0027",
+        "cisa_srg_0028",
+        "cisa_srg_0026",
+        "cisa_srg_0023",
+        "nist_ir8374_0005"
+       ]
+      },
+      {
+       "id": "q021",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0006",
+        "nist_ir8374_0024",
+        "nist_ir8374_0023",
+        "nist_ir8374_0000",
+        "cisa_srg_0047"
+       ]
+      },
+      {
+       "id": "q022",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0049",
+        "mitre_attack_0068",
+        "mitre_attack_0019",
+        "cisa_srg_0040",
+        "nist_ir8374_0023"
+       ]
+      },
+      {
+       "id": "q023",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0005",
+        "nist_ir8374_0004",
+        "cisa_srg_0027",
+        "cisa_srg_0026",
+        "cisa_srg_0022"
+       ]
+      },
+      {
+       "id": "q024",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0001",
+        "cisa_srg_0000",
+        "cisa_srg_0033",
+        "mitre_attack_0021",
+        "cisa_srg_0036"
+       ]
+      },
+      {
+       "id": "q025",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0013",
+        "nist_ir8374_0012",
+        "cisa_srg_0001",
+        "cisa_srg_0002",
+        "cisa_srg_0031"
+       ]
+      },
+      {
+       "id": "q026",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0023",
+        "nist_ir8374_0024",
+        "cisa_srg_0004",
+        "cisa_srg_0003",
+        "cisa_srg_0000"
+       ]
+      },
+      {
+       "id": "q027",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0015",
+        "mitre_attack_0031",
+        "cisa_srg_0019",
+        "mitre_attack_0001",
+        "mitre_attack_0000"
+       ]
+      },
+      {
+       "id": "q028",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0002",
+        "nist_sp80061r3_0051",
+        "nist_sp80061r3_0003",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0006"
+       ]
+      },
+      {
+       "id": "q029",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0001",
+        "nist_ir8374_0009"
+       ]
+      },
+      {
+       "id": "q030",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0011",
+        "nist_sp80061r3_0012",
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0045",
+        "nist_sp80061r3_0044"
+       ]
+      },
+      {
+       "id": "q031",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0013",
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0012",
+        "nist_sp80061r3_0011",
+        "nist_sp80061r3_0039"
+       ]
+      },
+      {
+       "id": "q032",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0043",
+        "nist_sp80061r3_0042",
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0041",
+        "nist_sp80061r3_0014"
+       ]
+      },
+      {
+       "id": "q033",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0047",
+        "nist_sp80061r3_0046",
+        "nist_sp80061r3_0039",
+        "nist_sp80061r3_0038",
+        "nist_sp80061r3_0041"
+       ]
+      },
+      {
+       "id": "q034",
+       "rank": 2,
+       "top": [
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0029",
+        "nist_sp80061r3_0014",
+        "nist_sp80061r3_0017",
+        "nist_sp80061r3_0028"
+       ]
+      },
+      {
+       "id": "q035",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0014",
+        "nist_sp80061r3_0039",
+        "nist_sp80061r3_0029",
+        "nist_sp80061r3_0004",
+        "nist_sp80061r3_0003"
+       ]
+      },
+      {
+       "id": "q036",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0018",
+        "mitre_attack_0019",
+        "mitre_attack_0020",
+        "mitre_attack_0021",
+        "mitre_attack_0015"
+       ]
+      },
+      {
+       "id": "q037",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0022",
+        "mitre_attack_0056",
+        "mitre_attack_0021",
+        "mitre_attack_0068",
+        "mitre_attack_0071"
+       ]
+      },
+      {
+       "id": "q038",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0008",
+        "mitre_attack_0007",
+        "mitre_attack_0045",
+        "mitre_attack_0046",
+        "mitre_attack_0006"
+       ]
+      },
+      {
+       "id": "q039",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0024",
+        "cisa_srg_0024",
+        "cisa_srg_0009",
+        "mitre_attack_0002",
+        "cisa_srg_0020"
+       ]
+      },
+      {
+       "id": "q040",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0006",
+        "cisa_srg_0005",
+        "cisa_srg_0006",
+        "cisa_srg_0040",
+        "mitre_attack_0068"
+       ]
+      },
+      {
+       "id": "q041",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0045",
+        "nist_sp80061r3_0044",
+        "cisa_srg_0035",
+        "nist_sp80061r3_0043",
+        "nist_sp80061r3_0040"
+       ]
+      }
+     ]
+    }
+   },
+   "embedding_model": "gemini-embedding-001"
+  },
+  {
+   "max_tokens": 650,
+   "overlap": 90,
+   "chunk_count": 159,
+   "unresolvable": [],
+   "methods": {
+    "tfidf_glossary": {
+     "summary": {
+      "all": {
+       "n": 41,
+       "recall@5": 0.8537,
+       "mrr": 0.6592
+      },
+      "cat:in_scope": {
+       "n": 24,
+       "recall@5": 0.875,
+       "mrr": 0.7304
+      },
+      "cat:multi_source": {
+       "n": 6,
+       "recall@5": 1.0,
+       "mrr": 0.5889
+      },
+      "cat:paraphrase": {
+       "n": 11,
+       "recall@5": 0.7273,
+       "mrr": 0.5422
+      },
+      "lang:en": {
+       "n": 23,
+       "recall@5": 0.8696,
+       "mrr": 0.6821
+      },
+      "lang:id": {
+       "n": 18,
+       "recall@5": 0.8333,
+       "mrr": 0.6299
+      }
+     },
+     "per_question": [
+      {
+       "id": "q001",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "cisa_srg_0031",
+        "nist_ir8374_0013",
+        "mitre_attack_0054",
+        "cisa_srg_0023"
+       ]
+      },
+      {
+       "id": "q002",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0054",
+        "cisa_srg_0004",
+        "mitre_attack_0015",
+        "mitre_attack_0014",
+        "mitre_attack_0017"
+       ]
+      },
+      {
+       "id": "q003",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "mitre_attack_0015",
+        "cisa_srg_0032",
+        "cisa_srg_0005",
+        "nist_sp80061r3_0012"
+       ]
+      },
+      {
+       "id": "q004",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0005",
+        "cisa_srg_0031",
+        "nist_ir8374_0004",
+        "nist_ir8374_0016",
+        "cisa_srg_0023"
+       ]
+      },
+      {
+       "id": "q005",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0006",
+        "mitre_attack_0001",
+        "mitre_attack_0003",
+        "cisa_srg_0007",
+        "mitre_attack_0009"
+       ]
+      },
+      {
+       "id": "q006",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0003",
+        "cisa_srg_0010",
+        "mitre_attack_0036",
+        "mitre_attack_0040",
+        "mitre_attack_0025"
+       ]
+      },
+      {
+       "id": "q007",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0012",
+        "mitre_attack_0000",
+        "mitre_attack_0049",
+        "cisa_srg_0033",
+        "cisa_srg_0034"
+       ]
+      },
+      {
+       "id": "q008",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0013",
+        "cisa_srg_0012",
+        "mitre_attack_0052",
+        "mitre_attack_0049",
+        "mitre_attack_0000"
+       ]
+      },
+      {
+       "id": "q009",
+       "rank": 10,
+       "top": [
+        "nist_sp80061r3_0041",
+        "mitre_attack_0016",
+        "nist_sp80061r3_0021",
+        "cisa_srg_0020",
+        "nist_ir8374_0014"
+       ]
+      },
+      {
+       "id": "q010",
+       "rank": 7,
+       "top": [
+        "nist_sp80061r3_0011",
+        "cisa_srg_0036",
+        "nist_sp80061r3_0015",
+        "nist_sp80061r3_0009",
+        "cisa_srg_0032"
+       ]
+      },
+      {
+       "id": "q011",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0050",
+        "cisa_srg_0023",
+        "cisa_srg_0035",
+        "nist_sp80061r3_0037",
+        "cisa_srg_0027"
+       ]
+      },
+      {
+       "id": "q012",
+       "rank": 27,
+       "top": [
+        "mitre_attack_0014",
+        "mitre_attack_0009",
+        "mitre_attack_0038",
+        "nist_sp80061r3_0037",
+        "cisa_srg_0027"
+       ]
+      },
+      {
+       "id": "q013",
+       "rank": 10,
+       "top": [
+        "nist_sp80061r3_0041",
+        "nist_ir8374_0001",
+        "mitre_attack_0016",
+        "nist_sp80061r3_0021",
+        "cisa_srg_0020"
+       ]
+      },
+      {
+       "id": "q014",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0014",
+        "mitre_attack_0015",
+        "cisa_srg_0025",
+        "mitre_attack_0026",
+        "mitre_attack_0052"
+       ]
+      },
+      {
+       "id": "q015",
+       "rank": 2,
+       "top": [
+        "nist_sp80061r3_0032",
+        "cisa_srg_0027",
+        "cisa_srg_0023",
+        "nist_ir8374_0000",
+        "mitre_attack_0017"
+       ]
+      },
+      {
+       "id": "q016",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0028",
+        "cisa_srg_0023",
+        "cisa_srg_0004",
+        "cisa_srg_0030",
+        "mitre_attack_0052"
+       ]
+      },
+      {
+       "id": "q017",
+       "rank": 4,
+       "top": [
+        "cisa_srg_0024",
+        "nist_ir8374_0004",
+        "nist_ir8374_0007",
+        "nist_sp80061r3_0039",
+        "nist_ir8374_0010"
+       ]
+      },
+      {
+       "id": "q018",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0003",
+        "cisa_srg_0006",
+        "cisa_srg_0024",
+        "cisa_srg_0023"
+       ]
+      },
+      {
+       "id": "q019",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0009",
+        "cisa_srg_0008",
+        "cisa_srg_0007",
+        "mitre_attack_0041",
+        "cisa_srg_0018"
+       ]
+      },
+      {
+       "id": "q020",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0008",
+        "cisa_srg_0021",
+        "cisa_srg_0020",
+        "mitre_attack_0021",
+        "cisa_srg_0012"
+       ]
+      },
+      {
+       "id": "q021",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0038",
+        "nist_ir8374_0004",
+        "nist_sp80061r3_0014",
+        "cisa_srg_0035",
+        "cisa_srg_0006"
+       ]
+      },
+      {
+       "id": "q022",
+       "rank": 3,
+       "top": [
+        "mitre_attack_0054",
+        "mitre_attack_0015",
+        "nist_ir8374_0017",
+        "nist_ir8374_0016",
+        "nist_ir8374_0001"
+       ]
+      },
+      {
+       "id": "q023",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0003",
+        "nist_ir8374_0002",
+        "nist_ir8374_0004",
+        "cisa_srg_0029",
+        "cisa_srg_0023"
+       ]
+      },
+      {
+       "id": "q024",
+       "rank": 18,
+       "top": [
+        "mitre_attack_0019",
+        "mitre_attack_0018",
+        "mitre_attack_0056",
+        "nist_sp80061r3_0002",
+        "nist_ir8374_0015"
+       ]
+      },
+      {
+       "id": "q025",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0002",
+        "nist_ir8374_0001",
+        "nist_sp80061r3_0016",
+        "nist_sp80061r3_0009",
+        "nist_ir8374_0008"
+       ]
+      },
+      {
+       "id": "q026",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0018",
+        "nist_ir8374_0000",
+        "nist_sp80061r3_0019",
+        "nist_ir8374_0005",
+        "cisa_srg_0003"
+       ]
+      },
+      {
+       "id": "q027",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0024",
+        "nist_ir8374_0002",
+        "cisa_srg_0014",
+        "mitre_attack_0051",
+        "cisa_srg_0015"
+       ]
+      },
+      {
+       "id": "q028",
+       "rank": 2,
+       "top": [
+        "nist_sp80061r3_0040",
+        "nist_sp80061r3_0041",
+        "nist_ir8374_0015",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0036"
+       ]
+      },
+      {
+       "id": "q029",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0008",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0000",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0007"
+       ]
+      },
+      {
+       "id": "q030",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0000",
+        "nist_sp80061r3_0037",
+        "nist_sp80061r3_0035",
+        "nist_sp80061r3_0015"
+       ]
+      },
+      {
+       "id": "q031",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0011",
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0017",
+        "nist_ir8374_0009"
+       ]
+      },
+      {
+       "id": "q032",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0034",
+        "nist_sp80061r3_0018",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0032",
+        "nist_sp80061r3_0009"
+       ]
+      },
+      {
+       "id": "q033",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0037",
+        "nist_sp80061r3_0036",
+        "nist_sp80061r3_0038",
+        "nist_sp80061r3_0034",
+        "nist_sp80061r3_0008"
+       ]
+      },
+      {
+       "id": "q034",
+       "rank": 4,
+       "top": [
+        "cisa_srg_0036",
+        "cisa_srg_0005",
+        "nist_ir8374_0004",
+        "nist_sp80061r3_0023",
+        "nist_sp80061r3_0005"
+       ]
+      },
+      {
+       "id": "q035",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0012",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0008",
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0007"
+       ]
+      },
+      {
+       "id": "q036",
+       "rank": 17,
+       "top": [
+        "mitre_attack_0017",
+        "mitre_attack_0000",
+        "mitre_attack_0006",
+        "mitre_attack_0025",
+        "mitre_attack_0045"
+       ]
+      },
+      {
+       "id": "q037",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0017",
+        "mitre_attack_0044",
+        "mitre_attack_0054",
+        "mitre_attack_0018",
+        "mitre_attack_0049"
+       ]
+      },
+      {
+       "id": "q038",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0010",
+        "mitre_attack_0005",
+        "mitre_attack_0003",
+        "mitre_attack_0009",
+        "mitre_attack_0040"
+       ]
+      },
+      {
+       "id": "q039",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0016",
+        "mitre_attack_0019",
+        "mitre_attack_0004",
+        "nist_sp80061r3_0041",
+        "mitre_attack_0002"
+       ]
+      },
+      {
+       "id": "q040",
+       "rank": 5,
+       "top": [
+        "nist_ir8374_0011",
+        "nist_ir8374_0009",
+        "mitre_attack_0015",
+        "nist_ir8374_0008",
+        "mitre_attack_0054"
+       ]
+      },
+      {
+       "id": "q041",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0036",
+        "cisa_srg_0035",
+        "cisa_srg_0027",
+        "cisa_srg_0005",
+        "nist_sp80061r3_0035"
+       ]
+      }
+     ]
+    },
+    "tfidf_plain": {
+     "summary": {
+      "all": {
+       "n": 41,
+       "recall@5": 0.8049,
+       "mrr": 0.6346
+      },
+      "cat:in_scope": {
+       "n": 24,
+       "recall@5": 0.875,
+       "mrr": 0.7286
+      },
+      "cat:multi_source": {
+       "n": 6,
+       "recall@5": 0.5,
+       "mrr": 0.3059
+      },
+      "cat:paraphrase": {
+       "n": 11,
+       "recall@5": 0.8182,
+       "mrr": 0.6089
+      },
+      "lang:en": {
+       "n": 23,
+       "recall@5": 0.8696,
+       "mrr": 0.6821
+      },
+      "lang:id": {
+       "n": 18,
+       "recall@5": 0.7222,
+       "mrr": 0.5739
+      }
+     },
+     "per_question": [
+      {
+       "id": "q001",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "cisa_srg_0031",
+        "nist_ir8374_0013",
+        "mitre_attack_0054",
+        "cisa_srg_0023"
+       ]
+      },
+      {
+       "id": "q002",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0054",
+        "cisa_srg_0004",
+        "mitre_attack_0015",
+        "mitre_attack_0014",
+        "mitre_attack_0017"
+       ]
+      },
+      {
+       "id": "q003",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "mitre_attack_0015",
+        "cisa_srg_0032",
+        "cisa_srg_0005",
+        "nist_sp80061r3_0012"
+       ]
+      },
+      {
+       "id": "q004",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "cisa_srg_0023",
+        "cisa_srg_0031",
+        "cisa_srg_0005",
+        "cisa_srg_0017"
+       ]
+      },
+      {
+       "id": "q005",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0006",
+        "mitre_attack_0001",
+        "mitre_attack_0003",
+        "cisa_srg_0007",
+        "mitre_attack_0009"
+       ]
+      },
+      {
+       "id": "q006",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0003",
+        "cisa_srg_0010",
+        "mitre_attack_0036",
+        "mitre_attack_0040",
+        "mitre_attack_0025"
+       ]
+      },
+      {
+       "id": "q007",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0012",
+        "mitre_attack_0000",
+        "mitre_attack_0049",
+        "cisa_srg_0033",
+        "cisa_srg_0034"
+       ]
+      },
+      {
+       "id": "q008",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0013",
+        "cisa_srg_0012",
+        "mitre_attack_0052",
+        "mitre_attack_0049",
+        "mitre_attack_0000"
+       ]
+      },
+      {
+       "id": "q009",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0024",
+        "cisa_srg_0015",
+        "cisa_srg_0037",
+        "nist_ir8374_0001",
+        "nist_ir8374_0000"
+       ]
+      },
+      {
+       "id": "q010",
+       "rank": 7,
+       "top": [
+        "nist_sp80061r3_0011",
+        "cisa_srg_0036",
+        "nist_sp80061r3_0015",
+        "nist_sp80061r3_0009",
+        "cisa_srg_0032"
+       ]
+      },
+      {
+       "id": "q011",
+       "rank": 18,
+       "top": [
+        "cisa_srg_0037",
+        "nist_ir8374_0001",
+        "nist_ir8374_0000",
+        "cisa_srg_0036",
+        "nist_ir8374_0005"
+       ]
+      },
+      {
+       "id": "q012",
+       "rank": 27,
+       "top": [
+        "mitre_attack_0014",
+        "mitre_attack_0009",
+        "mitre_attack_0038",
+        "nist_sp80061r3_0037",
+        "cisa_srg_0027"
+       ]
+      },
+      {
+       "id": "q013",
+       "rank": 18,
+       "top": [
+        "cisa_srg_0037",
+        "nist_ir8374_0001",
+        "nist_ir8374_0000",
+        "cisa_srg_0036",
+        "nist_ir8374_0005"
+       ]
+      },
+      {
+       "id": "q014",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0014",
+        "mitre_attack_0015",
+        "cisa_srg_0025",
+        "mitre_attack_0026",
+        "mitre_attack_0052"
+       ]
+      },
+      {
+       "id": "q015",
+       "rank": 2,
+       "top": [
+        "nist_sp80061r3_0032",
+        "cisa_srg_0027",
+        "cisa_srg_0023",
+        "nist_ir8374_0000",
+        "mitre_attack_0017"
+       ]
+      },
+      {
+       "id": "q016",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0028",
+        "mitre_attack_0052",
+        "nist_sp80061r3_0041",
+        "mitre_attack_0030",
+        "mitre_attack_0046"
+       ]
+      },
+      {
+       "id": "q017",
+       "rank": 4,
+       "top": [
+        "cisa_srg_0024",
+        "nist_ir8374_0004",
+        "nist_ir8374_0007",
+        "nist_sp80061r3_0039",
+        "nist_ir8374_0010"
+       ]
+      },
+      {
+       "id": "q018",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0003",
+        "cisa_srg_0006",
+        "cisa_srg_0023",
+        "cisa_srg_0005"
+       ]
+      },
+      {
+       "id": "q019",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0009",
+        "cisa_srg_0008",
+        "cisa_srg_0007",
+        "mitre_attack_0041",
+        "cisa_srg_0018"
+       ]
+      },
+      {
+       "id": "q020",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0008",
+        "cisa_srg_0020",
+        "cisa_srg_0021",
+        "cisa_srg_0012",
+        "mitre_attack_0021"
+       ]
+      },
+      {
+       "id": "q021",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0038",
+        "nist_ir8374_0004",
+        "nist_sp80061r3_0014",
+        "cisa_srg_0035",
+        "cisa_srg_0006"
+       ]
+      },
+      {
+       "id": "q022",
+       "rank": 62,
+       "top": [
+        "mitre_attack_0054",
+        "cisa_srg_0004",
+        "mitre_attack_0015",
+        "mitre_attack_0014",
+        "mitre_attack_0017"
+       ]
+      },
+      {
+       "id": "q023",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0003",
+        "nist_ir8374_0002",
+        "nist_ir8374_0004",
+        "cisa_srg_0029",
+        "cisa_srg_0023"
+       ]
+      },
+      {
+       "id": "q024",
+       "rank": 3,
+       "top": [
+        "mitre_attack_0054",
+        "cisa_srg_0000",
+        "nist_ir8374_0001",
+        "cisa_srg_0003",
+        "mitre_attack_0056"
+       ]
+      },
+      {
+       "id": "q025",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0002",
+        "nist_ir8374_0001",
+        "nist_sp80061r3_0016",
+        "nist_sp80061r3_0009",
+        "nist_ir8374_0008"
+       ]
+      },
+      {
+       "id": "q026",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0018",
+        "nist_ir8374_0000",
+        "nist_sp80061r3_0019",
+        "nist_ir8374_0005",
+        "cisa_srg_0003"
+       ]
+      },
+      {
+       "id": "q027",
+       "rank": 12,
+       "top": [
+        "cisa_srg_0014",
+        "cisa_srg_0000",
+        "cisa_srg_0001",
+        "cisa_srg_0002",
+        "cisa_srg_0003"
+       ]
+      },
+      {
+       "id": "q028",
+       "rank": 2,
+       "top": [
+        "nist_sp80061r3_0040",
+        "nist_sp80061r3_0041",
+        "nist_ir8374_0015",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0036"
+       ]
+      },
+      {
+       "id": "q029",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0008",
+        "nist_sp80061r3_0000",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0006"
+       ]
+      },
+      {
+       "id": "q030",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0000",
+        "nist_sp80061r3_0037",
+        "nist_sp80061r3_0035",
+        "nist_sp80061r3_0015"
+       ]
+      },
+      {
+       "id": "q031",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0011",
+        "nist_sp80061r3_0009",
+        "cisa_srg_0000",
+        "cisa_srg_0001",
+        "cisa_srg_0002"
+       ]
+      },
+      {
+       "id": "q032",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0034",
+        "nist_sp80061r3_0018",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0032",
+        "nist_sp80061r3_0009"
+       ]
+      },
+      {
+       "id": "q033",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0037",
+        "nist_sp80061r3_0036",
+        "nist_sp80061r3_0038",
+        "nist_sp80061r3_0034",
+        "nist_sp80061r3_0008"
+       ]
+      },
+      {
+       "id": "q034",
+       "rank": 4,
+       "top": [
+        "cisa_srg_0036",
+        "nist_ir8374_0004",
+        "cisa_srg_0005",
+        "nist_sp80061r3_0023",
+        "cisa_srg_0000"
+       ]
+      },
+      {
+       "id": "q035",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0012",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0008",
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0007"
+       ]
+      },
+      {
+       "id": "q036",
+       "rank": 17,
+       "top": [
+        "mitre_attack_0017",
+        "mitre_attack_0000",
+        "mitre_attack_0006",
+        "mitre_attack_0025",
+        "mitre_attack_0045"
+       ]
+      },
+      {
+       "id": "q037",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0017",
+        "mitre_attack_0044",
+        "mitre_attack_0054",
+        "mitre_attack_0057",
+        "mitre_attack_0035"
+       ]
+      },
+      {
+       "id": "q038",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0010",
+        "mitre_attack_0005",
+        "mitre_attack_0003",
+        "mitre_attack_0009",
+        "mitre_attack_0040"
+       ]
+      },
+      {
+       "id": "q039",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0019",
+        "mitre_attack_0056",
+        "cisa_srg_0006",
+        "mitre_attack_0044",
+        "mitre_attack_0027"
+       ]
+      },
+      {
+       "id": "q040",
+       "rank": 5,
+       "top": [
+        "nist_ir8374_0011",
+        "nist_ir8374_0009",
+        "mitre_attack_0015",
+        "nist_ir8374_0008",
+        "mitre_attack_0054"
+       ]
+      },
+      {
+       "id": "q041",
+       "rank": 28,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0001",
+        "cisa_srg_0002",
+        "cisa_srg_0003",
+        "cisa_srg_0004"
+       ]
+      }
+     ]
+    },
+    "embedding": {
+     "summary": {
+      "all": {
+       "n": 41,
+       "recall@5": 1.0,
+       "mrr": 0.9228
+      },
+      "cat:in_scope": {
+       "n": 24,
+       "recall@5": 1.0,
+       "mrr": 0.9306
+      },
+      "cat:multi_source": {
+       "n": 6,
+       "recall@5": 1.0,
+       "mrr": 0.9167
+      },
+      "cat:paraphrase": {
+       "n": 11,
+       "recall@5": 1.0,
+       "mrr": 0.9091
+      },
+      "lang:en": {
+       "n": 23,
+       "recall@5": 1.0,
+       "mrr": 0.8841
+      },
+      "lang:id": {
+       "n": 18,
+       "recall@5": 1.0,
+       "mrr": 0.9722
+      }
+     },
+     "per_question": [
+      {
+       "id": "q001",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "nist_ir8374_0004",
+        "mitre_attack_0054",
+        "cisa_srg_0031",
+        "cisa_srg_0018"
+       ]
+      },
+      {
+       "id": "q002",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0018",
+        "cisa_srg_0004",
+        "nist_ir8374_0004",
+        "nist_ir8374_0013",
+        "cisa_srg_0028"
+       ]
+      },
+      {
+       "id": "q003",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "cisa_srg_0005",
+        "nist_ir8374_0010",
+        "nist_sp80061r3_0023",
+        "cisa_srg_0017"
+       ]
+      },
+      {
+       "id": "q004",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "nist_sp80061r3_0024",
+        "nist_sp80061r3_0012",
+        "nist_sp80061r3_0026",
+        "cisa_srg_0005"
+       ]
+      },
+      {
+       "id": "q005",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0007",
+        "cisa_srg_0006",
+        "mitre_attack_0010",
+        "mitre_attack_0009",
+        "mitre_attack_0038"
+       ]
+      },
+      {
+       "id": "q006",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0036",
+        "cisa_srg_0010",
+        "mitre_attack_0004",
+        "mitre_attack_0005",
+        "cisa_srg_0011"
+       ]
+      },
+      {
+       "id": "q007",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0012",
+        "cisa_srg_0013",
+        "mitre_attack_0000",
+        "cisa_srg_0021",
+        "cisa_srg_0015"
+       ]
+      },
+      {
+       "id": "q008",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0013",
+        "cisa_srg_0012",
+        "mitre_attack_0000",
+        "cisa_srg_0014",
+        "mitre_attack_0051"
+       ]
+      },
+      {
+       "id": "q009",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0015",
+        "cisa_srg_0016",
+        "nist_ir8374_0003",
+        "cisa_srg_0018",
+        "cisa_srg_0007"
+       ]
+      },
+      {
+       "id": "q010",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0016",
+        "cisa_srg_0018",
+        "nist_ir8374_0003",
+        "nist_ir8374_0015",
+        "nist_ir8374_0002"
+       ]
+      },
+      {
+       "id": "q011",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0023",
+        "cisa_srg_0028",
+        "cisa_srg_0024",
+        "nist_ir8374_0003",
+        "nist_ir8374_0002"
+       ]
+      },
+      {
+       "id": "q012",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0023",
+        "cisa_srg_0028",
+        "cisa_srg_0019",
+        "cisa_srg_0029",
+        "cisa_srg_0031"
+       ]
+      },
+      {
+       "id": "q013",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0024",
+        "nist_ir8374_0001",
+        "cisa_srg_0023",
+        "cisa_srg_0000",
+        "nist_ir8374_0004"
+       ]
+      },
+      {
+       "id": "q014",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0020",
+        "cisa_srg_0025",
+        "mitre_attack_0014",
+        "mitre_attack_0015",
+        "cisa_srg_0000"
+       ]
+      },
+      {
+       "id": "q015",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0027",
+        "cisa_srg_0032",
+        "cisa_srg_0034",
+        "cisa_srg_0033",
+        "cisa_srg_0035"
+       ]
+      },
+      {
+       "id": "q016",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0028",
+        "cisa_srg_0022",
+        "cisa_srg_0029",
+        "mitre_attack_0014",
+        "cisa_srg_0004"
+       ]
+      },
+      {
+       "id": "q017",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0031",
+        "cisa_srg_0030",
+        "cisa_srg_0023",
+        "cisa_srg_0024",
+        "cisa_srg_0004"
+       ]
+      },
+      {
+       "id": "q018",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0024",
+        "cisa_srg_0023",
+        "nist_ir8374_0001",
+        "cisa_srg_0025"
+       ]
+      },
+      {
+       "id": "q019",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0009",
+        "cisa_srg_0008",
+        "cisa_srg_0007",
+        "cisa_srg_0021",
+        "mitre_attack_0038"
+       ]
+      },
+      {
+       "id": "q020",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0020",
+        "cisa_srg_0021",
+        "nist_ir8374_0003",
+        "cisa_srg_0017",
+        "cisa_srg_0018"
+       ]
+      },
+      {
+       "id": "q021",
+       "rank": 3,
+       "top": [
+        "nist_ir8374_0018",
+        "nist_ir8374_0019",
+        "nist_ir8374_0004",
+        "nist_ir8374_0008",
+        "nist_ir8374_0001"
+       ]
+      },
+      {
+       "id": "q022",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0039",
+        "mitre_attack_0015",
+        "mitre_attack_0054",
+        "mitre_attack_0014",
+        "cisa_srg_0031"
+       ]
+      },
+      {
+       "id": "q023",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0003",
+        "cisa_srg_0019",
+        "cisa_srg_0017",
+        "cisa_srg_0020",
+        "nist_ir8374_0002"
+       ]
+      },
+      {
+       "id": "q024",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0001",
+        "cisa_srg_0000",
+        "cisa_srg_0026",
+        "mitre_attack_0017",
+        "cisa_srg_0002"
+       ]
+      },
+      {
+       "id": "q025",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0001",
+        "nist_ir8374_0009",
+        "cisa_srg_0024",
+        "cisa_srg_0000",
+        "nist_ir8374_0016"
+       ]
+      },
+      {
+       "id": "q026",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0018",
+        "nist_ir8374_0019",
+        "cisa_srg_0003",
+        "cisa_srg_0000",
+        "cisa_srg_0002"
+       ]
+      },
+      {
+       "id": "q027",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0012",
+        "mitre_attack_0024",
+        "cisa_srg_0015",
+        "mitre_attack_0000",
+        "cisa_srg_0013"
+       ]
+      },
+      {
+       "id": "q028",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0001",
+        "nist_sp80061r3_0041",
+        "nist_sp80061r3_0002",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0006"
+       ]
+      },
+      {
+       "id": "q029",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0008",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0000"
+       ]
+      },
+      {
+       "id": "q030",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0036",
+        "nist_sp80061r3_0011",
+        "nist_sp80061r3_0000"
+       ]
+      },
+      {
+       "id": "q031",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0011",
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0032",
+        "cisa_srg_0032"
+       ]
+      },
+      {
+       "id": "q032",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0034",
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0030",
+        "nist_sp80061r3_0033",
+        "nist_sp80061r3_0032"
+       ]
+      },
+      {
+       "id": "q033",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0037",
+        "nist_sp80061r3_0033",
+        "nist_sp80061r3_0031",
+        "nist_sp80061r3_0038",
+        "nist_sp80061r3_0032"
+       ]
+      },
+      {
+       "id": "q034",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0024",
+        "nist_sp80061r3_0012",
+        "nist_sp80061r3_0015",
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0002"
+       ]
+      },
+      {
+       "id": "q035",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0012",
+        "nist_sp80061r3_0032",
+        "nist_sp80061r3_0024",
+        "nist_sp80061r3_0003",
+        "nist_sp80061r3_0000"
+       ]
+      },
+      {
+       "id": "q036",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0014",
+        "mitre_attack_0015",
+        "mitre_attack_0017",
+        "mitre_attack_0016",
+        "mitre_attack_0011"
+       ]
+      },
+      {
+       "id": "q037",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0017",
+        "mitre_attack_0044",
+        "mitre_attack_0054",
+        "mitre_attack_0056",
+        "mitre_attack_0046"
+       ]
+      },
+      {
+       "id": "q038",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0004",
+        "mitre_attack_0005",
+        "mitre_attack_0036",
+        "mitre_attack_0040",
+        "cisa_srg_0010"
+       ]
+      },
+      {
+       "id": "q039",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0019",
+        "mitre_attack_0001",
+        "cisa_srg_0018",
+        "cisa_srg_0026",
+        "cisa_srg_0010"
+       ]
+      },
+      {
+       "id": "q040",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0004",
+        "cisa_srg_0004",
+        "cisa_srg_0031",
+        "mitre_attack_0054",
+        "nist_ir8374_0013"
+       ]
+      },
+      {
+       "id": "q041",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0036",
+        "nist_sp80061r3_0035",
+        "cisa_srg_0027",
+        "nist_sp80061r3_0011",
+        "nist_sp80061r3_0010"
+       ]
+      }
+     ]
+    }
+   },
+   "embedding_model": "gemini-embedding-001"
+  },
+  {
+   "max_tokens": 800,
+   "overlap": 100,
+   "chunk_count": 134,
+   "unresolvable": [],
+   "methods": {
+    "tfidf_glossary": {
+     "summary": {
+      "all": {
+       "n": 41,
+       "recall@5": 0.8537,
+       "mrr": 0.6895
+      },
+      "cat:in_scope": {
+       "n": 24,
+       "recall@5": 0.875,
+       "mrr": 0.7718
+      },
+      "cat:multi_source": {
+       "n": 6,
+       "recall@5": 1.0,
+       "mrr": 0.7083
+      },
+      "cat:paraphrase": {
+       "n": 11,
+       "recall@5": 0.7273,
+       "mrr": 0.4995
+      },
+      "lang:en": {
+       "n": 23,
+       "recall@5": 0.8696,
+       "mrr": 0.7424
+      },
+      "lang:id": {
+       "n": 18,
+       "recall@5": 0.8333,
+       "mrr": 0.6219
+      }
+     },
+     "per_question": [
+      {
+       "id": "q001",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "cisa_srg_0025",
+        "mitre_attack_0047",
+        "nist_ir8374_0010",
+        "mitre_attack_0011"
+       ]
+      },
+      {
+       "id": "q002",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0047",
+        "cisa_srg_0004",
+        "mitre_attack_0013",
+        "mitre_attack_0010",
+        "mitre_attack_0038"
+       ]
+      },
+      {
+       "id": "q003",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "mitre_attack_0011",
+        "cisa_srg_0026",
+        "mitre_attack_0010",
+        "nist_sp80061r3_0010"
+       ]
+      },
+      {
+       "id": "q004",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0005",
+        "cisa_srg_0004",
+        "cisa_srg_0025",
+        "nist_ir8374_0013",
+        "nist_sp80061r3_0031"
+       ]
+      },
+      {
+       "id": "q005",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0006",
+        "mitre_attack_0002",
+        "mitre_attack_0001",
+        "mitre_attack_0007",
+        "mitre_attack_0032"
+       ]
+      },
+      {
+       "id": "q006",
+       "rank": 3,
+       "top": [
+        "cisa_srg_0003",
+        "mitre_attack_0030",
+        "cisa_srg_0009",
+        "mitre_attack_0004",
+        "mitre_attack_0020"
+       ]
+      },
+      {
+       "id": "q007",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0010",
+        "mitre_attack_0000",
+        "mitre_attack_0043",
+        "cisa_srg_0027",
+        "cisa_srg_0028"
+       ]
+      },
+      {
+       "id": "q008",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0010",
+        "mitre_attack_0045",
+        "mitre_attack_0043",
+        "mitre_attack_0000",
+        "cisa_srg_0028"
+       ]
+      },
+      {
+       "id": "q009",
+       "rank": 9,
+       "top": [
+        "nist_sp80061r3_0033",
+        "mitre_attack_0012",
+        "cisa_srg_0016",
+        "nist_sp80061r3_0017",
+        "nist_ir8374_0011"
+       ]
+      },
+      {
+       "id": "q010",
+       "rank": 6,
+       "top": [
+        "nist_sp80061r3_0009",
+        "cisa_srg_0030",
+        "nist_sp80061r3_0013",
+        "cisa_srg_0026",
+        "nist_sp80061r3_0007"
+       ]
+      },
+      {
+       "id": "q011",
+       "rank": 4,
+       "top": [
+        "nist_sp80061r3_0030",
+        "cisa_srg_0024",
+        "cisa_srg_0029",
+        "cisa_srg_0019",
+        "cisa_srg_0022"
+       ]
+      },
+      {
+       "id": "q012",
+       "rank": 11,
+       "top": [
+        "mitre_attack_0010",
+        "mitre_attack_0007",
+        "mitre_attack_0032",
+        "cisa_srg_0022",
+        "nist_sp80061r3_0030"
+       ]
+      },
+      {
+       "id": "q013",
+       "rank": 10,
+       "top": [
+        "nist_sp80061r3_0033",
+        "nist_ir8374_0001",
+        "mitre_attack_0012",
+        "cisa_srg_0022",
+        "cisa_srg_0016"
+       ]
+      },
+      {
+       "id": "q014",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0010",
+        "mitre_attack_0011",
+        "cisa_srg_0020",
+        "mitre_attack_0045",
+        "mitre_attack_0038"
+       ]
+      },
+      {
+       "id": "q015",
+       "rank": 2,
+       "top": [
+        "nist_sp80061r3_0026",
+        "cisa_srg_0022",
+        "nist_sp80061r3_0032",
+        "nist_ir8374_0000",
+        "cisa_srg_0019"
+       ]
+      },
+      {
+       "id": "q016",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0023",
+        "cisa_srg_0024",
+        "cisa_srg_0019",
+        "cisa_srg_0004",
+        "mitre_attack_0045"
+       ]
+      },
+      {
+       "id": "q017",
+       "rank": 3,
+       "top": [
+        "cisa_srg_0020",
+        "cisa_srg_0019",
+        "nist_sp80061r3_0032",
+        "nist_ir8374_0003",
+        "cisa_srg_0018"
+       ]
+      },
+      {
+       "id": "q018",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0003",
+        "cisa_srg_0006",
+        "cisa_srg_0005",
+        "cisa_srg_0019"
+       ]
+      },
+      {
+       "id": "q019",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0008",
+        "cisa_srg_0007",
+        "mitre_attack_0035",
+        "cisa_srg_0014",
+        "mitre_attack_0032"
+       ]
+      },
+      {
+       "id": "q020",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0006",
+        "cisa_srg_0017",
+        "cisa_srg_0010",
+        "mitre_attack_0017",
+        "mitre_attack_0003"
+       ]
+      },
+      {
+       "id": "q021",
+       "rank": 3,
+       "top": [
+        "nist_sp80061r3_0012",
+        "cisa_srg_0032",
+        "nist_ir8374_0003",
+        "cisa_srg_0029",
+        "cisa_srg_0031"
+       ]
+      },
+      {
+       "id": "q022",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0047",
+        "nist_ir8374_0013",
+        "mitre_attack_0011",
+        "nist_ir8374_0001",
+        "nist_sp80061r3_0031"
+       ]
+      },
+      {
+       "id": "q023",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0003",
+        "nist_ir8374_0002",
+        "cisa_srg_0024",
+        "cisa_srg_0005",
+        "cisa_srg_0019"
+       ]
+      },
+      {
+       "id": "q024",
+       "rank": 15,
+       "top": [
+        "mitre_attack_0015",
+        "mitre_attack_0014",
+        "mitre_attack_0049",
+        "mitre_attack_0029",
+        "nist_ir8374_0012"
+       ]
+      },
+      {
+       "id": "q025",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0002",
+        "nist_ir8374_0001",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0014",
+        "cisa_srg_0026"
+       ]
+      },
+      {
+       "id": "q026",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0014",
+        "nist_ir8374_0000",
+        "nist_ir8374_0005",
+        "nist_sp80061r3_0016",
+        "nist_ir8374_0004"
+       ]
+      },
+      {
+       "id": "q027",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0019",
+        "nist_ir8374_0002",
+        "cisa_srg_0011",
+        "mitre_attack_0043",
+        "mitre_attack_0004"
+       ]
+      },
+      {
+       "id": "q028",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0033",
+        "nist_sp80061r3_0004",
+        "nist_ir8374_0012",
+        "nist_sp80061r3_0032",
+        "nist_sp80061r3_0024"
+       ]
+      },
+      {
+       "id": "q029",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0004",
+        "nist_sp80061r3_0000",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0003"
+       ]
+      },
+      {
+       "id": "q030",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0008",
+        "nist_sp80061r3_0000",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0028",
+        "nist_sp80061r3_0030"
+       ]
+      },
+      {
+       "id": "q031",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0008",
+        "nist_sp80061r3_0004",
+        "nist_sp80061r3_0014",
+        "nist_sp80061r3_0009"
+       ]
+      },
+      {
+       "id": "q032",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0028",
+        "nist_sp80061r3_0027",
+        "nist_sp80061r3_0015",
+        "nist_sp80061r3_0026",
+        "nist_sp80061r3_0005"
+       ]
+      },
+      {
+       "id": "q033",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0029",
+        "nist_sp80061r3_0030",
+        "cisa_srg_0023",
+        "cisa_srg_0026",
+        "nist_sp80061r3_0006"
+       ]
+      },
+      {
+       "id": "q034",
+       "rank": 3,
+       "top": [
+        "cisa_srg_0030",
+        "cisa_srg_0005",
+        "nist_sp80061r3_0019",
+        "cisa_srg_0004",
+        "nist_sp80061r3_0004"
+       ]
+      },
+      {
+       "id": "q035",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0004",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0000",
+        "cisa_srg_0029"
+       ]
+      },
+      {
+       "id": "q036",
+       "rank": 15,
+       "top": [
+        "mitre_attack_0013",
+        "mitre_attack_0000",
+        "mitre_attack_0005",
+        "nist_sp80061r3_0032",
+        "mitre_attack_0039"
+       ]
+      },
+      {
+       "id": "q037",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0013",
+        "mitre_attack_0047",
+        "mitre_attack_0038",
+        "mitre_attack_0014",
+        "mitre_attack_0043"
+       ]
+      },
+      {
+       "id": "q038",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0004",
+        "mitre_attack_0002",
+        "mitre_attack_0034",
+        "mitre_attack_0030",
+        "mitre_attack_0007"
+       ]
+      },
+      {
+       "id": "q039",
+       "rank": 3,
+       "top": [
+        "mitre_attack_0012",
+        "mitre_attack_0001",
+        "mitre_attack_0015",
+        "mitre_attack_0003",
+        "nist_sp80061r3_0033"
+       ]
+      },
+      {
+       "id": "q040",
+       "rank": 4,
+       "top": [
+        "nist_ir8374_0008",
+        "mitre_attack_0011",
+        "nist_ir8374_0006",
+        "mitre_attack_0047",
+        "nist_ir8374_0007"
+       ]
+      },
+      {
+       "id": "q041",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0029",
+        "cisa_srg_0005",
+        "cisa_srg_0029",
+        "cisa_srg_0022",
+        "nist_sp80061r3_0028"
+       ]
+      }
+     ]
+    },
+    "tfidf_plain": {
+     "summary": {
+      "all": {
+       "n": 41,
+       "recall@5": 0.8049,
+       "mrr": 0.6751
+      },
+      "cat:in_scope": {
+       "n": 24,
+       "recall@5": 0.875,
+       "mrr": 0.7701
+      },
+      "cat:multi_source": {
+       "n": 6,
+       "recall@5": 0.5,
+       "mrr": 0.4006
+      },
+      "cat:paraphrase": {
+       "n": 11,
+       "recall@5": 0.8182,
+       "mrr": 0.6175
+      },
+      "lang:en": {
+       "n": 23,
+       "recall@5": 0.8696,
+       "mrr": 0.7424
+      },
+      "lang:id": {
+       "n": 18,
+       "recall@5": 0.7222,
+       "mrr": 0.5891
+      }
+     },
+     "per_question": [
+      {
+       "id": "q001",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "cisa_srg_0025",
+        "mitre_attack_0047",
+        "nist_ir8374_0010",
+        "mitre_attack_0011"
+       ]
+      },
+      {
+       "id": "q002",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0047",
+        "cisa_srg_0004",
+        "mitre_attack_0013",
+        "mitre_attack_0010",
+        "mitre_attack_0038"
+       ]
+      },
+      {
+       "id": "q003",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "mitre_attack_0011",
+        "cisa_srg_0026",
+        "mitre_attack_0010",
+        "nist_sp80061r3_0010"
+       ]
+      },
+      {
+       "id": "q004",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "cisa_srg_0019",
+        "cisa_srg_0025",
+        "cisa_srg_0005",
+        "cisa_srg_0014"
+       ]
+      },
+      {
+       "id": "q005",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0006",
+        "mitre_attack_0002",
+        "mitre_attack_0001",
+        "mitre_attack_0007",
+        "mitre_attack_0032"
+       ]
+      },
+      {
+       "id": "q006",
+       "rank": 3,
+       "top": [
+        "cisa_srg_0003",
+        "mitre_attack_0030",
+        "cisa_srg_0009",
+        "mitre_attack_0004",
+        "mitre_attack_0020"
+       ]
+      },
+      {
+       "id": "q007",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0010",
+        "mitre_attack_0000",
+        "mitre_attack_0043",
+        "cisa_srg_0027",
+        "cisa_srg_0028"
+       ]
+      },
+      {
+       "id": "q008",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0010",
+        "mitre_attack_0045",
+        "mitre_attack_0043",
+        "mitre_attack_0000",
+        "cisa_srg_0028"
+       ]
+      },
+      {
+       "id": "q009",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0019",
+        "cisa_srg_0012",
+        "cisa_srg_0031",
+        "nist_ir8374_0001",
+        "nist_ir8374_0000"
+       ]
+      },
+      {
+       "id": "q010",
+       "rank": 6,
+       "top": [
+        "nist_sp80061r3_0009",
+        "cisa_srg_0030",
+        "nist_sp80061r3_0013",
+        "cisa_srg_0026",
+        "nist_sp80061r3_0007"
+       ]
+      },
+      {
+       "id": "q011",
+       "rank": 17,
+       "top": [
+        "cisa_srg_0031",
+        "nist_ir8374_0001",
+        "nist_ir8374_0000",
+        "cisa_srg_0030",
+        "cisa_srg_0002"
+       ]
+      },
+      {
+       "id": "q012",
+       "rank": 11,
+       "top": [
+        "mitre_attack_0010",
+        "mitre_attack_0007",
+        "mitre_attack_0032",
+        "cisa_srg_0022",
+        "nist_sp80061r3_0030"
+       ]
+      },
+      {
+       "id": "q013",
+       "rank": 17,
+       "top": [
+        "cisa_srg_0031",
+        "nist_ir8374_0001",
+        "nist_ir8374_0000",
+        "cisa_srg_0030",
+        "cisa_srg_0002"
+       ]
+      },
+      {
+       "id": "q014",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0010",
+        "mitre_attack_0011",
+        "cisa_srg_0020",
+        "mitre_attack_0045",
+        "mitre_attack_0038"
+       ]
+      },
+      {
+       "id": "q015",
+       "rank": 2,
+       "top": [
+        "nist_sp80061r3_0026",
+        "cisa_srg_0022",
+        "nist_sp80061r3_0032",
+        "nist_ir8374_0000",
+        "cisa_srg_0019"
+       ]
+      },
+      {
+       "id": "q016",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0023",
+        "mitre_attack_0045",
+        "mitre_attack_0024",
+        "nist_sp80061r3_0033",
+        "mitre_attack_0040"
+       ]
+      },
+      {
+       "id": "q017",
+       "rank": 3,
+       "top": [
+        "cisa_srg_0020",
+        "cisa_srg_0019",
+        "nist_sp80061r3_0032",
+        "nist_ir8374_0003",
+        "cisa_srg_0018"
+       ]
+      },
+      {
+       "id": "q018",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0003",
+        "cisa_srg_0005",
+        "cisa_srg_0006",
+        "cisa_srg_0004"
+       ]
+      },
+      {
+       "id": "q019",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0008",
+        "cisa_srg_0007",
+        "mitre_attack_0035",
+        "cisa_srg_0014",
+        "mitre_attack_0032"
+       ]
+      },
+      {
+       "id": "q020",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0006",
+        "cisa_srg_0017",
+        "cisa_srg_0010",
+        "mitre_attack_0017",
+        "mitre_attack_0003"
+       ]
+      },
+      {
+       "id": "q021",
+       "rank": 3,
+       "top": [
+        "nist_sp80061r3_0012",
+        "cisa_srg_0032",
+        "nist_ir8374_0003",
+        "cisa_srg_0029",
+        "cisa_srg_0031"
+       ]
+      },
+      {
+       "id": "q022",
+       "rank": 52,
+       "top": [
+        "mitre_attack_0047",
+        "cisa_srg_0004",
+        "mitre_attack_0010",
+        "mitre_attack_0011",
+        "mitre_attack_0013"
+       ]
+      },
+      {
+       "id": "q023",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0003",
+        "nist_ir8374_0002",
+        "cisa_srg_0024",
+        "cisa_srg_0005",
+        "cisa_srg_0019"
+       ]
+      },
+      {
+       "id": "q024",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0047",
+        "nist_ir8374_0001",
+        "cisa_srg_0003",
+        "cisa_srg_0000",
+        "mitre_attack_0049"
+       ]
+      },
+      {
+       "id": "q025",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0002",
+        "nist_ir8374_0001",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0014",
+        "cisa_srg_0026"
+       ]
+      },
+      {
+       "id": "q026",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0014",
+        "nist_ir8374_0000",
+        "nist_ir8374_0005",
+        "nist_sp80061r3_0016",
+        "nist_ir8374_0004"
+       ]
+      },
+      {
+       "id": "q027",
+       "rank": 11,
+       "top": [
+        "cisa_srg_0011",
+        "cisa_srg_0000",
+        "cisa_srg_0001",
+        "cisa_srg_0002",
+        "cisa_srg_0003"
+       ]
+      },
+      {
+       "id": "q028",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0033",
+        "nist_sp80061r3_0004",
+        "nist_ir8374_0012",
+        "nist_sp80061r3_0032",
+        "nist_sp80061r3_0024"
+       ]
+      },
+      {
+       "id": "q029",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0000",
+        "nist_sp80061r3_0004",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0012"
+       ]
+      },
+      {
+       "id": "q030",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0008",
+        "nist_sp80061r3_0000",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0028",
+        "nist_sp80061r3_0030"
+       ]
+      },
+      {
+       "id": "q031",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0008",
+        "cisa_srg_0000",
+        "cisa_srg_0001",
+        "cisa_srg_0002"
+       ]
+      },
+      {
+       "id": "q032",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0028",
+        "nist_sp80061r3_0027",
+        "nist_sp80061r3_0015",
+        "nist_sp80061r3_0026",
+        "nist_sp80061r3_0005"
+       ]
+      },
+      {
+       "id": "q033",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0029",
+        "nist_sp80061r3_0030",
+        "cisa_srg_0023",
+        "cisa_srg_0026",
+        "nist_sp80061r3_0006"
+       ]
+      },
+      {
+       "id": "q034",
+       "rank": 3,
+       "top": [
+        "cisa_srg_0030",
+        "cisa_srg_0005",
+        "nist_sp80061r3_0019",
+        "cisa_srg_0004",
+        "nist_ir8374_0003"
+       ]
+      },
+      {
+       "id": "q035",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0004",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0000",
+        "cisa_srg_0029"
+       ]
+      },
+      {
+       "id": "q036",
+       "rank": 15,
+       "top": [
+        "mitre_attack_0013",
+        "mitre_attack_0000",
+        "mitre_attack_0005",
+        "nist_sp80061r3_0032",
+        "mitre_attack_0039"
+       ]
+      },
+      {
+       "id": "q037",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0013",
+        "mitre_attack_0038",
+        "mitre_attack_0047",
+        "mitre_attack_0050",
+        "mitre_attack_0037"
+       ]
+      },
+      {
+       "id": "q038",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0004",
+        "mitre_attack_0002",
+        "mitre_attack_0034",
+        "mitre_attack_0030",
+        "mitre_attack_0007"
+       ]
+      },
+      {
+       "id": "q039",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0015",
+        "mitre_attack_0049",
+        "mitre_attack_0038",
+        "cisa_srg_0006",
+        "mitre_attack_0021"
+       ]
+      },
+      {
+       "id": "q040",
+       "rank": 4,
+       "top": [
+        "nist_ir8374_0008",
+        "mitre_attack_0011",
+        "nist_ir8374_0006",
+        "mitre_attack_0047",
+        "nist_ir8374_0007"
+       ]
+      },
+      {
+       "id": "q041",
+       "rank": 23,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0001",
+        "cisa_srg_0002",
+        "cisa_srg_0003",
+        "cisa_srg_0004"
+       ]
+      }
+     ]
+    },
+    "embedding": {
+     "summary": {
+      "all": {
+       "n": 41,
+       "recall@5": 1.0,
+       "mrr": 0.9289
+      },
+      "cat:in_scope": {
+       "n": 24,
+       "recall@5": 1.0,
+       "mrr": 0.9271
+      },
+      "cat:multi_source": {
+       "n": 6,
+       "recall@5": 1.0,
+       "mrr": 1.0
+      },
+      "cat:paraphrase": {
+       "n": 11,
+       "recall@5": 1.0,
+       "mrr": 0.8939
+      },
+      "lang:en": {
+       "n": 23,
+       "recall@5": 1.0,
+       "mrr": 0.9058
+      },
+      "lang:id": {
+       "n": 18,
+       "recall@5": 1.0,
+       "mrr": 0.9583
+      }
+     },
+     "per_question": [
+      {
+       "id": "q001",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "mitre_attack_0047",
+        "nist_ir8374_0010",
+        "cisa_srg_0025",
+        "nist_ir8374_0003"
+       ]
+      },
+      {
+       "id": "q002",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "cisa_srg_0015",
+        "nist_ir8374_0003",
+        "cisa_srg_0023",
+        "cisa_srg_0002"
+       ]
+      },
+      {
+       "id": "q003",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "nist_sp80061r3_0019",
+        "nist_ir8374_0010",
+        "cisa_srg_0014",
+        "nist_sp80061r3_0018"
+       ]
+      },
+      {
+       "id": "q004",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "nist_sp80061r3_0020",
+        "nist_sp80061r3_0021",
+        "nist_sp80061r3_0010",
+        "cisa_srg_0005"
+       ]
+      },
+      {
+       "id": "q005",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0007",
+        "cisa_srg_0006",
+        "mitre_attack_0007",
+        "mitre_attack_0032",
+        "mitre_attack_0002"
+       ]
+      },
+      {
+       "id": "q006",
+       "rank": 2,
+       "top": [
+        "mitre_attack_0030",
+        "cisa_srg_0009",
+        "mitre_attack_0004",
+        "mitre_attack_0003",
+        "mitre_attack_0025"
+       ]
+      },
+      {
+       "id": "q007",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0010",
+        "mitre_attack_0000",
+        "cisa_srg_0017",
+        "cisa_srg_0012",
+        "mitre_attack_0044"
+       ]
+      },
+      {
+       "id": "q008",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0010",
+        "mitre_attack_0000",
+        "cisa_srg_0011",
+        "mitre_attack_0044",
+        "mitre_attack_0005"
+       ]
+      },
+      {
+       "id": "q009",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0012",
+        "cisa_srg_0013",
+        "cisa_srg_0007",
+        "cisa_srg_0016",
+        "nist_ir8374_0002"
+       ]
+      },
+      {
+       "id": "q010",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0013",
+        "nist_ir8374_0003",
+        "nist_ir8374_0002",
+        "nist_ir8374_0007",
+        "nist_ir8374_0009"
+       ]
+      },
+      {
+       "id": "q011",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0019",
+        "cisa_srg_0023",
+        "nist_ir8374_0002",
+        "nist_ir8374_0003",
+        "cisa_srg_0020"
+       ]
+      },
+      {
+       "id": "q012",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0019",
+        "cisa_srg_0023",
+        "cisa_srg_0024",
+        "cisa_srg_0025",
+        "mitre_attack_0032"
+       ]
+      },
+      {
+       "id": "q013",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0019",
+        "nist_ir8374_0001",
+        "cisa_srg_0000",
+        "nist_ir8374_0003",
+        "nist_ir8374_0002"
+       ]
+      },
+      {
+       "id": "q014",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0010",
+        "cisa_srg_0020",
+        "mitre_attack_0011",
+        "cisa_srg_0016",
+        "cisa_srg_0000"
+       ]
+      },
+      {
+       "id": "q015",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0022",
+        "cisa_srg_0026",
+        "cisa_srg_0028",
+        "cisa_srg_0027",
+        "cisa_srg_0029"
+       ]
+      },
+      {
+       "id": "q016",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0023",
+        "cisa_srg_0018",
+        "mitre_attack_0010",
+        "cisa_srg_0024",
+        "mitre_attack_0013"
+       ]
+      },
+      {
+       "id": "q017",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0025",
+        "cisa_srg_0019",
+        "cisa_srg_0024",
+        "cisa_srg_0023",
+        "cisa_srg_0004"
+       ]
+      },
+      {
+       "id": "q018",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0000",
+        "cisa_srg_0019",
+        "nist_ir8374_0001",
+        "cisa_srg_0020",
+        "cisa_srg_0002"
+       ]
+      },
+      {
+       "id": "q019",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0008",
+        "cisa_srg_0007",
+        "cisa_srg_0017",
+        "mitre_attack_0032",
+        "cisa_srg_0016"
+       ]
+      },
+      {
+       "id": "q020",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0017",
+        "cisa_srg_0016",
+        "nist_ir8374_0003",
+        "cisa_srg_0014",
+        "nist_ir8374_0002"
+       ]
+      },
+      {
+       "id": "q021",
+       "rank": 2,
+       "top": [
+        "nist_ir8374_0014",
+        "nist_ir8374_0003",
+        "nist_ir8374_0015",
+        "nist_ir8374_0001",
+        "nist_ir8374_0007"
+       ]
+      },
+      {
+       "id": "q022",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0031",
+        "mitre_attack_0047",
+        "mitre_attack_0010",
+        "cisa_srg_0025",
+        "cisa_srg_0018"
+       ]
+      },
+      {
+       "id": "q023",
+       "rank": 2,
+       "top": [
+        "cisa_srg_0016",
+        "nist_ir8374_0003",
+        "cisa_srg_0014",
+        "cisa_srg_0015",
+        "cisa_srg_0007"
+       ]
+      },
+      {
+       "id": "q024",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0001",
+        "cisa_srg_0000",
+        "mitre_attack_0013",
+        "cisa_srg_0002",
+        "cisa_srg_0019"
+       ]
+      },
+      {
+       "id": "q025",
+       "rank": 3,
+       "top": [
+        "cisa_srg_0001",
+        "cisa_srg_0000",
+        "nist_ir8374_0007",
+        "cisa_srg_0005",
+        "cisa_srg_0020"
+       ]
+      },
+      {
+       "id": "q026",
+       "rank": 1,
+       "top": [
+        "nist_ir8374_0014",
+        "nist_ir8374_0015",
+        "cisa_srg_0003",
+        "cisa_srg_0000",
+        "cisa_srg_0002"
+       ]
+      },
+      {
+       "id": "q027",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0010",
+        "mitre_attack_0019",
+        "cisa_srg_0012",
+        "mitre_attack_0000",
+        "nist_ir8374_0002"
+       ]
+      },
+      {
+       "id": "q028",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0001",
+        "nist_sp80061r3_0033",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0004",
+        "nist_sp80061r3_0000"
+       ]
+      },
+      {
+       "id": "q029",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0006",
+        "nist_sp80061r3_0005",
+        "nist_sp80061r3_0004",
+        "nist_ir8374_0005",
+        "nist_sp80061r3_0000"
+       ]
+      },
+      {
+       "id": "q030",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0008",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0029",
+        "nist_sp80061r3_0028",
+        "nist_sp80061r3_0000"
+       ]
+      },
+      {
+       "id": "q031",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0009",
+        "nist_sp80061r3_0008",
+        "nist_sp80061r3_0026",
+        "cisa_srg_0026"
+       ]
+      },
+      {
+       "id": "q032",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0028",
+        "nist_sp80061r3_0027",
+        "nist_sp80061r3_0007",
+        "nist_sp80061r3_0024",
+        "nist_sp80061r3_0026"
+       ]
+      },
+      {
+       "id": "q033",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0030",
+        "nist_sp80061r3_0025",
+        "nist_sp80061r3_0027",
+        "nist_sp80061r3_0026",
+        "nist_sp80061r3_0029"
+       ]
+      },
+      {
+       "id": "q034",
+       "rank": 4,
+       "top": [
+        "nist_sp80061r3_0013",
+        "nist_sp80061r3_0020",
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0019",
+        "nist_sp80061r3_0006"
+       ]
+      },
+      {
+       "id": "q035",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0010",
+        "nist_sp80061r3_0026",
+        "nist_sp80061r3_0002",
+        "nist_sp80061r3_0020",
+        "nist_sp80061r3_0000"
+       ]
+      },
+      {
+       "id": "q036",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0010",
+        "mitre_attack_0011",
+        "mitre_attack_0013",
+        "mitre_attack_0012",
+        "mitre_attack_0008"
+       ]
+      },
+      {
+       "id": "q037",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0013",
+        "mitre_attack_0038",
+        "mitre_attack_0047",
+        "mitre_attack_0049",
+        "mitre_attack_0040"
+       ]
+      },
+      {
+       "id": "q038",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0003",
+        "mitre_attack_0030",
+        "mitre_attack_0004",
+        "cisa_srg_0009",
+        "mitre_attack_0033"
+       ]
+      },
+      {
+       "id": "q039",
+       "rank": 1,
+       "top": [
+        "mitre_attack_0015",
+        "mitre_attack_0001",
+        "cisa_srg_0006",
+        "cisa_srg_0009",
+        "cisa_srg_0013"
+       ]
+      },
+      {
+       "id": "q040",
+       "rank": 1,
+       "top": [
+        "cisa_srg_0004",
+        "nist_ir8374_0003",
+        "cisa_srg_0025",
+        "mitre_attack_0047",
+        "cisa_srg_0020"
+       ]
+      },
+      {
+       "id": "q041",
+       "rank": 1,
+       "top": [
+        "nist_sp80061r3_0029",
+        "cisa_srg_0022",
+        "nist_sp80061r3_0028",
+        "nist_sp80061r3_0008",
+        "nist_sp80061r3_0007"
+       ]
+      }
+     ]
+    }
+   },
+   "embedding_model": "gemini-embedding-001"
+  }
+ ]
+}

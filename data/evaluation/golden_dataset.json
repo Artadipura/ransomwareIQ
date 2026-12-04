@@ -1,0 +1,722 @@
+{
+  "version": "draft-3",
+  "page_basis": "Nomor halaman adalah halaman fisik PDF (dihitung dari 1), sama dengan page_start dan page_end di chunks.json.",
+  "items": [
+    {
+      "id": "q001",
+      "question": "Why should ransomware backups be kept offline?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            5
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q002",
+      "question": "Kenapa backup otomatis ke cloud saja belum tentu cukup untuk menghadapi ransomware?",
+      "language": "id",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            5
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q003",
+      "question": "What are golden images and why should organizations maintain them?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            5
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q004",
+      "question": "Apakah rencana respons insiden perlu disimpan juga dalam bentuk kertas atau offline?",
+      "language": "id",
+      "category": "paraphrase",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q005",
+      "question": "How should remote desktop services be handled on systems exposed to the internet?",
+      "language": "en",
+      "category": "paraphrase",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            6,
+            7
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q006",
+      "question": "What kind of MFA is recommended to defend against stolen credentials?",
+      "language": "en",
+      "category": "paraphrase",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            9
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q007",
+      "question": "Bagaimana DMARC membantu mencegah email yang domainnya dipalsukan?",
+      "language": "id",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            11
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q008",
+      "question": "Should Office macros in email attachments be blocked?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            11
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q009",
+      "question": "Bagaimana pelaku ransomware berpura-pura menjadi staf IT atau helpdesk untuk masuk ke jaringan?",
+      "language": "id",
+      "category": "paraphrase",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            13
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q010",
+      "question": "What should we evaluate about our managed service provider to lower ransomware risk?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            14
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q011",
+      "question": "Apa yang harus dilakukan pertama kali kalau komputer kantor terkena ransomware?",
+      "language": "id",
+      "category": "paraphrase",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            21
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q012",
+      "question": "What should I do if an infected device cannot be disconnected from the network?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            21
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q013",
+      "question": "Apakah perusahaan sebaiknya membayar tebusan kepada pelaku ransomware?",
+      "language": "id",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            21
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q014",
+      "question": "Which built-in Windows tools do ransomware actors misuse to delete shadow copies and backups?",
+      "language": "en",
+      "category": "multi_source",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            22
+          ]
+        },
+        {
+          "source_id": "mitre_attack",
+          "sections": [
+            "T1490"
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q015",
+      "question": "Who should a victim organization report a ransomware incident to?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            24
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q016",
+      "question": "Kenapa perlu mengambil system image dan memory capture dari perangkat yang terdampak?",
+      "language": "id",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            25
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q017",
+      "question": "How should systems and data be brought back online after a ransomware attack?",
+      "language": "en",
+      "category": "paraphrase",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            27
+          ]
+        },
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            42
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": "RC.RP di SP 800-61 halaman 42 ditambahkan setelah review."
+    },
+    {
+      "id": "q018",
+      "question": "Apa itu double extortion dalam serangan ransomware?",
+      "language": "id",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            3
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q019",
+      "question": "How should the SMB protocol be hardened against ransomware?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            8
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q020",
+      "question": "Bagaimana cara mengamankan domain controller dari ransomware?",
+      "language": "id",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            19,
+            20
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q021",
+      "question": "What does NIST say about cyber insurance for small and medium businesses facing ransomware?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "nist_ir8374",
+          "pages": [
+            10
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q022",
+      "question": "Kenapa integritas backup harus dicek sebelum dipakai untuk memulihkan sistem?",
+      "language": "id",
+      "category": "multi_source",
+      "relevant": [
+        {
+          "source_id": "nist_ir8374",
+          "pages": [
+            21
+          ]
+        },
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            42
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q023",
+      "question": "What basic steps make it harder for ransomware to spread inside a network?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "nist_ir8374",
+          "pages": [
+            10
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q024",
+      "question": "Apa bedanya serangan ransomware dengan pencurian data biasa seperti pencurian data kartu kredit?",
+      "language": "id",
+      "category": "paraphrase",
+      "relevant": [
+        {
+          "source_id": "nist_ir8374",
+          "pages": [
+            8
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q025",
+      "question": "Why do clear roles and decision makers matter when responding to ransomware?",
+      "language": "en",
+      "category": "paraphrase",
+      "relevant": [
+        {
+          "source_id": "nist_ir8374",
+          "pages": [
+            9,
+            14
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q026",
+      "question": "Which NIST guides cover detecting, responding to, and recovering from ransomware and other destructive events?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "nist_ir8374",
+          "pages": [
+            22
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q027",
+      "question": "Bagaimana melatih karyawan supaya tidak membuka lampiran atau link berbahaya?",
+      "language": "id",
+      "category": "multi_source",
+      "relevant": [
+        {
+          "source_id": "nist_ir8374",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            10
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q028",
+      "question": "What is the difference between a cybersecurity event and an incident?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            10,
+            47
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q029",
+      "question": "Bagaimana model siklus respons insiden yang baru dipetakan ke fungsi CSF 2.0?",
+      "language": "id",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            13,
+            14
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q030",
+      "question": "What role does the legal department play in incident response?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            15
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q031",
+      "question": "Kalau kami memakai MSSP, bagaimana pembagian tanggung jawab saat terjadi insiden?",
+      "language": "id",
+      "category": "paraphrase",
+      "relevant": [
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            15,
+            16
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q032",
+      "question": "Is formal chain-of-custody evidence handling needed for every incident?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            37
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q033",
+      "question": "What factors should be considered when choosing containment actions for an incident?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            40
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q034",
+      "question": "Kenapa organisasi perlu latihan dan tabletop exercise untuk respons insiden?",
+      "language": "id",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            27
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q035",
+      "question": "What are incident response playbooks and why use them?",
+      "language": "en",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            17
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q036",
+      "question": "How do adversaries prevent victims from recovering systems after an attack?",
+      "language": "en",
+      "category": "paraphrase",
+      "relevant": [
+        {
+          "source_id": "mitre_attack",
+          "sections": [
+            "T1490"
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q037",
+      "question": "Mitigasi apa yang disarankan MITRE ATT&CK untuk teknik Data Encrypted for Impact?",
+      "language": "id",
+      "category": "in_scope",
+      "relevant": [
+        {
+          "source_id": "mitre_attack",
+          "sections": [
+            "T1486",
+            "M1053",
+            "M1040"
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q038",
+      "question": "How can multi-factor authentication limit attackers who use valid accounts?",
+      "language": "en",
+      "category": "multi_source",
+      "relevant": [
+        {
+          "source_id": "mitre_attack",
+          "sections": [
+            "T1078",
+            "M1032"
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q039",
+      "question": "Bagaimana penyerang mencuri data lewat layanan web seperti penyimpanan cloud?",
+      "language": "id",
+      "category": "paraphrase",
+      "relevant": [
+        {
+          "source_id": "mitre_attack",
+          "sections": [
+            "T1567"
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q040",
+      "question": "How do backups fit into ransomware recovery planning?",
+      "language": "en",
+      "category": "multi_source",
+      "relevant": [
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            5,
+            27
+          ]
+        },
+        {
+          "source_id": "nist_ir8374",
+          "pages": [
+            10,
+            21
+          ]
+        },
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            42
+          ]
+        },
+        {
+          "source_id": "mitre_attack",
+          "sections": [
+            "M1053"
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": "M1053 ditambahkan setelah evaluasi pertama karena label awal belum memasukkan mitigasi Data Backup."
+    },
+    {
+      "id": "q041",
+      "question": "Kapan organisasi harus memberi tahu penegak hukum dan regulator tentang insiden?",
+      "language": "id",
+      "category": "multi_source",
+      "relevant": [
+        {
+          "source_id": "nist_sp80061r3",
+          "pages": [
+            38,
+            39
+          ]
+        },
+        {
+          "source_id": "cisa_srg",
+          "pages": [
+            24
+          ]
+        }
+      ],
+      "expected_status": "answered",
+      "notes": ""
+    }
+  ]
+}

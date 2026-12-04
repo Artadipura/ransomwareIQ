@@ -3,8 +3,8 @@ from dataclasses import dataclass
 
 from app.ingestion.tokens import CHARS_PER_TOKEN, estimate_tokens
 
-MAX_TOKENS = 800
-OVERLAP_TOKENS = 100
+MAX_TOKENS = 500
+OVERLAP_TOKENS = 80
 # Ekor bagian yang lebih pendek dari ini digabung ke chunk sebelumnya
 # supaya tidak ada chunk yang isinya hampir seluruhnya overlap.
 MIN_TAIL_TOKENS = 120
