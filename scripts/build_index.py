@@ -11,19 +11,18 @@ sys.path.insert(0, str(ROOT))
 
 from app.config import EMBEDDING_DIM, INDEX_DIR, get_settings  # noqa: E402
 from app.embeddings.gemini import BUILD_TOKENS_PER_MINUTE, TASK_DOCUMENT, EmbeddingError, GeminiEmbedder  # noqa: E402
+from app.gemini_http import SCRIPT_RETRY  # noqa: E402
 from app.retrieval.vector_index import VectorIndex, document_title, save_vectors  # noqa: E402
 
 
-def build(chunks_path: Path, out_path: Path, retries: int = 4) -> dict:
+def build(chunks_path: Path, out_path: Path) -> dict:
     settings = get_settings()
-    # Build offline boleh menunggu lebih lama daripada request pengguna, jadi
-    # percobaan ulang untuk 429 dibuat lebih banyak dari batas satu kali di PRD.
+    # Jeda per menit mencegah 429 sejak awal. Kalau 429 tetap muncul, build berhenti.
     embedder = GeminiEmbedder(
         settings.api_key,
         settings.embedding_model,
         dim=EMBEDDING_DIM,
-        retries=retries,
-        retry_wait=30.0,
+        retry=SCRIPT_RETRY,
         tokens_per_minute=BUILD_TOKENS_PER_MINUTE,
     )
     chunks = json.loads(chunks_path.read_text(encoding="utf-8"))

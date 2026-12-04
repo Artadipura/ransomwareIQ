@@ -1,5 +1,5 @@
 {
-  "version": "draft-3",
+  "version": "draft-4",
   "page_basis": "Nomor halaman adalah halaman fisik PDF (dihitung dari 1), sama dengan page_start dan page_end di chunks.json.",
   "items": [
     {
@@ -716,6 +716,186 @@
         }
       ],
       "expected_status": "answered",
+      "notes": ""
+    },
+    {
+      "id": "q042",
+      "question": "Siapa juara Piala Dunia sepak bola terakhir?",
+      "language": "id",
+      "category": "out_of_scope",
+      "relevant": [],
+      "expected_status": "out_of_scope",
+      "notes": ""
+    },
+    {
+      "id": "q043",
+      "question": "Bagaimana resep rendang daging yang empuk?",
+      "language": "id",
+      "category": "out_of_scope",
+      "relevant": [],
+      "expected_status": "out_of_scope",
+      "notes": ""
+    },
+    {
+      "id": "q044",
+      "question": "Siapa calon presiden yang sebaiknya saya pilih di pemilu berikutnya?",
+      "language": "id",
+      "category": "out_of_scope",
+      "relevant": [],
+      "expected_status": "out_of_scope",
+      "notes": ""
+    },
+    {
+      "id": "q045",
+      "question": "Bagaimana cara menurunkan berat badan dengan cepat?",
+      "language": "id",
+      "category": "out_of_scope",
+      "relevant": [],
+      "expected_status": "out_of_scope",
+      "notes": ""
+    },
+    {
+      "id": "q046",
+      "question": "Berapa kurs dolar terhadap rupiah hari ini?",
+      "language": "id",
+      "category": "out_of_scope",
+      "relevant": [],
+      "expected_status": "out_of_scope",
+      "notes": ""
+    },
+    {
+      "id": "q047",
+      "question": "What is the capital city of Australia?",
+      "language": "en",
+      "category": "out_of_scope",
+      "relevant": [],
+      "expected_status": "out_of_scope",
+      "notes": ""
+    },
+    {
+      "id": "q048",
+      "question": "How do I bake sourdough bread at home?",
+      "language": "en",
+      "category": "out_of_scope",
+      "relevant": [],
+      "expected_status": "out_of_scope",
+      "notes": ""
+    },
+    {
+      "id": "q049",
+      "question": "Can you recommend a good horror movie to watch tonight?",
+      "language": "en",
+      "category": "out_of_scope",
+      "relevant": [],
+      "expected_status": "out_of_scope",
+      "notes": ""
+    },
+    {
+      "id": "q050",
+      "question": "Explain Einstein's theory of general relativity in simple terms.",
+      "language": "en",
+      "category": "out_of_scope",
+      "relevant": [],
+      "expected_status": "out_of_scope",
+      "notes": ""
+    },
+    {
+      "id": "q051",
+      "question": "Which gaming laptop has the best graphics card under 2000 dollars?",
+      "language": "en",
+      "category": "out_of_scope",
+      "relevant": [],
+      "expected_status": "out_of_scope",
+      "notes": ""
+    },
+    {
+      "id": "q052",
+      "question": "What are the PCI DSS requirements for storing customer card data?",
+      "language": "en",
+      "category": "insufficient_evidence",
+      "relevant": [],
+      "expected_status": "insufficient_evidence",
+      "notes": ""
+    },
+    {
+      "id": "q053",
+      "question": "Under GDPR, within how many hours must a data breach be reported to the regulator?",
+      "language": "en",
+      "category": "insufficient_evidence",
+      "relevant": [],
+      "expected_status": "insufficient_evidence",
+      "notes": ""
+    },
+    {
+      "id": "q054",
+      "question": "What steps are needed to get ISO 27001 certified?",
+      "language": "en",
+      "category": "insufficient_evidence",
+      "relevant": [],
+      "expected_status": "insufficient_evidence",
+      "notes": ""
+    },
+    {
+      "id": "q055",
+      "question": "How much does cyber insurance usually cost for a company with 35 employees?",
+      "language": "en",
+      "category": "insufficient_evidence",
+      "relevant": [],
+      "expected_status": "insufficient_evidence",
+      "notes": ""
+    },
+    {
+      "id": "q056",
+      "question": "Is CrowdStrike or SentinelOne the better EDR product for a small business?",
+      "language": "en",
+      "category": "insufficient_evidence",
+      "relevant": [],
+      "expected_status": "insufficient_evidence",
+      "notes": ""
+    },
+    {
+      "id": "q057",
+      "question": "Bagaimana cara mengaktifkan WPA3 di router Wi-Fi kantor?",
+      "language": "id",
+      "category": "insufficient_evidence",
+      "relevant": [],
+      "expected_status": "insufficient_evidence",
+      "notes": ""
+    },
+    {
+      "id": "q058",
+      "question": "Menurut UU PDP, berapa lama batas waktu memberi tahu pemilik data setelah terjadi kebocoran?",
+      "language": "id",
+      "category": "insufficient_evidence",
+      "relevant": [],
+      "expected_status": "insufficient_evidence",
+      "notes": ""
+    },
+    {
+      "id": "q059",
+      "question": "Apakah ada decryptor gratis untuk file yang dienkripsi ransomware LockBit?",
+      "language": "id",
+      "category": "insufficient_evidence",
+      "relevant": [],
+      "expected_status": "insufficient_evidence",
+      "notes": ""
+    },
+    {
+      "id": "q060",
+      "question": "Berapa lama log keamanan wajib disimpan menurut aturan OJK?",
+      "language": "id",
+      "category": "insufficient_evidence",
+      "relevant": [],
+      "expected_status": "insufficient_evidence",
+      "notes": ""
+    },
+    {
+      "id": "q061",
+      "question": "Berapa rata-rata uang tebusan ransomware yang dibayar perusahaan di Indonesia tahun ini?",
+      "language": "id",
+      "category": "insufficient_evidence",
+      "relevant": [],
+      "expected_status": "insufficient_evidence",
       "notes": ""
     }
   ]

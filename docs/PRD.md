@@ -204,7 +204,7 @@ Relevansi dicatat di level sumber dan halaman atau bagian, bukan di level `chunk
   "index_loaded": true,
   "chunk_count": 842,
   "embedding_model": "gemini-embedding-001",
-  "generation_model": "gemini-3.8-flash"
+  "generation_model": "gemini-3.5-flash-lite"
 }
 ```
 
@@ -380,7 +380,10 @@ Setiap tahap berhenti di akhir untuk saya cek. Tahap berikutnya baru dimulai set
 ## 17. Keputusan yang belum final
 
 - Versi NIST IR 8374 yang dipakai: Rev. 1 final, CSF 2.0 Community Profile.
-- Batas kuota free tier Gemini saat implementasi. Dicek di Tahap 4.
+- Batas kuota free tier Gemini saat implementasi. Hasil pengecekan Tahap 4:
+  - `gemini-embedding-001`: 30.000 token per menit per project, terbaca dari respons error 429 API.
+  - `gemini-3.8-flash`: 20 request generation per hari per project, terbaca dari respons error 429 API. Karena batas ini, model generation diganti ke `gemini-3.5-flash-lite`.
+  - `gemini-3.5-flash-lite`: batas request per hari belum diverifikasi. Angkanya dicek di halaman rate limit AI Studio.
 - Ambang skor untuk bukti tidak cukup. Ditentukan dari data di Tahap 4.
 - Ukuran chunk dan nilai k final. Ditentukan dari data di Tahap 3.
 

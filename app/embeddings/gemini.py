@@ -1,15 +1,12 @@
-import json
 import time
 from collections import deque
-import urllib.error
-import urllib.request
 from collections.abc import Callable
 
 import numpy as np
 
+from app.gemini_http import API_BASE, API_RETRY, GeminiAPIError, RetryPolicy, Transport, post_with_retry, urllib_transport
 from app.ingestion.tokens import estimate_tokens
 
-API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 BATCH_SIZE = 100
 TASK_DOCUMENT = "RETRIEVAL_DOCUMENT"
 TASK_QUERY = "RETRIEVAL_QUERY"
@@ -18,27 +15,8 @@ TASK_QUERY = "RETRIEVAL_QUERY"
 FREE_TIER_TOKENS_PER_MINUTE = 30_000
 BUILD_TOKENS_PER_MINUTE = 20_000
 
-# Transport menerima (url, body, headers, timeout) dan mengembalikan JSON hasil
-# decode. Dipisah supaya test bisa memakai transport tiruan tanpa internet.
-Transport = Callable[[str, dict, dict, float], dict]
-
-
-class EmbeddingError(Exception):
-    def __init__(self, message: str, status: int | None = None):
-        super().__init__(message)
-        self.status = status
-
-
-def urllib_transport(url: str, body: dict, headers: dict, timeout: float) -> dict:
-    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        # Isi respons error tidak diteruskan karena bisa memuat detail request.
-        raise EmbeddingError(f"Gemini API mengembalikan HTTP {e.code}", status=e.code) from None
-    except (urllib.error.URLError, TimeoutError) as e:
-        raise EmbeddingError(f"Gagal menghubungi Gemini API: {type(e).__name__}") from None
+# Nama lama tetap dipakai di modul lain dan test.
+EmbeddingError = GeminiAPIError
 
 
 def normalize(vectors: np.ndarray) -> np.ndarray:
@@ -54,8 +32,7 @@ class GeminiEmbedder:
         model: str,
         dim: int = 768,
         timeout: float = 20.0,
-        retries: int = 1,
-        retry_wait: float = 2.0,
+        retry: RetryPolicy = API_RETRY,
         transport: Transport = urllib_transport,
         sleep: Callable[[float], None] = time.sleep,
         tokens_per_minute: int | None = None,
@@ -69,8 +46,7 @@ class GeminiEmbedder:
         self.model = model.removeprefix("models/")
         self.dim = dim
         self.timeout = timeout
-        self.retries = retries
-        self.retry_wait = retry_wait
+        self.retry = retry
         self.transport = transport
         self.sleep = sleep
         self.tokens_per_minute = tokens_per_minute
@@ -105,16 +81,7 @@ class GeminiEmbedder:
 
     def _request(self, body: dict) -> dict:
         url = f"{API_BASE}/models/{self.model}:batchEmbedContents"
-        headers = {"Content-Type": "application/json", "x-goog-api-key": self.api_key}
-        for attempt in range(self.retries + 1):
-            try:
-                return self.transport(url, body, headers, self.timeout)
-            except EmbeddingError as e:
-                retryable = e.status is None or e.status == 429 or e.status >= 500
-                if attempt >= self.retries or not retryable:
-                    raise
-                self.sleep(self.retry_wait * (2**attempt))
-        raise AssertionError("tidak terjangkau")
+        return post_with_retry(self.transport, url, body, self.api_key, self.timeout, self.retry, self.sleep)
 
     def embed(self, texts: list[str], task_type: str, titles: list[str] | None = None) -> np.ndarray:
         """Embedding ternormalisasi, satu baris per teks."""

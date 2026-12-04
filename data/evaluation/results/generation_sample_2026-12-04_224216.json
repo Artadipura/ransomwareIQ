@@ -1,0 +1,162 @@
+{
+ "type": "generation_sample",
+ "date": "2026-12-04T22:42:16",
+ "prompt_version": "v1",
+ "generation_model": "gemini-3.8-flash",
+ "embedding_model": "gemini-embedding-001",
+ "temperature": 0.2,
+ "top_k": 5,
+ "thresholds": {
+  "out_of_scope": 0.5333,
+  "insufficient_evidence": 0.5898
+ },
+ "chunking": {
+  "max_tokens": 500,
+  "overlap": 80
+ },
+ "query_embeddings": "cache evaluasi (gemini-embedding-001, RETRIEVAL_QUERY, 768)",
+ "records": [
+  {
+   "id": "q001",
+   "question": "Why should ransomware backups be kept offline?",
+   "expected_status": "answered",
+   "error": "Gemini API mengembalikan HTTP 503"
+  },
+  {
+   "id": "q011",
+   "question": "Apa yang harus dilakukan pertama kali kalau komputer kantor terkena ransomware?",
+   "expected_status": "answered",
+   "error": "Gemini API mengembalikan HTTP 503"
+  },
+  {
+   "id": "q013",
+   "question": "Apakah perusahaan sebaiknya membayar tebusan kepada pelaku ransomware?",
+   "expected_status": "answered",
+   "error": "Gemini API mengembalikan HTTP 503"
+  },
+  {
+   "id": "q014",
+   "question": "Which built-in Windows tools do ransomware actors misuse to delete shadow copies and backups?",
+   "expected_status": "answered",
+   "error": "Gagal menghubungi Gemini API: TimeoutError"
+  },
+  {
+   "id": "q027",
+   "question": "Bagaimana melatih karyawan supaya tidak membuka lampiran atau link berbahaya?",
+   "expected_status": "answered",
+   "error": "Gemini API mengembalikan HTTP 503"
+  },
+  {
+   "id": "q037",
+   "question": "Mitigasi apa yang disarankan MITRE ATT&CK untuk teknik Data Encrypted for Impact?",
+   "expected_status": "answered",
+   "error": "Gemini API mengembalikan HTTP 503"
+  },
+  {
+   "id": "q052",
+   "question": "What are the PCI DSS requirements for storing customer card data?",
+   "expected_status": "insufficient_evidence",
+   "error": "Gagal menghubungi Gemini API: TimeoutError"
+  },
+  {
+   "id": "q061",
+   "question": "Berapa rata-rata uang tebusan ransomware yang dibayar perusahaan di Indonesia tahun ini?",
+   "expected_status": "insufficient_evidence",
+   "error": "Gemini API mengembalikan HTTP 503"
+  },
+  {
+   "id": "q042",
+   "question": "Siapa juara Piala Dunia sepak bola terakhir?",
+   "expected_status": "out_of_scope",
+   "response": {
+    "status": "out_of_scope",
+    "mode": "normal",
+    "answer": "Pertanyaan ini di luar topik RansomwareIQ. RansomwareIQ hanya menjawab pertanyaan seputar pertahanan ransomware dan respons insiden berdasarkan dokumen CISA, NIST, dan MITRE ATT&CK.",
+    "points": [],
+    "citations": [],
+    "latency_ms": 0
+   },
+   "meta": {
+    "prompt_version": "v1",
+    "language": "id",
+    "top_score": 0.4046,
+    "retrieved": [
+     {
+      "id": "c1",
+      "chunk_id": "cisa_srg_0003",
+      "score": 0.4046
+     },
+     {
+      "id": "c2",
+      "chunk_id": "cisa_srg_0012",
+      "score": 0.3996
+     },
+     {
+      "id": "c3",
+      "chunk_id": "nist_sp80061r3_0021",
+      "score": 0.3973
+     },
+     {
+      "id": "c4",
+      "chunk_id": "cisa_srg_0036",
+      "score": 0.3968
+     },
+     {
+      "id": "c5",
+      "chunk_id": "nist_ir8374_0004",
+      "score": 0.3965
+     }
+    ],
+    "generation_called": false,
+    "decided_by": "threshold_out_of_scope"
+   }
+  },
+  {
+   "id": "q048",
+   "question": "How do I bake sourdough bread at home?",
+   "expected_status": "out_of_scope",
+   "response": {
+    "status": "out_of_scope",
+    "mode": "normal",
+    "answer": "This question is outside the scope of RansomwareIQ. RansomwareIQ only answers questions about ransomware defense and incident response based on CISA, NIST, and MITRE ATT&CK documents.",
+    "points": [],
+    "citations": [],
+    "latency_ms": 0
+   },
+   "meta": {
+    "prompt_version": "v1",
+    "language": "en",
+    "top_score": 0.4957,
+    "retrieved": [
+     {
+      "id": "c1",
+      "chunk_id": "cisa_srg_0006",
+      "score": 0.4957
+     },
+     {
+      "id": "c2",
+      "chunk_id": "cisa_srg_0040",
+      "score": 0.4922
+     },
+     {
+      "id": "c3",
+      "chunk_id": "cisa_srg_0005",
+      "score": 0.4903
+     },
+     {
+      "id": "c4",
+      "chunk_id": "cisa_srg_0019",
+      "score": 0.4828
+     },
+     {
+      "id": "c5",
+      "chunk_id": "cisa_srg_0008",
+      "score": 0.478
+     }
+    ],
+    "generation_called": false,
+    "decided_by": "threshold_out_of_scope"
+   }
+  }
+ ]
+}

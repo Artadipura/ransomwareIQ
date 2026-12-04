@@ -54,17 +54,26 @@ def test_batches_of_100():
     assert vecs.shape == (250, 4)
 
 
-def test_one_retry_on_429_then_success():
-    t = FakeTransport(fail_with=[429])
+def test_one_retry_on_500_then_success():
+    t = FakeTransport(fail_with=[500])
     _embedder(t).embed_query("x")
     assert len(t.calls) == 2
 
 
 def test_gives_up_after_retry_limit():
-    t = FakeTransport(fail_with=[503, 503])
+    t = FakeTransport(fail_with=[502, 502])
     with pytest.raises(EmbeddingError):
-        _embedder(t, retries=1).embed_query("x")
+        _embedder(t).embed_query("x")
     assert len(t.calls) == 2
+
+
+@pytest.mark.parametrize("status", [429, 503])
+def test_api_path_never_retries_quota_or_overload(status):
+    t = FakeTransport(fail_with=[status])
+    with pytest.raises(EmbeddingError) as err:
+        _embedder(t).embed_query("x")
+    assert err.value.status == status
+    assert len(t.calls) == 1
 
 
 def test_no_retry_on_client_error():

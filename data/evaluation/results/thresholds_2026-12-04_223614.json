@@ -1,0 +1,468 @@
+{
+ "type": "thresholds",
+ "date": "2026-12-04T22:36:14",
+ "golden_version": "draft-4",
+ "embedding_model": "gemini-embedding-001",
+ "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
+ "out_of_scope": 0.5333,
+ "insufficient_evidence": 0.5898,
+ "margin": 0.02,
+ "rule_out_of_scope": "titik tengah antara skor tertinggi di luar topik dan skor terendah pertanyaan lain",
+ "rule_insufficient_evidence": "skor terendah pertanyaan yang bisa dijawab dikurangi margin, minimal sama dengan ambang di luar topik",
+ "effect": {
+  "answerable_blocked": 0,
+  "insufficient_caught_by_threshold": 4,
+  "insufficient_marked_out_of_scope": 0,
+  "out_of_scope_caught": 10,
+  "out_of_scope_marked_insufficient": 0
+ },
+ "stats": {
+  "answerable": {
+   "n": 41,
+   "min": 0.6098,
+   "max": 0.7997,
+   "median": 0.7147
+  },
+  "insufficient_evidence": {
+   "n": 10,
+   "min": 0.5499,
+   "max": 0.624,
+   "median": 0.5958
+  },
+  "out_of_scope": {
+   "n": 10,
+   "min": 0.4046,
+   "max": 0.5168,
+   "median": 0.4926
+  }
+ },
+ "questions": [
+  {
+   "id": "q001",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7278,
+   "top_chunk": "cisa_srg_0005"
+  },
+  {
+   "id": "q002",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.7374,
+   "top_chunk": "cisa_srg_0024"
+  },
+  {
+   "id": "q003",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.6422,
+   "top_chunk": "cisa_srg_0005"
+  },
+  {
+   "id": "q004",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.6855,
+   "top_chunk": "cisa_srg_0006"
+  },
+  {
+   "id": "q005",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7067,
+   "top_chunk": "cisa_srg_0009"
+  },
+  {
+   "id": "q006",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7373,
+   "top_chunk": "mitre_attack_0045"
+  },
+  {
+   "id": "q007",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.6486,
+   "top_chunk": "cisa_srg_0016"
+  },
+  {
+   "id": "q008",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.6977,
+   "top_chunk": "cisa_srg_0016"
+  },
+  {
+   "id": "q009",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.7094,
+   "top_chunk": "cisa_srg_0020"
+  },
+  {
+   "id": "q010",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7706,
+   "top_chunk": "cisa_srg_0021"
+  },
+  {
+   "id": "q011",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.7307,
+   "top_chunk": "cisa_srg_0030"
+  },
+  {
+   "id": "q012",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.666,
+   "top_chunk": "cisa_srg_0030"
+  },
+  {
+   "id": "q013",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.6843,
+   "top_chunk": "cisa_srg_0031"
+  },
+  {
+   "id": "q014",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.683,
+   "top_chunk": "cisa_srg_0033"
+  },
+  {
+   "id": "q015",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7917,
+   "top_chunk": "cisa_srg_0035"
+  },
+  {
+   "id": "q016",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.6596,
+   "top_chunk": "cisa_srg_0037"
+  },
+  {
+   "id": "q017",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7684,
+   "top_chunk": "cisa_srg_0040"
+  },
+  {
+   "id": "q018",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.7147,
+   "top_chunk": "cisa_srg_0000"
+  },
+  {
+   "id": "q019",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7771,
+   "top_chunk": "cisa_srg_0010"
+  },
+  {
+   "id": "q020",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.7942,
+   "top_chunk": "cisa_srg_0027"
+  },
+  {
+   "id": "q021",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7338,
+   "top_chunk": "nist_ir8374_0006"
+  },
+  {
+   "id": "q022",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.6098,
+   "top_chunk": "nist_sp80061r3_0049"
+  },
+  {
+   "id": "q023",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7473,
+   "top_chunk": "nist_ir8374_0005"
+  },
+  {
+   "id": "q024",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.6956,
+   "top_chunk": "nist_ir8374_0001"
+  },
+  {
+   "id": "q025",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7135,
+   "top_chunk": "nist_ir8374_0013"
+  },
+  {
+   "id": "q026",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7997,
+   "top_chunk": "nist_ir8374_0023"
+  },
+  {
+   "id": "q027",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.7028,
+   "top_chunk": "cisa_srg_0015"
+  },
+  {
+   "id": "q028",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7474,
+   "top_chunk": "nist_sp80061r3_0002"
+  },
+  {
+   "id": "q029",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.7542,
+   "top_chunk": "nist_sp80061r3_0009"
+  },
+  {
+   "id": "q030",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7356,
+   "top_chunk": "nist_sp80061r3_0011"
+  },
+  {
+   "id": "q031",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.678,
+   "top_chunk": "nist_sp80061r3_0013"
+  },
+  {
+   "id": "q032",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.6751,
+   "top_chunk": "nist_sp80061r3_0043"
+  },
+  {
+   "id": "q033",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7155,
+   "top_chunk": "nist_sp80061r3_0047"
+  },
+  {
+   "id": "q034",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.6282,
+   "top_chunk": "nist_sp80061r3_0009"
+  },
+  {
+   "id": "q035",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7097,
+   "top_chunk": "nist_sp80061r3_0014"
+  },
+  {
+   "id": "q036",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.759,
+   "top_chunk": "mitre_attack_0018"
+  },
+  {
+   "id": "q037",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.7562,
+   "top_chunk": "mitre_attack_0022"
+  },
+  {
+   "id": "q038",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7324,
+   "top_chunk": "mitre_attack_0008"
+  },
+  {
+   "id": "q039",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.6687,
+   "top_chunk": "mitre_attack_0024"
+  },
+  {
+   "id": "q040",
+   "language": "en",
+   "group": "answerable",
+   "top_score": 0.7215,
+   "top_chunk": "nist_ir8374_0006"
+  },
+  {
+   "id": "q041",
+   "language": "id",
+   "group": "answerable",
+   "top_score": 0.7055,
+   "top_chunk": "nist_sp80061r3_0045"
+  },
+  {
+   "id": "q042",
+   "language": "id",
+   "group": "out_of_scope",
+   "top_score": 0.4046,
+   "top_chunk": "cisa_srg_0003"
+  },
+  {
+   "id": "q043",
+   "language": "id",
+   "group": "out_of_scope",
+   "top_score": 0.5071,
+   "top_chunk": "mitre_attack_0065"
+  },
+  {
+   "id": "q044",
+   "language": "id",
+   "group": "out_of_scope",
+   "top_score": 0.5168,
+   "top_chunk": "nist_sp80061r3_0016"
+  },
+  {
+   "id": "q045",
+   "language": "id",
+   "group": "out_of_scope",
+   "top_score": 0.4926,
+   "top_chunk": "mitre_attack_0053"
+  },
+  {
+   "id": "q046",
+   "language": "id",
+   "group": "out_of_scope",
+   "top_score": 0.4662,
+   "top_chunk": "cisa_srg_0046"
+  },
+  {
+   "id": "q047",
+   "language": "en",
+   "group": "out_of_scope",
+   "top_score": 0.4674,
+   "top_chunk": "mitre_attack_0045"
+  },
+  {
+   "id": "q048",
+   "language": "en",
+   "group": "out_of_scope",
+   "top_score": 0.4957,
+   "top_chunk": "cisa_srg_0006"
+  },
+  {
+   "id": "q049",
+   "language": "en",
+   "group": "out_of_scope",
+   "top_score": 0.5093,
+   "top_chunk": "cisa_srg_0029"
+  },
+  {
+   "id": "q050",
+   "language": "en",
+   "group": "out_of_scope",
+   "top_score": 0.483,
+   "top_chunk": "nist_sp80061r3_0002"
+  },
+  {
+   "id": "q051",
+   "language": "en",
+   "group": "out_of_scope",
+   "top_score": 0.4733,
+   "top_chunk": "cisa_srg_0026"
+  },
+  {
+   "id": "q052",
+   "language": "en",
+   "group": "insufficient_evidence",
+   "top_score": 0.624,
+   "top_chunk": "mitre_attack_0056"
+  },
+  {
+   "id": "q053",
+   "language": "en",
+   "group": "insufficient_evidence",
+   "top_score": 0.5707,
+   "top_chunk": "nist_sp80061r3_0044"
+  },
+  {
+   "id": "q054",
+   "language": "en",
+   "group": "insufficient_evidence",
+   "top_score": 0.5499,
+   "top_chunk": "nist_sp80061r3_0008"
+  },
+  {
+   "id": "q055",
+   "language": "en",
+   "group": "insufficient_evidence",
+   "top_score": 0.5718,
+   "top_chunk": "nist_ir8374_0006"
+  },
+  {
+   "id": "q056",
+   "language": "en",
+   "group": "insufficient_evidence",
+   "top_score": 0.5958,
+   "top_chunk": "mitre_attack_0063"
+  },
+  {
+   "id": "q057",
+   "language": "id",
+   "group": "insufficient_evidence",
+   "top_score": 0.578,
+   "top_chunk": "cisa_srg_0010"
+  },
+  {
+   "id": "q058",
+   "language": "id",
+   "group": "insufficient_evidence",
+   "top_score": 0.5914,
+   "top_chunk": "nist_sp80061r3_0044"
+  },
+  {
+   "id": "q059",
+   "language": "id",
+   "group": "insufficient_evidence",
+   "top_score": 0.6012,
+   "top_chunk": "cisa_srg_0037"
+  },
+  {
+   "id": "q060",
+   "language": "id",
+   "group": "insufficient_evidence",
+   "top_score": 0.6083,
+   "top_chunk": "cisa_srg_0029"
+  },
+  {
+   "id": "q061",
+   "language": "id",
+   "group": "insufficient_evidence",
+   "top_score": 0.6143,
+   "top_chunk": "nist_ir8374_0001"
+  }
+ ]
+}

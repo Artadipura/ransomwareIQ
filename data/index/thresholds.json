@@ -1,0 +1,8 @@
+{
+  "out_of_scope": 0.5333,
+  "insufficient_evidence": 0.5898,
+  "date": "2026-12-04T22:36:14",
+  "golden_version": "draft-4",
+  "embedding_model": "gemini-embedding-001",
+  "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6"
+}
