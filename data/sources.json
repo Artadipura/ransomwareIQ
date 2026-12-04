@@ -1,0 +1,251 @@
+[
+  {
+    "source_id": "cisa_srg",
+    "title": "#StopRansomware Guide",
+    "publisher": "CISA",
+    "page_url": "https://www.cisa.gov/resources-tools/resources/stopransomware-guide",
+    "file_url": "https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf",
+    "local_path": "data/raw/cisa_srg.pdf",
+    "version": "3.0",
+    "published": "2023-10-19",
+    "retrieved": "2026-12-04",
+    "sha256": "7f81f8f81a0accfbc51a4dd315c8b88a55f84e9dc31196a153d032ab857aac44",
+    "license_note": "Ditandai TLP:CLEAR. Menurut disclaimer di halaman 1, informasi TLP:CLEAR boleh didistribusikan tanpa batasan, tunduk pada aturan hak cipta standar. Dokumen milik CISA.",
+    "notes": "Halaman resmi mencantumkan Revision Date 19 Oktober 2023 dan sampul PDF menulis Publication: October 2023 dengan change record versi 3.0. File PDF diunggah ulang di folder 2025-03 (ModDate PDF 2025-02-27) tanpa perubahan versi. Halaman yang sama juga menyediakan terjemahan Spanyol yang tidak dipakai. 31 halaman."
+  },
+  {
+    "source_id": "nist_ir8374",
+    "title": "NIST IR 8374 Rev. 1, Ransomware Risk Management: A Cybersecurity Framework 2.0 Community Profile",
+    "publisher": "NIST",
+    "page_url": "https://csrc.nist.gov/pubs/ir/8374/r1/final",
+    "file_url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8374r1.pdf",
+    "doi": "https://doi.org/10.6028/NIST.IR.8374r1",
+    "local_path": "data/raw/nist_ir8374r1.pdf",
+    "version": "Rev. 1 (final)",
+    "published": "2026-06",
+    "retrieved": "2026-12-04",
+    "sha256": "f32db66cfa000a8986b9c0f0b58b6e0f6bf825ce252b3b0c5757d75c0131fddf",
+    "license_note": "Publikasi NIST, karya pemerintah federal AS. Ketentuan penggunaan mengikuti NIST Technical Series Policies (Copyright, Use, and Licensing Statements) yang dirujuk di halaman 3. NIST meminta atribusi.",
+    "notes": "Versi final Rev. 1 terbit Juni 2026, disetujui NIST Editorial Review Board 2026-04-30. Menggantikan NIST IR 8374 (Februari 2022) yang berbasis CSF 1.1. Rev. 1 berbasis CSF 2.0. 23 halaman."
+  },
+  {
+    "source_id": "nist_sp80061r3",
+    "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+    "publisher": "NIST",
+    "page_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "file_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+    "doi": "https://doi.org/10.6028/NIST.SP.800-61r3",
+    "local_path": "data/raw/nist_sp80061r3.pdf",
+    "version": "Rev. 3 (final)",
+    "published": "2025-04",
+    "retrieved": "2026-12-04",
+    "sha256": "e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d",
+    "license_note": "Publikasi NIST. Halaman 3 dokumen menyatakan publikasi ini tidak tunduk pada hak cipta di Amerika Serikat dan NIST menghargai atribusi.",
+    "notes": "Versi terbaru yang berlaku per tanggal unduh. Halaman CSRC tidak mencantumkan penggantinya. Menggantikan SP 800-61 Rev. 2 (Agustus 2012). Subjudul di PDF: A CSF 2.0 Community Profile. 48 halaman."
+  },
+  {
+    "source_id": "mitre_attack",
+    "title": "MITRE ATT&CK Enterprise (STIX 2.1)",
+    "publisher": "The MITRE Corporation",
+    "page_url": "https://github.com/mitre-attack/attack-stix-data",
+    "file_url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.1.json",
+    "technique_url_template": "https://attack.mitre.org/techniques/{id}/",
+    "mitigation_url_template": "https://attack.mitre.org/mitigations/{id}/",
+    "local_path": "data/raw/enterprise-attack-20.1.json",
+    "version": "20.1",
+    "published": "2026-11-05",
+    "retrieved": "2026-12-04",
+    "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+    "license_note": "Dipakai di bawah ATT&CK Terms of Use (https://attack.mitre.org/resources/legal-and-branding/terms-of-use/), yang mengizinkan penggunaan untuk riset, pengembangan, dan komersial dengan syarat pemberitahuan hak cipta dan lisensi disertakan. Teks pemberitahuan dicatat di copyright_notice.",
+    "copyright_notice": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+    "trademark_notice": "MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.",
+    "notes": "Rilis terbaru di repo attack-stix-data per tanggal unduh (tag v20.1). Koleksi Enterprise ATT&CK 20.1, spec STIX 2.1, 26.699 objek. T1562 Impair Defenses di daftar awal PRD sudah di-revoke (2026-04-14) dan digantikan T1685 Disable or Modify Tools. T1686 Disable or Modify System Firewall, pecahan lain dari T1562, ikut ditambahkan.",
+    "techniques": [
+      "T1566",
+      "T1190",
+      "T1133",
+      "T1078",
+      "T1059",
+      "T1003",
+      "T1021",
+      "T1685",
+      "T1686",
+      "T1490",
+      "T1489",
+      "T1486",
+      "T1041",
+      "T1567"
+    ],
+    "techniques_revoked": {
+      "T1562": {
+        "name": "Impair Defenses",
+        "revoked": "2026-04-14",
+        "revoked_by": "T1685",
+        "replaced_with": [
+          "T1685",
+          "T1686"
+        ]
+      }
+    },
+    "mitigations": {
+      "M1013": "Application Developer Guidance",
+      "M1015": "Active Directory Configuration",
+      "M1016": "Vulnerability Scanning",
+      "M1017": "User Training",
+      "M1018": "User Account Management",
+      "M1021": "Restrict Web-Based Content",
+      "M1022": "Restrict File and Directory Permissions",
+      "M1024": "Restrict Registry Permissions",
+      "M1025": "Privileged Process Integrity",
+      "M1026": "Privileged Account Management",
+      "M1027": "Password Policies",
+      "M1028": "Operating System Configuration",
+      "M1030": "Network Segmentation",
+      "M1031": "Network Intrusion Prevention",
+      "M1032": "Multi-factor Authentication",
+      "M1033": "Limit Software Installation",
+      "M1035": "Limit Access to Resource Over Network",
+      "M1036": "Account Use Policies",
+      "M1037": "Filter Network Traffic",
+      "M1038": "Execution Prevention",
+      "M1040": "Behavior Prevention on Endpoint",
+      "M1041": "Encrypt Sensitive Information",
+      "M1042": "Disable or Remove Feature or Program",
+      "M1043": "Credential Access Protection",
+      "M1045": "Code Signing",
+      "M1047": "Audit",
+      "M1048": "Application Isolation and Sandboxing",
+      "M1049": "Antivirus/Antimalware",
+      "M1050": "Exploit Protection",
+      "M1051": "Update Software",
+      "M1053": "Data Backup",
+      "M1054": "Software Configuration",
+      "M1057": "Data Loss Prevention",
+      "M1060": "Out-of-Band Communications Channel"
+    },
+    "mitigations_note": "Mitigasi aktif yang terhubung lewat relasi mitigates ke 14 teknik di daftar, diambil dari bundle 20.1.",
+    "technique_names": {
+      "T1566": "Phishing",
+      "T1190": "Exploit Public-Facing Application",
+      "T1133": "External Remote Services",
+      "T1078": "Valid Accounts",
+      "T1059": "Command and Scripting Interpreter",
+      "T1003": "OS Credential Dumping",
+      "T1021": "Remote Services",
+      "T1685": "Disable or Modify Tools",
+      "T1686": "Disable or Modify System Firewall",
+      "T1490": "Inhibit System Recovery",
+      "T1489": "Service Stop",
+      "T1486": "Data Encrypted for Impact",
+      "T1041": "Exfiltration Over C2 Channel",
+      "T1567": "Exfiltration Over Web Service"
+    },
+    "mitigations_by_technique": {
+      "T1566": [
+        "M1017",
+        "M1021",
+        "M1031",
+        "M1047",
+        "M1049",
+        "M1054"
+      ],
+      "T1190": [
+        "M1016",
+        "M1026",
+        "M1030",
+        "M1035",
+        "M1037",
+        "M1048",
+        "M1050",
+        "M1051"
+      ],
+      "T1133": [
+        "M1021",
+        "M1030",
+        "M1032",
+        "M1035",
+        "M1042"
+      ],
+      "T1078": [
+        "M1013",
+        "M1015",
+        "M1017",
+        "M1018",
+        "M1026",
+        "M1027",
+        "M1032",
+        "M1036"
+      ],
+      "T1059": [
+        "M1021",
+        "M1026",
+        "M1033",
+        "M1038",
+        "M1040",
+        "M1042",
+        "M1045",
+        "M1047",
+        "M1049"
+      ],
+      "T1003": [
+        "M1015",
+        "M1017",
+        "M1025",
+        "M1026",
+        "M1027",
+        "M1028",
+        "M1040",
+        "M1041",
+        "M1043"
+      ],
+      "T1021": [
+        "M1018",
+        "M1027",
+        "M1032",
+        "M1035",
+        "M1042",
+        "M1047"
+      ],
+      "T1685": [
+        "M1018",
+        "M1022",
+        "M1024",
+        "M1038",
+        "M1042",
+        "M1047",
+        "M1054"
+      ],
+      "T1686": [
+        "M1018",
+        "M1022",
+        "M1024",
+        "M1047"
+      ],
+      "T1490": [
+        "M1018",
+        "M1028",
+        "M1038",
+        "M1053"
+      ],
+      "T1489": [
+        "M1018",
+        "M1022",
+        "M1024",
+        "M1030",
+        "M1060"
+      ],
+      "T1486": [
+        "M1040",
+        "M1053"
+      ],
+      "T1041": [
+        "M1031",
+        "M1057"
+      ],
+      "T1567": [
+        "M1021",
+        "M1057"
+      ]
+    }
+  }
+]
