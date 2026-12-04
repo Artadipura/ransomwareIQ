@@ -1,57 +1,62 @@
 {
  "examples": [
   {
-   "question": "Apa yang harus dilakukan pertama kali kalau komputer kantor tiba-tiba terkunci oleh ransomware?",
+   "question": "Apa yang harus dilakukan pertama kali kalau komputer kantor terkena ransomware?",
    "language": "id",
    "decided_by": "model",
    "retrieved": [
     {
      "id": "c1",
      "chunk_id": "cisa_srg_0030",
-     "score": 0.7206
+     "score": 0.7307
     },
     {
      "id": "c2",
      "chunk_id": "cisa_srg_0037",
-     "score": 0.7154
+     "score": 0.7267
     },
     {
      "id": "c3",
      "chunk_id": "nist_ir8374_0004",
-     "score": 0.7093
+     "score": 0.723
     },
     {
      "id": "c4",
      "chunk_id": "cisa_srg_0031",
-     "score": 0.7091
+     "score": 0.7203
     },
     {
      "id": "c5",
      "chunk_id": "nist_ir8374_0003",
-     "score": 0.6961
+     "score": 0.7104
     }
    ],
    "raw": {
     "status": "answered",
-    "answer": "Jika sistem terkena ransomware, Anda harus segera mengidentifikasi sistem yang terdampak dan melakukan isolasi secara terkoordinasi menggunakan metode komunikasi out-of-band.",
+    "answer": "Jika organisasi Anda menjadi korban ransomware, segera ikuti Rencana Respons Insiden (IRP) dan pastikan untuk melewati langkah-langkah pertama secara berurutan, dimulai dengan menentukan sistem yang terdampak lalu mengisolasinya.",
     "points": [
      {
-      "text": "Tentukan sistem yang terdampak dan langsung isolasi, seperti membawa jaringan offline di level switch jika banyak subnet yang terkena.",
+      "text": "Tentukan sistem mana yang terdampak dan segera isolasi sistem tersebut secara terkoordinasi.",
       "citations": [
        "c1"
       ]
      },
      {
-      "text": "Gunakan metode komunikasi out-of-band seperti panggilan telepon untuk menghindari pelaku mengetahui bahwa tindakan mitigasi sedang dilakukan.",
+      "text": "Jika beberapa sistem atau subnet tampak terdampak, ambil jaringan secara offline pada tingkat switch atau cabut perangkat dari jaringan dan Wi-Fi.",
       "citations": [
        "c1"
       ]
      },
      {
-      "text": "Matikan perangkat jika Anda tidak dapat melepaskannya dari jaringan untuk menghindari penyebaran infeksi lebih lanjut.",
+      "text": "Gunakan metode komunikasi out-of-band seperti panggilan telepon agar pelaku tidak mengetahui bahwa tindakan mitigasi sedang dilakukan.",
       "citations": [
-       "c1",
-       "c4"
+       "c1"
+      ]
+     },
+     {
+      "text": "Matikan perangkat jika Anda tidak dapat memutuskan sambungannya dari jaringan untuk menghindari penyebaran infeksi lebih lanjut.",
+      "citations": [
+       "c1"
       ]
      }
     ]
@@ -59,59 +64,53 @@
    "generation_model": "gemini-3.5-flash-lite",
    "prompt_version": "v2",
    "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
-   "generated_at": "2026-12-04T16:33:37+00:00"
+   "generated_at": "2026-12-04T17:38:02+00:00"
   },
   {
-   "question": "Backup seperti apa yang cukup untuk bertahan dari serangan ransomware?",
+   "question": "Apakah perusahaan sebaiknya membayar tebusan kepada pelaku ransomware?",
    "language": "id",
    "decided_by": "model",
    "retrieved": [
     {
      "id": "c1",
-     "chunk_id": "cisa_srg_0005",
-     "score": 0.7358
+     "chunk_id": "cisa_srg_0031",
+     "score": 0.6843
     },
     {
      "id": "c2",
-     "chunk_id": "nist_ir8374_0006",
-     "score": 0.7358
+     "chunk_id": "nist_ir8374_0001",
+     "score": 0.6697
     },
     {
      "id": "c3",
-     "chunk_id": "mitre_attack_0068",
-     "score": 0.7232
+     "chunk_id": "cisa_srg_0000",
+     "score": 0.6619
     },
     {
      "id": "c4",
-     "chunk_id": "cisa_srg_0024",
-     "score": 0.7114
+     "chunk_id": "nist_ir8374_0004",
+     "score": 0.6504
     },
     {
      "id": "c5",
-     "chunk_id": "nist_ir8374_0017",
-     "score": 0.7077
+     "chunk_id": "nist_ir8374_0003",
+     "score": 0.645
     }
    ],
    "raw": {
     "status": "answered",
-    "answer": "Untuk bertahan dari serangan ransomware, organisasi harus memelihara backup data penting yang terenkripsi dan diisolasi secara offline, serta menguji ketersediaan dan integritasnya secara berkala.",
+    "answer": "Organisasi pengarang tidak menyarankan untuk membayar uang tebusan karena pembayaran tidak menjamin pemulihan data atau sistem, dan hal tersebut dapat membawa risiko sanksi.",
     "points": [
      {
-      "text": "Pertahankan backup data penting yang terenkripsi dan offline, serta uji ketersediaan serta integritasnya secara rutin dalam skenario pemulihan bencana.",
+      "text": "Membayar tebusan tidak memastikan data akan didekripsi, sistem atau data tidak akan terus dikompromikan, atau data tidak akan disebarkan.",
       "citations": [
        "c1"
       ]
      },
      {
-      "text": "Simpan salinan data offline atau dengan cara yang mencegah akses oleh penyerang atau kompromi oleh ransomware.",
+      "text": "Pembayaran tebusan dapat menimbulkan risiko sanksi, dan Kantor Pengawasan Aset Asing (OFAC) Departemen Keuangan AS akan mempertimbangkan faktor-faktor mitigasi dalam tindakan penegakan hukum.",
       "citations": [
-       "c5"
-      ]
-     },
-     {
-      "text": "Gunakan penyimpanan WORM (write-once-read-many) untuk melindungi backup agar tidak dimodifikasi atau dihapus oleh penyerang.",
-      "citations": [
-       "c3"
+       "c1"
       ]
      }
     ]
@@ -119,119 +118,120 @@
    "generation_model": "gemini-3.5-flash-lite",
    "prompt_version": "v2",
    "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
-   "generated_at": "2026-12-04T16:33:44+00:00"
+   "generated_at": "2026-12-04T17:38:10+00:00"
   },
   {
-   "question": "Bagaimana melindungi email bisnis dari phishing yang membawa ransomware?",
+   "question": "Apa itu double extortion dalam serangan ransomware?",
+   "language": "id",
+   "decided_by": "model",
+   "retrieved": [
+    {
+     "id": "c1",
+     "chunk_id": "cisa_srg_0000",
+     "score": 0.7147
+    },
+    {
+     "id": "c2",
+     "chunk_id": "cisa_srg_0032",
+     "score": 0.6534
+    },
+    {
+     "id": "c3",
+     "chunk_id": "nist_ir8374_0001",
+     "score": 0.6528
+    },
+    {
+     "id": "c4",
+     "chunk_id": "cisa_srg_0031",
+     "score": 0.6519
+    },
+    {
+     "id": "c5",
+     "chunk_id": "cisa_srg_0033",
+     "score": 0.6512
+    }
+   ],
+   "raw": {
+    "status": "answered",
+    "answer": "Double extortion adalah taktik di mana pelaku ancaman tidak hanya mengenkripsi data korban menggunakan ransomware, tetapi juga melakukan eksfiltrasi data dan mengancam akan merilisnya ke publik untuk memaksa korban membayar tebusan.",
+    "points": [
+     {
+      "text": "Aktor jahat menyesuaikan taktik ransomware agar lebih merusak dengan cara mengeksfiltrasi data korban dan mengancam akan menyebarkannya guna menekan korban agar membayar.",
+      "citations": [
+       "c1"
+      ]
+     },
+     {
+      "text": "Taktik penerapan kedua tindakan ini dikenal sebagai double extortion.",
+      "citations": [
+       "c1"
+      ]
+     }
+    ]
+   },
+   "generation_model": "gemini-3.5-flash-lite",
+   "prompt_version": "v2",
+   "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
+   "generated_at": "2026-12-04T17:35:58+00:00"
+  },
+  {
+   "question": "Bagaimana melatih karyawan supaya tidak membuka lampiran atau link berbahaya?",
    "language": "id",
    "decided_by": "model",
    "retrieved": [
     {
      "id": "c1",
      "chunk_id": "cisa_srg_0015",
-     "score": 0.7471
+     "score": 0.7028
     },
     {
      "id": "c2",
-     "chunk_id": "cisa_srg_0016",
-     "score": 0.7459
+     "chunk_id": "mitre_attack_0031",
+     "score": 0.6937
     },
     {
      "id": "c3",
-     "chunk_id": "mitre_attack_0064",
-     "score": 0.6992
+     "chunk_id": "cisa_srg_0019",
+     "score": 0.6819
     },
     {
      "id": "c4",
-     "chunk_id": "nist_ir8374_0004",
-     "score": 0.6947
+     "chunk_id": "mitre_attack_0001",
+     "score": 0.6709
     },
     {
      "id": "c5",
-     "chunk_id": "mitre_attack_0044",
-     "score": 0.6942
+     "chunk_id": "mitre_attack_0000",
+     "score": 0.6523
     }
    ],
    "raw": {
     "status": "answered",
-    "answer": "Organisasi dapat melindungi email bisnis dari serangan phishing yang membawa ransomware dengan menerapkan program pelatihan kesadaran keamanan, pemfilteran email, verifikasi DMARC, dan penonaktifan skrip berbahaya.",
+    "answer": "Pelatihan kesadaran keamanan siber bagi karyawan dapat dirancang secara komprehensif, mencakup simulasi phishing, materi berbasis skenario nyata, serta pelatihan berkala.",
     "points": [
      {
-      "text": "Menerapkan program kesadaran dan pelatihan keamanan siber bagi pengguna untuk mengenali dan melaporkan aktivitas mencurigakan seperti phishing.",
+      "text": "Menerapkan program pelatihan kesadaran keamanan yang mencakup panduan untuk mengenali dan melaporkan aktivitas mencurigakan.",
       "citations": [
        "c1"
       ]
      },
      {
-      "text": "Menggunakan filter pada gateway email untuk menyaring indikator berbahaya, menandai email eksternal, dan mengaktifkan filter lampiran guna membatasi jenis file berbahaya.",
-      "citations": [
-       "c1"
-      ]
-     },
-     {
-      "text": "Menerapkan kebijakan dan verifikasi DMARC untuk mengurangi kemungkinan email dipalsukan dari domain yang valid.",
-      "citations": [
-       "c1"
-      ]
-     },
-     {
-      "text": "Memastikan skrip makro dinonaktifkan untuk file Microsoft Office yang dikirimkan melalui email agar tidak menyampaikan ransomware.",
+      "text": "Membuat modul pelatihan komprehensif yang disesuaikan dengan profil risiko organisasi, mencakup phishing dan manajemen kata sandi.",
       "citations": [
        "c2"
       ]
-     }
-    ]
-   },
-   "generation_model": "gemini-3.5-flash-lite",
-   "prompt_version": "v2",
-   "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
-   "generated_at": "2026-12-04T16:33:51+00:00"
-  },
-  {
-   "question": "Apakah perusahaan sebaiknya membayar tebusan ransomware?",
-   "language": "id",
-   "decided_by": "model",
-   "retrieved": [
-    {
-     "id": "c1",
-     "chunk_id": "cisa_srg_0031",
-     "score": 0.6832
-    },
-    {
-     "id": "c2",
-     "chunk_id": "nist_ir8374_0001",
-     "score": 0.6671
-    },
-    {
-     "id": "c3",
-     "chunk_id": "cisa_srg_0000",
-     "score": 0.6576
-    },
-    {
-     "id": "c4",
-     "chunk_id": "nist_ir8374_0004",
-     "score": 0.6492
-    },
-    {
-     "id": "c5",
-     "chunk_id": "nist_ir8374_0003",
-     "score": 0.6451
-    }
-   ],
-   "raw": {
-    "status": "answered",
-    "answer": "Organisasi pengarang tidak merekomendasikan pembayaran tebusan karena tidak ada jaminan data akan dipulihkan atau kebocoran dapat dicegah, serta dapat menimbulkan risiko sanksi.",
-    "points": [
+     },
      {
-      "text": "Membayar tebusan tidak memastikan data Anda akan didekripsi, sistem atau data tidak akan terus dikompromikan, atau data Anda tidak akan disebarkan.",
+      "text": "Menggunakan latihan simulasi seperti simulasi phishing untuk mengukur kerentanan pengguna serta memberikan pelatihan lanjutan yang ditargetkan.",
       "citations": [
-       "c1"
+       "c2"
       ]
      },
      {
-      "text": "Membayar tebusan juga dapat menimbulkan risiko sanksi hukum dari pihak berwenang.",
+      "text": "Menekankan skenario dunia nyata dengan studi kasus serangan terbaru dan mengulangi pelatihan secara teratur untuk menjaga kewaspadaan staf.",
       "citations": [
-       "c1"
+       "c2",
+       "c3"
       ]
      }
     ]
@@ -239,59 +239,112 @@
    "generation_model": "gemini-3.5-flash-lite",
    "prompt_version": "v2",
    "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
-   "generated_at": "2026-12-04T16:33:58+00:00"
+   "generated_at": "2026-12-04T17:36:05+00:00"
   },
   {
-   "question": "Why should we enable MFA for remote access and email accounts?",
+   "question": "Why should ransomware backups be kept offline?",
    "language": "en",
    "decided_by": "model",
    "retrieved": [
     {
      "id": "c1",
-     "chunk_id": "mitre_attack_0046",
-     "score": 0.6953
+     "chunk_id": "cisa_srg_0005",
+     "score": 0.7278
     },
     {
      "id": "c2",
-     "chunk_id": "mitre_attack_0045",
-     "score": 0.6894
+     "chunk_id": "nist_ir8374_0006",
+     "score": 0.6993
     },
     {
      "id": "c3",
-     "chunk_id": "cisa_srg_0013",
-     "score": 0.672
+     "chunk_id": "cisa_srg_0006",
+     "score": 0.6993
     },
     {
      "id": "c4",
-     "chunk_id": "mitre_attack_0008",
-     "score": 0.6559
+     "chunk_id": "cisa_srg_0024",
+     "score": 0.6959
     },
     {
      "id": "c5",
-     "chunk_id": "mitre_attack_0033",
-     "score": 0.6301
+     "chunk_id": "mitre_attack_0068",
+     "score": 0.6874
     }
    ],
    "raw": {
     "status": "answered",
-    "answer": "Enabling MFA for remote access and email accounts provides critical security against unauthorized access and account takeover.",
+    "answer": "Backups should be kept offline because ransomware actors frequently target accessible backups and use collected credentials or exploits to delete or encrypt them.",
     "points": [
      {
-      "text": "MFA requires at least two forms of verification to prove identity before access is granted, mitigating risks from compromised credentials.",
+      "text": "Most ransomware actors attempt to find and subsequently delete or encrypt accessible backups to make restoration impossible unless a ransom is paid.",
       "citations": [
-       "c2",
-       "c3",
-       "c4"
+       "c1"
       ]
      },
      {
-      "text": "Implementing phishing-resistant MFA is specifically recommended for services such as email and VPNs.",
+      "text": "Ransomware actors often hunt for and collect credentials in the targeted environment to access backup solutions, and they also use publicly available exploits against unpatched backup solutions.",
       "citations": [
+       "c1"
+      ]
+     }
+    ]
+   },
+   "generation_model": "gemini-3.5-flash-lite",
+   "prompt_version": "v2",
+   "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
+   "generated_at": "2026-12-04T17:36:44+00:00"
+  },
+  {
+   "question": "How can multi-factor authentication limit attackers who use valid accounts?",
+   "language": "en",
+   "decided_by": "model",
+   "retrieved": [
+    {
+     "id": "c1",
+     "chunk_id": "mitre_attack_0008",
+     "score": 0.7324
+    },
+    {
+     "id": "c2",
+     "chunk_id": "mitre_attack_0007",
+     "score": 0.7096
+    },
+    {
+     "id": "c3",
+     "chunk_id": "mitre_attack_0045",
+     "score": 0.7074
+    },
+    {
+     "id": "c4",
+     "chunk_id": "mitre_attack_0046",
+     "score": 0.6972
+    },
+    {
+     "id": "c5",
+     "chunk_id": "mitre_attack_0006",
+     "score": 0.6852
+    }
+   ],
+   "raw": {
+    "status": "answered",
+    "answer": "Multi-factor authentication (MFA) protects systems by requiring multiple forms of verification, which significantly reduces the risk of attackers abusing valid accounts.",
+    "points": [
+     {
+      "text": "MFA requires verification beyond just a password, such as something you know, something you have, or something you are.",
+      "citations": [
+       "c1",
        "c3"
       ]
      },
      {
-      "text": "It helps mitigate ransomware-related techniques like external remote services and valid accounts abuse.",
+      "text": "Implementing MFA across all account types prevents unauthorized access even if credentials are compromised.",
+      "citations": [
+       "c1"
+      ]
+     },
+     {
+      "text": "MFA significantly reduces the risk of adversaries abusing valid accounts for initial access, privilege escalation, persistence, or defense evasion.",
       "citations": [
        "c1",
        "c4"
@@ -302,7 +355,7 @@
    "generation_model": "gemini-3.5-flash-lite",
    "prompt_version": "v2",
    "chunks_sha256": "5c249a590b9349e89c1faa776163a6111b467936cc497e401df575cb64e82cc6",
-   "generated_at": "2026-12-04T16:34:14+00:00"
+   "generated_at": "2026-12-04T17:36:50+00:00"
   }
  ]
 }

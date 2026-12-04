@@ -1,10 +1,20 @@
 {
-  "status": "disetujui 2026-12-04",
+  "status": "disetujui 2026-12-05",
+  "note": "Diambil dari golden dataset. 4 bahasa Indonesia dan 2 bahasa Inggris.",
+  "golden_ids": [
+    "q011",
+    "q013",
+    "q018",
+    "q027",
+    "q001",
+    "q038"
+  ],
   "questions": [
-    "Apa yang harus dilakukan pertama kali kalau komputer kantor tiba-tiba terkunci oleh ransomware?",
-    "Backup seperti apa yang cukup untuk bertahan dari serangan ransomware?",
-    "Bagaimana melindungi email bisnis dari phishing yang membawa ransomware?",
-    "Apakah perusahaan sebaiknya membayar tebusan ransomware?",
-    "Why should we enable MFA for remote access and email accounts?"
+    "Apa yang harus dilakukan pertama kali kalau komputer kantor terkena ransomware?",
+    "Apakah perusahaan sebaiknya membayar tebusan kepada pelaku ransomware?",
+    "Apa itu double extortion dalam serangan ransomware?",
+    "Bagaimana melatih karyawan supaya tidak membuka lampiran atau link berbahaya?",
+    "Why should ransomware backups be kept offline?",
+    "How can multi-factor authentication limit attackers who use valid accounts?"
   ]
 }

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat RansomwareIQ</title>
+<meta name="description" content="Tanya jawab pertahanan ransomware dari dokumen CISA, NIST, dan MITRE ATT&amp;CK, lengkap dengan sitasi.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script>try{if(!sessionStorage.getItem("riq-intro"))document.documentElement.classList.add("intro")}catch(e){}</script>
+</head>
+<body class="chat-page">
+<div class="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <img class="splash-mark" src="/assets/virus.svg" alt="" width="132" height="132">
+    <p class="splash-word">RansomwareIQ</p>
+    <p class="splash-tag">Tanya jawab pertahanan ransomware dari dokumen resmi</p>
+    <span class="splash-bar"></span>
+  </div>
+</div>
+<a class="skip-link" href="#question">Langsung ke kolom pertanyaan</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-mark" src="/assets/mark.svg" alt="">RansomwareIQ</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-utama"><span></span><span></span><span class="sr-only">Buka menu</span></button>
+    <nav class="nav" id="nav-utama" aria-label="Navigasi utama">
+      <a href="/">Beranda</a>
+      <a href="/#tentang">Tentang</a>
+      <a href="/chat" aria-current="page">Chat</a>
+      <a href="/evaluasi">Evaluasi</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="/chat">Mulai Bertanya</a>
+  </div>
+</header>
+
+<main id="konten">
+  <div class="chat-shell">
+    <div class="chat-head">
+      <div>
+        <h1>RansomwareIQ</h1>
+        <p>Tanya jawab pertahanan ransomware dari dokumen CISA, NIST, dan MITRE ATT&amp;CK, lengkap dengan sitasi.</p>
+      </div>
+      <span class="status-pill" id="status" data-mode="unknown" role="status"><span class="dot" aria-hidden="true"></span><span class="status-text">Memeriksa status sistem</span></span>
+    </div>
+
+    <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Percakapan">
+      <div class="empty" id="empty">
+        <img src="/assets/virus.svg" width="96" height="96" alt="">
+        <h2>Halo. Mau tanya apa soal ransomware?</h2>
+        <p>Tanyakan cara mencegah, mendeteksi, atau menangani serangan ransomware. Jawaban diambil dari dokumen resmi dan selalu menyertakan sumbernya.</p>
+        <div class="chips">
+          <button class="chip" type="button" data-example>Apa yang harus dilakukan pertama kali kalau komputer kantor terkena ransomware?</button>
+          <button class="chip" type="button" data-example>Apakah perusahaan sebaiknya membayar tebusan kepada pelaku ransomware?</button>
+          <button class="chip" type="button" data-example>Apa itu double extortion dalam serangan ransomware?</button>
+          <button class="chip" type="button" data-example>Why should ransomware backups be kept offline?</button>
+          <button class="chip" type="button" data-example>How can multi-factor authentication limit attackers who use valid accounts?</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer-wrap">
+      <form class="composer" id="composer" novalidate>
+        <label class="sr-only" for="question">Pertanyaan</label>
+        <textarea id="question" name="question" rows="1" maxlength="500" placeholder="Tanya soal ransomware" aria-describedby="hint limit-note" autocomplete="off"></textarea>
+        <button class="send" id="send" type="submit" aria-label="Kirim pertanyaan" disabled>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>
+        </button>
+      </form>
+      <div class="composer-meta">
+        <span id="hint">Enter untuk kirim, Shift+Enter untuk baris baru</span>
+        <span id="counter" aria-hidden="true">0/500</span>
+      </div>
+      <p class="composer-meta"><span class="limit" id="limit-note" role="status"></span></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>RansomwareIQ</h2>
+        <p>Proyek independen untuk edukasi dan portofolio. Tidak berafiliasi resmi dengan CISA, NIST, maupun MITRE.</p>
+        <p>Bukan pengganti konsultasi profesional keamanan siber atau tim respons insiden.</p>
+      </div>
+      <div>
+        <h2>Perlu diingat</h2>
+        <p>Jawaban hanya sebaik dokumen di knowledge base. Topik yang tidak dibahas dokumen tidak akan dijawab.</p>
+        <p>Jangan memasukkan data rahasia perusahaan. Pertanyaan dikirim ke Gemini API versi gratis, yang datanya bisa dipakai Google untuk mengembangkan produk.</p>
+      </div>
+      <div>
+        <h2>Atribusi</h2>
+        <p>Isi jawaban bersumber dari dokumen publik CISA, NIST, dan MITRE ATT&amp;CK.</p>
+        <p>© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. MITRE ATT&amp;CK and ATT&amp;CK are registered trademarks of The MITRE Corporation.</p>
+      </div>
+    </div>
+    <div class="footer-bottom" style="margin-top: 32px">
+      <span>© 2026 RansomwareIQ. Proyek portofolio independen.</span>
+      <a href="https://github.com/Artadipura/ransomwareIQ">Kode sumber di GitHub</a>
+      <span>Font Instrument Serif dan Inter dengan SIL Open Font License.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script src="/assets/chat.js" defer></script>
+</body>
+</html>

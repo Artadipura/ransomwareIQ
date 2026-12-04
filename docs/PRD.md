@@ -331,18 +331,19 @@ Hasil evaluasi disimpan di `data/evaluation/results/` dengan tanggal, versi prom
 
 ## 13. Frontend
 
-Urutan bagian halaman:
+Tiga route, semuanya statis di `public/`:
 
-1. **Header.** Nama RansomwareIQ dan navigasi ke Tanya, Sumber, Evaluasi, dan Batasan.
-2. **Pengantar.** Apa ini, untuk siapa, dan dari mana jawabannya diambil. Maksimal tiga kalimat.
-3. **Tanya jawab.** Kolom pertanyaan, chip contoh pertanyaan, jawaban dengan nomor sitasi yang bisa diklik, dan kartu sumber di bawahnya. Ada loading state dan pesan error yang jelas.
-4. **Status sistem.** Label kecil yang menunjukkan mode normal atau mode cadangan.
-5. **Sumber pengetahuan.** Daftar dokumen yang dipakai beserta link resminya.
-6. **Evaluasi.** Ringkasan hasil dalam bahasa sederhana. Angka detail ada di bagian "Lihat detail teknis" yang tertutup secara default.
-7. **Batasan.** Apa saja yang tidak dilakukan aplikasi ini.
-8. **Footer.** Atribusi CISA, NIST, dan MITRE ATT&CK, pemberitahuan hak cipta MITRE, dan link GitHub.
+- **`/` Beranda.** Hero dengan ilustrasi virus, pengantar masalah, tiga fitur utama, cara kerja empat langkah, tentang proyek, sumber pengetahuan (kartu CISA, NIST, MITRE ATT&CK dari `sources.json`), contoh pertanyaan yang bisa diklik, dan ajakan mulai bertanya.
+- **`/chat` Chat.** Kepala chat dengan label status sistem, empty state dengan chip contoh pertanyaan, riwayat percakapan, dan kolom input yang menempel di bawah seperti aplikasi chatbot. Jawaban menampilkan ringkasan, poin dengan nomor sitasi yang bisa diklik, dan daftar referensi. Ada tampilan terpisah untuk jawaban normal, bukti tidak cukup, di luar topik, mode cadangan per kode alasan, dan error. Loading state menyatakan jujur bahwa jawaban sedang diproses dan bisa memakan waktu sampai sekitar satu menit.
+- **`/evaluasi` Evaluasi.** Kartu metrik dengan angka dari `data/evaluation/results/`, metrik yang belum diuji ditulis "Belum tersedia", detail teknis yang tertutup secara default, dan daftar batasan.
 
-Arah visual: tema gelap dengan warna dasar navy pekat (bukan hitam murni), kartu bergaya kaca dengan border tipis, dan satu warna aksen. Tampilannya harus terasa seperti alat kerja keamanan yang serius, bukan landing page generik. Referensi visual saya berikan saat Tahap 6.
+Kunjungan pertama dalam satu sesi browser dibuka dengan intro sekitar tiga detik berisi ilustrasi virus, wordmark RansomwareIQ, dan tagline. Intro bisa dilewati dengan klik atau tombol apa pun, dan tidak muncul lagi sampai tab ditutup.
+
+Header dan footer sama di semua halaman. Footer memuat disclaimer proyek independen, pengingat privasi, atribusi CISA, NIST, dan MITRE ATT&CK, pemberitahuan hak cipta MITRE, dan link repo GitHub.
+
+Contoh pertanyaan diambil dari golden dataset, mayoritas berbahasa Indonesia dan dua berbahasa Inggris. Jawabannya tersimpan di `data/demo/`, jadi mengklik contoh tidak memakai kuota.
+
+Arah visual: tema terang monokrom. Latar putih tulang dengan bintik halus, teks hitam, dan gradasi abu-abu untuk elemen sekunder. Judul memakai Instrument Serif dan isi memakai Inter, keduanya disimpan sendiri di `public/assets/fonts/` dengan lisensi SIL Open Font License. Ilustrasi virus dan tekstur bintik dibuat oleh `scripts/generate_visuals.py`. Tata letak mengikuti referensi ghost.ai, disesuaikan dengan fungsi aplikasi tanya jawab.
 
 Teks UI berbahasa Indonesia, kalimatnya pendek dan lurus, tanpa tanda pisah panjang dan tanpa titik koma.
 

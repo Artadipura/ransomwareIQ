@@ -44,10 +44,10 @@ def rebuild(record: dict, chunks_by_id: dict[str, dict]) -> dict | None:
         hits.append(Hit(chunk, r["score"], rank))
     language = record.get("language") or detect_language(record["question"])
     if record.get("raw") is not None:
-        body, _ = body_from_model(record["raw"], hits, language)
+        body, _ = body_from_model(record["raw"], hits, language, record["question"])
     else:
         status = "out_of_scope" if record["decided_by"] == "threshold_out_of_scope" else "insufficient_evidence"
-        body = abstain(status, language, hits)
+        body = abstain(status, language, hits, record["question"])
     return {
         "question": record["question"],
         "status": body["status"],

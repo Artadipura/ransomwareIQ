@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluasi RansomwareIQ</title>
+<meta name="description" content="Hasil pengujian retrieval dan generation RansomwareIQ, beserta batasan sistem.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script>try{if(!sessionStorage.getItem("riq-intro"))document.documentElement.classList.add("intro")}catch(e){}</script>
+</head>
+<body>
+<div class="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <img class="splash-mark" src="/assets/virus.svg" alt="" width="132" height="132">
+    <p class="splash-word">RansomwareIQ</p>
+    <p class="splash-tag">Tanya jawab pertahanan ransomware dari dokumen resmi</p>
+    <span class="splash-bar"></span>
+  </div>
+</div>
+<a class="skip-link" href="#konten">Langsung ke konten</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-mark" src="/assets/mark.svg" alt="">RansomwareIQ</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-utama"><span></span><span></span><span class="sr-only">Buka menu</span></button>
+    <nav class="nav" id="nav-utama" aria-label="Navigasi utama">
+      <a href="/">Beranda</a>
+      <a href="/#tentang">Tentang</a>
+      <a href="/chat">Chat</a>
+      <a href="/evaluasi" aria-current="page">Evaluasi</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="/chat">Mulai Bertanya</a>
+  </div>
+</header>
+
+<main id="konten">
+  <section class="page-intro">
+    <div class="wrap">
+      <p class="eyebrow">Hasil pengujian</p>
+      <h1>Evaluasi</h1>
+      <p class="lead">Semua angka di halaman ini berasal dari pengujian yang benar-benar dijalankan dan hasilnya tersimpan di repo. Metrik yang belum diuji ditulis apa adanya sebagai belum tersedia.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="metric-group" aria-labelledby="judul-retrieval">
+      <h2 id="judul-retrieval">Pencarian dokumen</h2>
+      <p>Diuji dengan 41 pertanyaan yang jawabannya ada di dokumen, 23 berbahasa Inggris dan 18 berbahasa Indonesia. Setiap pertanyaan sudah diberi label bagian dokumen yang benar.</p>
+      <div class="metric-grid">
+        <article class="metric" data-metric="embedding_recall">
+          <span class="name">Recall@5</span>
+          <span class="value">1.000</span>
+          <p>Bagian dokumen yang benar selalu masuk lima hasil teratas, untuk 41 dari 41 pertanyaan.</p>
+        </article>
+        <article class="metric" data-metric="embedding_mrr">
+          <span class="name">MRR</span>
+          <span class="value">0.959</span>
+          <p>Rata-rata seberapa awal hasil yang benar muncul. Nilai 1 berarti selalu di urutan pertama.</p>
+        </article>
+        <article class="metric" data-metric="tfidf_recall">
+          <span class="name">Recall@5 mode cadangan</span>
+          <span class="value">0.829</span>
+          <p>Pencarian kata kunci yang dipakai saat Gemini tidak tersedia. Lebih lemah karena mencocokkan kata, bukan makna.</p>
+        </article>
+        <article class="metric" data-metric="tfidf_mrr">
+          <span class="name">MRR mode cadangan</span>
+          <span class="value">0.649</span>
+          <p>Hasil yang benar rata-rata muncul lebih belakang dibanding pencarian berdasarkan makna.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="metric-group" aria-labelledby="judul-generation">
+      <h2 id="judul-generation">Jawaban dan sitasi</h2>
+      <p>Diuji pada sampel 10 pertanyaan dengan Gemini sungguhan: 6 bisa dijawab, 2 buktinya tidak cukup, dan 2 di luar topik. Ini sampel kecil, bukan evaluasi penuh.</p>
+      <div class="metric-grid">
+        <article class="metric" data-metric="citation_accuracy">
+          <span class="name">Akurasi sitasi</span>
+          <span class="value">10<small>/ 10</small></span>
+          <p>Semua sitasi di 10 jawaban menunjuk ke dokumen yang benar-benar ditemukan saat pencarian. Validator tidak perlu membuang satu sitasi pun.</p>
+        </article>
+        <article class="metric" data-metric="status_match">
+          <span class="name">Keputusan jawab atau tolak</span>
+          <span class="value">10<small>/ 10</small></span>
+          <p>Sistem menjawab, menyatakan bukti tidak cukup, atau menolak sesuai yang diharapkan.</p>
+        </article>
+        <article class="metric" data-metric="language_match">
+          <span class="name">Bahasa jawaban</span>
+          <span class="value">6<small>/ 6</small></span>
+          <p>Jawaban selalu memakai bahasa yang sama dengan pertanyaannya.</p>
+        </article>
+        <article class="metric" data-metric="latency">
+          <span class="name">Waktu jawab, median</span>
+          <span class="value">8,8<small>detik</small></span>
+          <p>Dari 8 jawaban yang memanggil Gemini, dengan rentang 1,3 sampai 12,2 detik. Sangat bergantung pada beban server Gemini.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="metric-group" aria-labelledby="judul-tolak">
+      <h2 id="judul-tolak">Menolak saat tidak ada bukti</h2>
+      <p>Pertanyaan yang tidak dibahas dokumen harus ditolak, bukan dijawab dengan karangan.</p>
+      <div class="metric-grid">
+        <article class="metric" data-metric="out_of_scope_threshold">
+          <span class="name">Di luar topik tertahan ambang</span>
+          <span class="value">10<small>/ 10</small></span>
+          <p>Pertanyaan seperti resep atau politik ditolak sebelum model dipanggil. Tidak satu pun dari 41 pertanyaan yang valid ikut tertahan.</p>
+        </article>
+        <article class="metric" data-metric="insufficient_refused">
+          <span class="name">Bukti tidak cukup ditolak</span>
+          <span class="value">7<small>/ 7</small></span>
+          <p>Semua pertanyaan keamanan yang tidak dibahas dokumen ditolak tanpa jawaban karangan. Enam dengan status yang tepat, satu ditolak sebagai di luar topik.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="metric-group" aria-labelledby="judul-belum">
+      <h2 id="judul-belum">Belum diuji</h2>
+      <div class="metric-grid">
+        <article class="metric is-pending" data-metric="full_generation">
+          <span class="name">Evaluasi jawaban penuh</span>
+          <span class="value">Belum tersedia</span>
+          <p>Pengujian generation untuk seluruh 61 pertanyaan golden dataset belum dijalankan.</p>
+        </article>
+        <article class="metric is-pending" data-metric="citation_support">
+          <span class="name">Ketepatan isi sitasi</span>
+          <span class="value">Belum tersedia</span>
+          <p>Penilaian manual apakah setiap kutipan benar-benar mendukung poin yang ditulis belum dilakukan.</p>
+        </article>
+        <article class="metric is-pending" data-metric="fallback_e2e">
+          <span class="name">Mode cadangan dari ujung ke ujung</span>
+          <span class="value">Belum tersedia</span>
+          <p>Mode cadangan baru diuji dengan kegagalan Gemini yang disimulasikan, belum diukur pada kegagalan sungguhan di server publik.</p>
+        </article>
+      </div>
+
+      <details class="tech">
+        <summary>Lihat detail teknis</summary>
+        <div class="tech-body">
+          <table>
+            <tbody>
+              <tr><th scope="row">Golden dataset</th><td>Versi draft-4, 61 pertanyaan: 41 bisa dijawab, 10 bukti tidak cukup, 10 di luar topik</td></tr>
+              <tr><th scope="row">Index</th><td>198 potongan, ukuran 500 token dengan overlap 80, embedding <code>gemini-embedding-001</code> dimensi 768</td></tr>
+              <tr><th scope="row">Pencarian</th><td>Cosine similarity, 5 hasil teratas. Mode cadangan memakai TF-IDF dengan glosarium Indonesia ke Inggris</td></tr>
+              <tr><th scope="row">Ambang skor</th><td>Di luar topik di bawah 0.5333, bukti tidak cukup di bawah 0.5898</td></tr>
+              <tr><th scope="row">Generation</th><td><code>gemini-3.5-flash-lite</code>, prompt v2, temperature 0.2, thinking minimal</td></tr>
+              <tr><th scope="row">Latensi</th><td>Dihitung tanpa jeda percobaan ulang setelah error 503</td></tr>
+              <tr><th scope="row">File hasil</th><td><code>retrieval_2026-12-04_223547.json</code>, <code>generation_sample-v2-minimal-r2_summary.json</code>, <code>generation_insufficient-v2-minimal_summary.json</code>, <code>thresholds_2026-12-04_223614.json</code> di <code>data/evaluation/results/</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="metric-group" aria-labelledby="judul-batasan">
+      <h2 id="judul-batasan">Batasan</h2>
+      <ul class="limits">
+        <li>
+          <h3>Hanya empat dokumen</h3>
+          <p>Topik di luar dokumen CISA, NIST, dan MITRE ATT&amp;CK yang dipakai tidak akan dijawab, misalnya standar PCI DSS atau regulasi lokal.</p>
+        </li>
+        <li>
+          <h3>Dataset uji masih kecil</h3>
+          <p>Golden dataset disusun sendiri untuk proyek ini. Angka di atas belum tentu mewakili semua jenis pertanyaan.</p>
+        </li>
+        <li>
+          <h3>Mode cadangan lebih lemah</h3>
+          <p>Saat Gemini tidak tersedia, pencarian kata kunci dipakai dan tidak ada jawaban AI. Ketepatannya turun dari 1.000 ke 0.829.</p>
+        </li>
+        <li>
+          <h3>Bergantung pada server Gemini</h3>
+          <p>Saat server padat, waktu jawab bisa lebih lama. Dalam dua putaran uji, 10 dari 26 permintaan generation sempat mendapat error 503.</p>
+        </li>
+        <li>
+          <h3>Kuota gratis terbatas</h3>
+          <p>Gemini versi gratis membatasi 15 pertanyaan per menit dan sekitar 500 pertanyaan per hari untuk seluruh pengguna demo.</p>
+        </li>
+        <li>
+          <h3>Ambang dari sampel kecil</h3>
+          <p>Ambang penolakan dihitung dari 61 pertanyaan. Pertanyaan yang tidak mirip data uji bisa diperlakukan berbeda.</p>
+        </li>
+        <li>
+          <h3>Bukan nasihat profesional</h3>
+          <p>Jawaban merangkum dokumen umum, bukan analisis kondisi jaringan tertentu. Untuk insiden nyata, hubungi tim respons insiden.</p>
+        </li>
+        <li>
+          <h3>Privasi</h3>
+          <p>Pertanyaan dikirim ke Gemini API versi gratis. Jangan memasukkan data rahasia perusahaan.</p>
+        </li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>RansomwareIQ</h2>
+        <p>Proyek independen untuk edukasi dan portofolio. Tidak berafiliasi resmi dengan CISA, NIST, maupun MITRE.</p>
+        <p>Bukan pengganti konsultasi profesional keamanan siber atau tim respons insiden.</p>
+      </div>
+      <div>
+        <h2>Perlu diingat</h2>
+        <p>Jawaban hanya sebaik dokumen di knowledge base. Topik yang tidak dibahas dokumen tidak akan dijawab.</p>
+        <p>Jangan memasukkan data rahasia perusahaan. Pertanyaan dikirim ke Gemini API versi gratis, yang datanya bisa dipakai Google untuk mengembangkan produk.</p>
+      </div>
+      <div>
+        <h2>Atribusi</h2>
+        <p>Isi jawaban bersumber dari dokumen publik CISA, NIST, dan MITRE ATT&amp;CK.</p>
+        <p>© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. MITRE ATT&amp;CK and ATT&amp;CK are registered trademarks of The MITRE Corporation.</p>
+      </div>
+    </div>
+    <p class="footer-wordmark" aria-hidden="true">RansomwareIQ</p>
+    <div class="footer-bottom">
+      <span>© 2026 RansomwareIQ. Proyek portofolio independen.</span>
+      <a href="https://github.com/Artadipura/ransomwareIQ">Kode sumber di GitHub</a>
+      <span>Font Instrument Serif dan Inter dengan SIL Open Font License.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

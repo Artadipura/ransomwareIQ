@@ -155,6 +155,13 @@ def test_snippet_cuts_on_word_boundary():
     assert snippet("short text") == "short text"
 
 
+def test_snippet_starts_at_sentence_matching_focus():
+    text = "Intro about the guide and its sections. " * 6 + "Keep offline backups of critical data and test them. " + "Other text here. " * 10
+    s = snippet(text, limit=120, focus="Kenapa backup harus offline?")
+    assert s.startswith("... Keep offline backups")
+    assert snippet(text, limit=120).startswith("Intro about the guide")
+
+
 # Alur tanya jawab
 
 
