@@ -1,0 +1,9 @@
+.venv
+.env
+data/raw
+data/evaluation
+docs
+scripts
+tests
+CLAUDE.md
+.claude

@@ -40,10 +40,10 @@ class RetryPolicy:
         return error.kind == "network" and self.retry_network
 
 
-# Jalur /api/ask: 429 dan 503 langsung ke mode cadangan tanpa percobaan ulang.
-# Error server lain dan gangguan koneksi dicoba ulang sekali. Timeout tidak
-# dicoba ulang karena akan menggandakan waktu tunggu pengguna.
-API_RETRY = RetryPolicy(max_retries=1, wait=1.0, statuses=frozenset({500, 502, 504}), retry_network=True)
+# Jalur /api/ask: 503 dan error server lain dicoba ulang sekali setelah 2 detik, lalu
+# masuk mode cadangan. 429 berarti kuota habis, jadi tidak pernah dicoba ulang.
+# Timeout tidak dicoba ulang karena akan menggandakan waktu tunggu pengguna.
+API_RETRY = RetryPolicy(max_retries=1, wait=2.0, statuses=frozenset({500, 502, 503, 504}), retry_network=True)
 
 # Script build dan evaluasi: hanya 503 yang dicoba ulang, sekali, dengan jeda
 # 30 detik. 429 tidak pernah dicoba ulang supaya kuota harian tidak terbuang.

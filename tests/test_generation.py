@@ -305,12 +305,22 @@ def test_generator_errors(response, message):
         _generator(FakeTransport([response])).generate_json("s", "u", {})
 
 
-@pytest.mark.parametrize("status", [429, 503])
-def test_api_policy_does_not_retry_429_or_503(status):
-    t = FakeTransport([GenerationError("x", status=status), _ok(OK_JSON)])
+def test_api_policy_never_retries_429():
+    t = FakeTransport([GenerationError("x", status=429), _ok(OK_JSON)])
     with pytest.raises(GenerationError):
         _generator(t).generate_json("s", "u", {})
     assert len(t.calls) == 1
+
+
+def test_api_policy_retries_503_once_after_2_seconds():
+    waits = []
+    t = FakeTransport([GenerationError("x", status=503), _ok(OK_JSON)])
+    out = GeminiGenerator("key", "m", transport=t, sleep=waits.append).generate("s", "u", {})
+    assert len(t.calls) == 2 and out.retry_waits == [2.0]
+    t = FakeTransport([GenerationError("x", status=503), GenerationError("x", status=503)])
+    with pytest.raises(GenerationError):
+        GeminiGenerator("key", "m", transport=t, sleep=lambda s: None).generate("s", "u", {})
+    assert len(t.calls) == 2
 
 
 @pytest.mark.parametrize(

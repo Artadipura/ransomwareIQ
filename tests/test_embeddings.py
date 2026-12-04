@@ -67,13 +67,18 @@ def test_gives_up_after_retry_limit():
     assert len(t.calls) == 2
 
 
-@pytest.mark.parametrize("status", [429, 503])
-def test_api_path_never_retries_quota_or_overload(status):
-    t = FakeTransport(fail_with=[status])
+def test_api_path_never_retries_quota():
+    t = FakeTransport(fail_with=[429])
     with pytest.raises(EmbeddingError) as err:
         _embedder(t).embed_query("x")
-    assert err.value.status == status
+    assert err.value.status == 429
     assert len(t.calls) == 1
+
+
+def test_api_path_retries_503_once():
+    t = FakeTransport(fail_with=[503])
+    _embedder(t).embed_query("x")
+    assert len(t.calls) == 2
 
 
 def test_no_retry_on_client_error():

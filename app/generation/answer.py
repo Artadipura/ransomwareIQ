@@ -5,6 +5,8 @@ from pathlib import Path
 
 from app.citations.validator import validate
 from app.config import INDEX_DIR
+from app.gemini_http import GeminiAPIError
+from app.generation.fallback import ANSWERS, REASONS, reason_for
 from app.generation.language import detect_language
 from app.generation.prompts import (
     PROMPT_VERSION,
@@ -13,6 +15,7 @@ from app.generation.prompts import (
     build_user_message,
     context_id,
 )
+from app.retrieval.tfidf import TfidfIndex
 from app.retrieval.vector_index import Hit, VectorIndex
 
 TOP_K = 5
@@ -77,17 +80,35 @@ def citation_card(cid: str, chunk: dict) -> dict:
 
 
 class AnswerService:
-    def __init__(self, index: VectorIndex, embedder, generator, thresholds: Thresholds, k: int = TOP_K):
+    """Alur tanya jawab. Tanpa keyword_index, error Gemini diteruskan ke pemanggil, dipakai oleh
+    script evaluasi. Dengan keyword_index, error Gemini berubah menjadi respons mode cadangan."""
+
+    def __init__(
+        self,
+        index: VectorIndex,
+        embedder,
+        generator,
+        thresholds: Thresholds,
+        k: int = TOP_K,
+        keyword_index: TfidfIndex | None = None,
+    ):
         self.index = index
         self.embedder = embedder
         self.generator = generator
         self.thresholds = thresholds
         self.k = k
+        self.keyword_index = keyword_index
 
     def ask(self, question: str) -> AnswerResult:
         started = time.perf_counter()
         language = detect_language(question)
-        query_vector = self.embedder.embed_query(question)
+        try:
+            query_vector = self.embedder.embed_query(question)
+        except GeminiAPIError as e:
+            if self.keyword_index is None:
+                raise
+            hits = [h for h in self.keyword_index.search(question, k=self.k) if h.score > 0]
+            return self._fallback(e, "embedding", "keyword", hits, language, started)
         embed_ms = round((time.perf_counter() - started) * 1000)
         hits = self.index.search(query_vector, k=self.k)
         top_score = hits[0].score if hits else 0.0
@@ -109,9 +130,16 @@ class AnswerService:
         else:
             meta["generation_called"] = True
             gen_started = time.perf_counter()
-            generated = self.generator.generate(
-                SYSTEM_INSTRUCTION, build_user_message(question, [h.chunk for h in hits], language), RESPONSE_SCHEMA
-            )
+            try:
+                generated = self.generator.generate(
+                    SYSTEM_INSTRUCTION, build_user_message(question, [h.chunk for h in hits], language), RESPONSE_SCHEMA
+                )
+            except GeminiAPIError as e:
+                if self.keyword_index is None:
+                    raise
+                result = self._fallback(e, "generation", "semantic", hits, language, started)
+                result.meta = {**meta, **result.meta}
+                return result
             raw = generated.data
             meta["generation_ms"] = round((time.perf_counter() - gen_started) * 1000)
             meta["usage"] = generated.usage
@@ -122,6 +150,29 @@ class AnswerService:
 
         response = {"status": body["status"], "mode": "normal", **{k: v for k, v in body.items() if k != "status"}}
         response["latency_ms"] = round((time.perf_counter() - started) * 1000)
+        return AnswerResult(response=response, meta=meta)
+
+    def _fallback(
+        self, error: GeminiAPIError, failed: str, retrieval: str, hits: list[Hit], language: str, started: float
+    ) -> AnswerResult:
+        reason = reason_for(error)
+        answer_key = "keyword_empty" if retrieval == "keyword" and not hits else retrieval
+        response = {
+            "status": "fallback",
+            "mode": "fallback",
+            "answer": ANSWERS[answer_key][language],
+            "points": [],
+            "citations": [citation_card(context_id(h.rank), h.chunk) for h in hits],
+            "fallback": {"reason": reason, "message": REASONS[reason][language], "retrieval": retrieval},
+            "latency_ms": round((time.perf_counter() - started) * 1000),
+        }
+        meta = {
+            "language": language,
+            "decided_by": "fallback",
+            "failed_step": failed,
+            "error": {"status": error.status, "kind": error.kind},
+            "retrieved": retrieved_meta(hits),
+        }
         return AnswerResult(response=response, meta=meta)
 
 

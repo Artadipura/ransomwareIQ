@@ -1,1 +1,13 @@
+# Kebutuhan runtime untuk fungsi Vercel. Dependensi turunan ikut dikunci.
 numpy==2.5.5
+fastapi==0.165.1
+starlette==1.10.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+anyio==4.16.0
+idna==3.21
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+annotated-types==0.8.0
+annotated-doc==0.0.7
+opentelemetry-api==1.45.3

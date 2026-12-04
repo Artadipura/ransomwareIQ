@@ -103,7 +103,7 @@ T1562 Impair Defenses di daftar awal sudah dicabut MITRE pada 14 April 2026 dan 
 ## 7. Kebutuhan non-fungsional
 
 - **Biaya Rp0.** Tidak mengaktifkan billing berbayar di Google AI Studio. Kalau kuota gratis habis, aplikasi turun ke mode cadangan, bukan pindah ke layanan berbayar.
-- **Waktu respons.** Target di bawah 10 detik untuk jawaban normal.
+- **Waktu respons.** Tidak ada target angka yang menjadi syarat lulus. Hasil sampel Tahap 4 menunjukkan latensi jawaban normal sangat dipengaruhi beban server Gemini, dari sekitar 2 sampai 12 detik untuk pertanyaan yang sama. Frontend menampilkan loading state yang jujur selama jawaban diproses. Latensi tetap dicatat di setiap hasil evaluasi untuk laporan.
 - **Keamanan.** API key hanya ada di environment variable server. Tidak pernah ada di frontend, repo, atau log. Isi dokumen hasil retrieval diperlakukan sebagai data, bukan instruksi.
 - **Ukuran deploy.** Tidak memakai PyTorch, LangChain, model lokal, atau database eksternal. Index disimpan sebagai file kecil di repo.
 - **Aksesibilitas.** Kontras minimal WCAG AA, bisa dipakai dengan keyboard, menghormati `prefers-reduced-motion`, target sentuh minimal 44px.
@@ -131,7 +131,7 @@ Index TF-IDF untuk mode cadangan dibangun ulang dari `chunks.json` saat aplikasi
 3. Hitung cosine similarity terhadap semua vektor, ambil top-k. Nilai awal k adalah 5.
 4. Kalau skor tertinggi di bawah ambang, langsung masuk jalur bukti tidak cukup tanpa memanggil model generation. Ambang ditentukan dari data evaluasi di Tahap 4, bukan ditebak.
 5. Susun konteks. Setiap chunk diberi label `[c1]` sampai `[c5]` beserta nama sumbernya.
-6. Gemini menyusun jawaban dalam format JSON terstruktur: teks jawaban, daftar poin, ID sitasi yang dipakai tiap poin, dan status (`answered` atau `insufficient_evidence`).
+6. Gemini menyusun jawaban dalam format JSON terstruktur: teks jawaban, daftar poin, ID sitasi yang dipakai tiap poin, dan status (`answered`, `insufficient_evidence`, atau `out_of_scope`).
 7. Validator sitasi membuang ID yang tidak ada di konteks. Kalau setelah itu tidak ada sitasi yang tersisa, jawaban diperlakukan sebagai `insufficient_evidence`.
 8. Jawaban dan kartu sumber dikirim ke frontend.
 
@@ -139,11 +139,22 @@ Model ID tidak ditulis langsung di kode. Semuanya dibaca dari environment variab
 
 ### 8.3 Mode cadangan
 
-Setiap panggilan ke Gemini punya timeout dan maksimal satu kali percobaan ulang. Kalau tetap gagal:
+Setiap panggilan ke Gemini punya timeout. Kebijakan percobaan ulang di jalur `/api/ask`:
+
+- Error 503 dan error server lain (500, 502, 504) dicoba ulang satu kali setelah jeda 2 detik.
+- Error 429 tidak pernah dicoba ulang karena artinya kuota habis, bukan gangguan sesaat.
+- Timeout tidak dicoba ulang supaya waktu tunggu pengguna tidak berlipat. Batasnya 10 detik untuk embedding dan 20 detik untuk generation.
+- Gangguan koneksi dicoba ulang satu kali.
+
+Script evaluasi dan build memakai kebijakan berbeda: hanya 503 yang dicoba ulang, satu kali setelah 30 detik, dan 429 langsung menghentikan script dengan hasil yang sudah ada tetap tersimpan.
+
+Kalau tetap gagal:
 
 - **Embedding gagal.** Pencarian memakai TF-IDF lokal. Hasilnya berupa potongan sumber dan link, tanpa jawaban AI.
 - **Generation gagal, embedding berhasil.** Hasil retrieval dari embedding tetap ditampilkan sebagai potongan sumber dan link, tanpa jawaban AI.
-- Di kedua kasus, respons diberi `mode: "fallback"` dan frontend menampilkan label mode cadangan beserta alasannya dalam kalimat sederhana.
+- Di kedua kasus, respons diberi `status: "fallback"` dan `mode: "fallback"`, beserta objek `fallback` berisi kode alasan, kalimat alasan, dan jenis pencarian yang dipakai. Frontend menampilkan label mode cadangan beserta alasannya.
+- Pertanyaan yang sudah tertahan ambang skor tetap dijawab di mode normal karena tidak butuh generation.
+- Kalau API key atau model ID belum diisi, semua pertanyaan langsung memakai pencarian TF-IDF.
 
 Ada satu keterbatasan yang perlu dicatat. TF-IDF mencocokkan kata, bukan makna, jadi pertanyaan berbahasa Indonesia tidak akan cocok dengan dokumen berbahasa Inggris. Untuk mengurangi masalah ini, saya pakai glosarium kecil Indonesia ke Inggris untuk istilah inti, misalnya cadangan ke backup, pemulihan ke recovery, dan autentikasi multifaktor ke MFA. Istilah dari glosarium ditambahkan ke query sebelum pencarian TF-IDF. Hasil mode cadangan untuk pertanyaan berbahasa Indonesia tetap lebih lemah, dan ini ditulis terbuka di halaman batasan.
 
@@ -244,14 +255,36 @@ Response:
 
 Nilai `status` yang mungkin: `answered`, `insufficient_evidence`, `out_of_scope`, `fallback`.
 
+Response mode cadangan menambahkan objek `fallback`. Nilai `reason` yang mungkin: `quota`, `unavailable`, `timeout`, `invalid_output`, `rejected`, `not_configured`. Nilai `retrieval` adalah `semantic` kalau embedding masih berhasil, atau `keyword` kalau pencarian memakai TF-IDF.
+
+```json
+{
+  "status": "fallback",
+  "mode": "fallback",
+  "answer": "Jawaban AI sedang tidak tersedia. ...",
+  "points": [],
+  "citations": [ { "id": "c1", "...": "..." } ],
+  "fallback": {
+    "reason": "quota",
+    "message": "Kuota gratis Gemini API untuk saat ini sudah habis.",
+    "retrieval": "semantic"
+  },
+  "latency_ms": 640
+}
+```
+
+Saat mode cadangan aktif, `/api/health` mengembalikan `mode: "fallback"` beserta `fallback_reason` dan `fallback_message`. Mode kembali normal setelah ada panggilan Gemini yang berhasil, atau 2 menit setelah kegagalan terakhir.
+
 **`GET /api/examples`**
 
-Mengembalikan daftar contoh pertanyaan beserta jawaban tersimpan dari `data/demo/`.
+Mengembalikan daftar contoh pertanyaan beserta jawaban tersimpan dari `data/demo/`. Setiap contoh diberi `cached: true` dan `generated_at`, dan tetap melewati validator sitasi saat dimuat.
 
 **Error**
 
-- 400 untuk input tidak valid, dengan pesan berbahasa Indonesia yang jelas.
-- 429 kalau batas request aplikasi terlampaui.
+Semua error memakai bentuk `{"error": {"code": "...", "message": "..."}}`.
+
+- 400 untuk input tidak valid, dengan pesan berbahasa Indonesia yang jelas. Pertanyaan wajib berupa teks, tidak kosong, dan maksimal 500 karakter.
+- 429 kalau batas request aplikasi terlampaui, dengan header `Retry-After`.
 - 500 dengan pesan umum, tanpa detail internal.
 
 Rate limit dibuat sederhana per IP di memori. Di lingkungan serverless batas ini hanya berlaku per instance, jadi bukan perlindungan penuh. Perlindungan utamanya tetap kuota di sisi Google dan billing yang tidak diaktifkan.
@@ -318,7 +351,8 @@ Teks UI berbahasa Indonesia, kalimatnya pendek dan lurus, tanpa tanda pisah panj
 - Vercel Hobby. Ketentuannya untuk pemakaian pribadi dan non-komersial, jadi cocok untuk demo portofolio, bukan untuk layanan komersial.
 - Frontend statis di `public/`, backend FastAPI di `api/index.py`.
 - Python dikunci ke versi 3.12.
-- Environment variable di dashboard Vercel: `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`.
+- Environment variable di dashboard Vercel: `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`. `RATE_LIMIT_PER_MINUTE` opsional.
+- `requirements.txt` hanya berisi kebutuhan runtime. Dependensi untuk ingestion dan test ada di `requirements-dev.txt`.
 - Folder `data/index/` dan `data/demo/` wajib ikut ter-bundle ke function. Setelah deploy, buka `/api/health` di URL publik dan pastikan `chunk_count` lebih dari 0. Pengecekan ini bagian dari kriteria selesai.
 - Repo GitHub publik. `.env`, `data/raw/`, dan `CLAUDE.md` tidak ikut di-commit.
 
@@ -391,6 +425,7 @@ Setiap tahap berhenti di akhir untuk saya cek. Tahap berikutnya baru dimulai set
 
   `gemini-3.8-flash` diganti karena batas 20 request per hari terlalu kecil untuk evaluasi dan demo. Satu pertanyaan di demo memakai 1 request embedding dan paling banyak 1 request generation. Pertanyaan yang tertahan ambang skor tidak memanggil generation. Kapasitas harian demo dibatasi generation, sekitar 500 pertanyaan per hari, dan lebih dari 15 pertanyaan per menit akan masuk mode cadangan. Pertanyaan contoh diambil dari cache di `data/demo/`, jadi tidak memakai kuota.
 - Ambang skor untuk bukti tidak cukup. Ditentukan dari data di Tahap 4.
+- Batas rate limit aplikasi per IP. Nilai awal 5 pertanyaan per menit, diatur lewat `RATE_LIMIT_PER_MINUTE`.
 - Ukuran chunk dan nilai k final. Ditentukan dari data di Tahap 3.
 
 ## 18. Setelah MVP
