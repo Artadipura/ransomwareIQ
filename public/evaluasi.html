@@ -73,27 +73,27 @@
 
     <section class="metric-group" aria-labelledby="judul-generation">
       <h2 id="judul-generation">Jawaban dan sitasi</h2>
-      <p>Diuji pada sampel 10 pertanyaan dengan Gemini sungguhan: 6 bisa dijawab, 2 buktinya tidak cukup, dan 2 di luar topik. Ini sampel kecil, bukan evaluasi penuh.</p>
+      <p>Diuji pada seluruh 61 pertanyaan golden dataset dengan Gemini sungguhan: 41 bisa dijawab, 10 buktinya tidak cukup, dan 10 di luar topik.</p>
       <div class="metric-grid">
         <article class="metric" data-metric="citation_accuracy">
           <span class="name">Akurasi sitasi</span>
-          <span class="value">10<small>/ 10</small></span>
-          <p>Semua sitasi di 10 jawaban menunjuk ke dokumen yang benar-benar ditemukan saat pencarian. Validator tidak perlu membuang satu sitasi pun.</p>
+          <span class="value">61<small>/ 61</small></span>
+          <p>Semua sitasi di 61 hasil menunjuk ke potongan dokumen yang benar-benar ditemukan saat pencarian. Validator tidak perlu membuang satu sitasi pun.</p>
         </article>
         <article class="metric" data-metric="status_match">
           <span class="name">Keputusan jawab atau tolak</span>
-          <span class="value">10<small>/ 10</small></span>
-          <p>Sistem menjawab, menyatakan bukti tidak cukup, atau menolak sesuai yang diharapkan.</p>
+          <span class="value">60<small>/ 61</small></span>
+          <p>Satu meleset. Pertanyaan perbandingan produk EDR diharapkan berstatus bukti tidak cukup, tapi model menolaknya sebagai di luar topik. Pertanyaan itu tetap tidak dijawab.</p>
         </article>
         <article class="metric" data-metric="language_match">
           <span class="name">Bahasa jawaban</span>
-          <span class="value">6<small>/ 6</small></span>
+          <span class="value">41<small>/ 41</small></span>
           <p>Jawaban selalu memakai bahasa yang sama dengan pertanyaannya.</p>
         </article>
         <article class="metric" data-metric="latency">
           <span class="name">Waktu jawab, median</span>
-          <span class="value">8,8<small>detik</small></span>
-          <p>Dari 8 jawaban yang memanggil Gemini, dengan rentang 1,3 sampai 12,2 detik. Sangat bergantung pada beban server Gemini.</p>
+          <span class="value">3,2<small>detik</small></span>
+          <p>Dari 47 pertanyaan yang memanggil Gemini, dengan rentang 1,6 sampai 8,9 detik. Sangat bergantung pada beban server Gemini.</p>
         </article>
       </div>
     </section>
@@ -109,8 +109,8 @@
         </article>
         <article class="metric" data-metric="insufficient_refused">
           <span class="name">Bukti tidak cukup ditolak</span>
-          <span class="value">7<small>/ 7</small></span>
-          <p>Semua pertanyaan keamanan yang tidak dibahas dokumen ditolak tanpa jawaban karangan. Enam dengan status yang tepat, satu ditolak sebagai di luar topik.</p>
+          <span class="value">10<small>/ 10</small></span>
+          <p>Semua pertanyaan keamanan yang tidak dibahas dokumen ditolak tanpa jawaban karangan. Sembilan dengan status yang tepat, satu ditolak sebagai di luar topik.</p>
         </article>
       </div>
     </section>
@@ -118,11 +118,6 @@
     <section class="metric-group" aria-labelledby="judul-belum">
       <h2 id="judul-belum">Belum diuji</h2>
       <div class="metric-grid">
-        <article class="metric is-pending" data-metric="full_generation">
-          <span class="name">Evaluasi jawaban penuh</span>
-          <span class="value">Belum tersedia</span>
-          <p>Pengujian generation untuk seluruh 61 pertanyaan golden dataset belum dijalankan.</p>
-        </article>
         <article class="metric is-pending" data-metric="citation_support">
           <span class="name">Ketepatan isi sitasi</span>
           <span class="value">Belum tersedia</span>
@@ -146,7 +141,7 @@
               <tr><th scope="row">Ambang skor</th><td>Di luar topik di bawah 0.5333, bukti tidak cukup di bawah 0.5898</td></tr>
               <tr><th scope="row">Generation</th><td><code>gemini-3.5-flash-lite</code>, prompt v2, temperature 0.2, thinking minimal</td></tr>
               <tr><th scope="row">Latensi</th><td>Dihitung tanpa jeda percobaan ulang setelah error 503</td></tr>
-              <tr><th scope="row">File hasil</th><td><code>retrieval_2026-12-04_223547.json</code>, <code>generation_sample-v2-minimal-r2_summary.json</code>, <code>generation_insufficient-v2-minimal_summary.json</code>, <code>thresholds_2026-12-04_223614.json</code> di <code>data/evaluation/results/</code></td></tr>
+              <tr><th scope="row">File hasil</th><td><code>retrieval_2026-12-04_223547.json</code>, <code>generation_full-v1_summary.json</code>, <code>thresholds_2026-12-04_223614.json</code> di <code>data/evaluation/results/</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -170,7 +165,7 @@
         </li>
         <li>
           <h3>Bergantung pada server Gemini</h3>
-          <p>Saat server padat, waktu jawab bisa lebih lama. Dalam dua putaran uji, 10 dari 26 permintaan generation sempat mendapat error 503.</p>
+          <p>Saat server padat, waktu jawab bisa lebih lama. Pada evaluasi penuh, 6 dari 47 pertanyaan yang memanggil Gemini sempat mendapat error 503 dan harus dicoba ulang.</p>
         </li>
         <li>
           <h3>Kuota gratis terbatas</h3>

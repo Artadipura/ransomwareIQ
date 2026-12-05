@@ -117,8 +117,10 @@ def _num(v: float, digits: int = 3) -> str:
 def test_evaluation_numbers_match_result_files():
     retrieval = json.loads((RESULTS / "retrieval_2026-12-04_223547.json").read_text(encoding="utf-8"))
     methods = retrieval["runs"][0]["methods"]
-    sample = json.loads((RESULTS / "generation_sample-v2-minimal-r2_summary.json").read_text(encoding="utf-8"))
-    refused = json.loads((RESULTS / "generation_insufficient-v2-minimal_summary.json").read_text(encoding="utf-8"))
+    full = json.loads((RESULTS / "generation_full-v1_summary.json").read_text(encoding="utf-8"))
+    lines = (RESULTS / "generation_full-v1.jsonl").read_text(encoding="utf-8").splitlines()
+    records = {r["id"]: r for r in map(json.loads, lines[1:]) if r.get("ok")}
+    insufficient = [r for r in records.values() if r["expected_status"] == "insufficient_evidence"]
     thresholds = json.loads((RESULTS / "thresholds_2026-12-04_223614.json").read_text(encoding="utf-8"))
     m = {k: " ".join(v.split()) for k, v in parse("evaluasi.html").metrics.items()}
 
@@ -126,17 +128,36 @@ def test_evaluation_numbers_match_result_files():
     assert m["embedding_mrr"] == _num(methods["embedding"]["summary"]["all"]["mrr"])
     assert m["tfidf_recall"] == _num(methods["tfidf_glossary"]["summary"]["all"]["recall@5"])
     assert m["tfidf_mrr"] == _num(methods["tfidf_glossary"]["summary"]["all"]["mrr"])
-    assert m["citation_accuracy"] == f"{sample['citations_within_retrieval']}/ {sample['records']}"
-    assert sample["removed_citations_total"] == 0
-    assert m["status_match"] == f"{sample['status_match']}/ {sample['records']}"
-    assert m["language_match"] == f"{sample['language_match_answered']}/ {sample['answered']}"
-    median = sample["latency_ms_without_retry_wait"]["median"] / 1000
+    assert full["records"] == len(records) == 61
+    assert m["citation_accuracy"] == f"{full['citations_within_retrieval']}/ {full['records']}"
+    assert full["removed_citations_total"] == 0
+    assert m["status_match"] == f"{full['status_match']}/ {full['records']}"
+    assert m["language_match"] == f"{full['language_match_answered']}/ {full['answered']}"
+    median = full["latency_ms_without_retry_wait"]["median"] / 1000
     assert m["latency"] == f"{median:.1f}".replace(".", ",") + "detik"
     assert m["out_of_scope_threshold"] == f"{thresholds['effect']['out_of_scope_caught']}/ 10"
     assert thresholds["effect"]["answerable_blocked"] == 0
-    assert m["insufficient_refused"] == f"{refused['records'] - refused['answered']}/ {refused['records']}"
-    for pending in ("full_generation", "citation_support", "fallback_e2e"):
+    refused = sum(r["response"]["status"] != "answered" for r in insufficient)
+    assert m["insufficient_refused"] == f"{refused}/ {len(insufficient)}"
+    for pending in ("citation_support", "fallback_e2e"):
         assert m[pending] == "Belum tersedia"
+
+
+def test_readme_numbers_match_result_files():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    retrieval = json.loads((RESULTS / "retrieval_2026-12-04_223547.json").read_text(encoding="utf-8"))
+    methods = retrieval["runs"][0]["methods"]
+    full = json.loads((RESULTS / "generation_full-v1_summary.json").read_text(encoding="utf-8"))
+    for name in ("embedding", "tfidf_glossary"):
+        summary = methods[name]["summary"]["all"]
+        assert f"| {_num(summary['recall@5'])} | {_num(summary['mrr'])} |" in readme
+    assert f"| {full['status_match']} dari {full['records']} |" in readme
+    assert f"| {full['citations_within_retrieval']} dari {full['records']}, tidak ada sitasi" in readme
+    assert f"| {full['language_match_answered']} dari {full['answered']} |" in readme
+    lat = full["latency_ms_without_retry_wait"]
+    sec = lambda ms: f"{ms / 1000:.1f}".replace(".", ",")
+    assert f"{sec(lat['median'])} detik ({sec(lat['min'])} sampai {sec(lat['max'])} detik, {full['generation_calls']} pertanyaan" in readme
+    assert "—" not in readme and ";" not in readme
 
 
 @pytest.mark.parametrize("page", PAGES)

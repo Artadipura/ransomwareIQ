@@ -1,7 +1,7 @@
 # RansomwareIQ
 
 Product Requirements Document
-Versi 0.1, 4 Desember 2026
+Versi 1.0, 5 Desember 2026
 
 ## 1. Ringkasan
 
@@ -31,7 +31,7 @@ Skenario demo yang saya pakai: distributor dengan 35 karyawan yang punya email b
 
 | Tahap produk | Kemampuan | Status |
 | --- | --- | --- |
-| MVP | Tanya jawab berbasis dokumen dengan sitasi | Dikerjakan sekarang |
+| MVP | Tanya jawab berbasis dokumen dengan sitasi | Selesai, live di ransomware-iq.vercel.app |
 | Lanjutan 1 | Self-assessment kesiapan ransomware | Nanti |
 | Lanjutan 2 | Rencana tindakan dari hasil assessment | Nanti |
 | Lanjutan 3 | Panduan respons insiden | Nanti |
@@ -61,7 +61,7 @@ Aturan pemakaian sumber:
 - File asli disimpan di `data/raw/` dan tidak masuk git. Repo hanya menyimpan potongan teks yang dipakai untuk pencarian, bersama nama sumber, lokasi di dokumen, dan link ke dokumen asli.
 - Setiap dokumen dicatat di `data/sources.json`: URL, versi atau tanggal terbit, tanggal unduh, hash SHA-256, dan catatan lisensi.
 - Saya tidak mengklaim memiliki dokumen CISA, NIST, atau MITRE.
-- Untuk MITRE ATT&CK, pemberitahuan hak cipta sesuai Terms of Use ATT&CK dicantumkan di README dan footer. Teks persisnya dicek di Tahap 1.
+- Untuk MITRE ATT&CK, pemberitahuan hak cipta sesuai Terms of Use ATT&CK dicantumkan di README dan footer. Teks persisnya sudah dicek di Tahap 1 dan dipakai apa adanya.
 
 MITRE ATT&CK tidak diambil seluruhnya karena akan menambah noise saat pencarian. Daftar teknik yang umum di serangan ransomware, sesuai ATT&CK Enterprise 20.1:
 
@@ -118,7 +118,7 @@ Dijalankan di laptop saat dokumen ditambah atau diubah, bukan setiap ada pertany
 1. Unduh dokumen ke `data/raw/`.
 2. Ekstrak teks. PDF dengan `pypdf`, MITRE dengan parser JSON bawaan Python.
 3. Bersihkan header, footer, dan nomor halaman yang berulang. Judul bagian tetap dipertahankan karena dipakai sebagai metadata.
-4. Potong jadi chunk 500 sampai 800 token dengan overlap 80 sampai 100 token, dan usahakan tidak memotong di tengah bagian. Untuk MITRE, satu teknik atau satu mitigasi menjadi satu chunk kalau panjangnya masih masuk. Angka ini titik awal dan diuji di Tahap 3.
+4. Potong jadi chunk maksimal 500 token dengan overlap 80 token, dan usahakan tidak memotong di tengah bagian. Untuk MITRE, satu teknik atau satu mitigasi menjadi satu chunk kalau panjangnya masih masuk. Ukuran ini dipilih di Tahap 3 dari perbandingan 500/80, 650/90, dan 800/100. Ukuran 500/80 memberi MRR embedding tertinggi (0.959) dengan Recall@5 1.000. Hasilnya 198 chunk.
 5. Buat embedding tiap chunk dengan `gemini-embedding-001` memakai task type untuk dokumen dan dimensi 768 supaya file index kecil. Vektor dinormalisasi sebelum disimpan.
 6. Simpan ke `data/index/chunks.json` dan `data/index/vectors.npz`.
 
@@ -128,8 +128,8 @@ Index TF-IDF untuk mode cadangan dibangun ulang dari `chunks.json` saat aplikasi
 
 1. FastAPI memvalidasi input.
 2. Pertanyaan diubah jadi embedding memakai task type untuk query.
-3. Hitung cosine similarity terhadap semua vektor, ambil top-k. Nilai awal k adalah 5.
-4. Kalau skor tertinggi di bawah ambang, langsung masuk jalur bukti tidak cukup tanpa memanggil model generation. Ambang ditentukan dari data evaluasi di Tahap 4, bukan ditebak.
+3. Hitung cosine similarity terhadap semua vektor, ambil top-k dengan k = 5.
+4. Kalau skor tertinggi di bawah ambang, langsung masuk jalur bukti tidak cukup tanpa memanggil model generation. Ada dua ambang yang dihitung dari golden dataset di Tahap 4: di bawah 0.5333 dianggap di luar topik, di bawah 0.5898 dianggap bukti tidak cukup. Rinciannya di `data/evaluation/results/thresholds_2026-12-04_223614.json`.
 5. Susun konteks. Setiap chunk diberi label `[c1]` sampai `[c5]` beserta nama sumbernya.
 6. Gemini menyusun jawaban dalam format JSON terstruktur: teks jawaban, daftar poin, ID sitasi yang dipakai tiap poin, dan status (`answered`, `insufficient_evidence`, atau `out_of_scope`).
 7. Validator sitasi membuang ID yang tidak ada di konteks. Kalau setelah itu tidak ada sitasi yang tersisa, jawaban diperlakukan sebagai `insufficient_evidence`.
@@ -214,7 +214,7 @@ Relevansi dicatat di level sumber dan halaman atau bagian, bukan di level `chunk
   "status": "ok",
   "mode": "normal",
   "index_loaded": true,
-  "chunk_count": 842,
+  "chunk_count": 198,
   "embedding_model": "gemini-embedding-001",
   "generation_model": "gemini-3.5-flash-lite"
 }
@@ -305,6 +305,8 @@ Prompt disimpan di `app/generation/prompts.py` beserta nomor versinya. Versi pro
 
 Golden dataset berisi 40 sampai 60 pertanyaan. Pertanyaannya ditulis manual dari membaca dokumen, bukan dihasilkan otomatis dari chunk. Minimal sepertiga pertanyaan berbahasa Indonesia.
 
+Versi final yang dipakai adalah draft-4 dengan 61 pertanyaan, satu di atas rencana awal: 41 bisa dijawab (23 Inggris, 18 Indonesia), 10 bukti tidak cukup, dan 10 di luar topik. Pertanyaan yang bisa dijawab terdiri dari 24 in-scope, 11 parafrase, dan 6 multi-sumber.
+
 | Kategori | Contoh | Yang diuji |
 | --- | --- | --- |
 | In-scope | Apa itu double extortion? | Retrieval dan jawaban |
@@ -361,6 +363,8 @@ Teks UI berbahasa Indonesia, kalimatnya pendek dan lurus, tanpa tanda pisah panj
 
 Setiap tahap berhenti di akhir untuk saya cek. Tahap berikutnya baru dimulai setelah saya setujui.
 
+Status per 5 Desember 2026: Tahap 1 sampai 7 selesai. Evaluasi generation penuh tersimpan di `data/evaluation/results/generation_full-v1_summary.json`.
+
 **Tahap 1. Koleksi dokumen**
 - Unduh ketiga PDF dan file STIX Enterprise ATT&CK ke `data/raw/`.
 - Cek versi terbaru setiap dokumen, terutama NIST IR 8374.
@@ -413,9 +417,9 @@ Setiap tahap berhenti di akhir untuk saya cek. Tahap berikutnya baru dimulai set
 | API key bocor | Key hanya di server, `.env` tidak di-commit, billing tidak diaktifkan |
 | Fitur melebar | MVP hanya tanya jawab |
 
-## 17. Keputusan yang belum final
+## 17. Keputusan yang sudah diambil
 
-- Versi NIST IR 8374 yang dipakai: Rev. 1 final, CSF 2.0 Community Profile.
+- Versi NIST IR 8374 yang dipakai: Rev. 1 final, CSF 2.0 Community Profile. Diputuskan di Tahap 1.
 - Batas kuota free tier Gemini per project, dicek di halaman rate limit AI Studio pada Tahap 4:
 
   | Model | Request per menit | Token per menit | Request per hari |
@@ -425,9 +429,15 @@ Setiap tahap berhenti di akhir untuk saya cek. Tahap berikutnya baru dimulai set
   | `gemini-3.8-flash` (tidak dipakai lagi) | | | 20 |
 
   `gemini-3.8-flash` diganti karena batas 20 request per hari terlalu kecil untuk evaluasi dan demo. Satu pertanyaan di demo memakai 1 request embedding dan paling banyak 1 request generation. Pertanyaan yang tertahan ambang skor tidak memanggil generation. Kapasitas harian demo dibatasi generation, sekitar 500 pertanyaan per hari, dan lebih dari 15 pertanyaan per menit akan masuk mode cadangan. Pertanyaan contoh diambil dari cache di `data/demo/`, jadi tidak memakai kuota.
-- Ambang skor untuk bukti tidak cukup. Ditentukan dari data di Tahap 4.
-- Batas rate limit aplikasi per IP. Nilai awal 5 pertanyaan per menit, diatur lewat `RATE_LIMIT_PER_MINUTE`.
-- Ukuran chunk dan nilai k final. Ditentukan dari data di Tahap 3.
+- Ambang skor: di luar topik di bawah 0.5333 dan bukti tidak cukup di bawah 0.5898. Ditentukan dari golden dataset draft-4 di Tahap 4. Dengan ambang ini 10 dari 10 pertanyaan di luar topik tertahan dan tidak ada pertanyaan valid yang ikut tertahan.
+- Rate limit aplikasi per IP: 5 pertanyaan per menit. Bisa diubah lewat `RATE_LIMIT_PER_MINUTE` tanpa mengubah kode.
+- Ukuran chunk 500 token dengan overlap 80, dan k = 5. Ditentukan dari Recall@5 dan MRR di Tahap 3.
+- Model generation `gemini-3.5-flash-lite` dengan prompt v2, temperature 0.2, dan thinking level minimal. Diputuskan di Tahap 4 setelah membandingkan thinking bawaan dan minimal pada sampel yang sama.
+
+Yang masih terbuka:
+
+- Review manual citation accuracy dan faithfulness pada minimal 20 jawaban (bagian 12). Sampai review ini dilakukan, halaman Evaluasi menulis metrik ini sebagai belum tersedia.
+- Mode cadangan baru diuji dengan kegagalan Gemini yang disimulasikan, belum diukur pada kegagalan sungguhan di server publik.
 
 ## 18. Setelah MVP
 
